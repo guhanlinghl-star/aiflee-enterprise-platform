@@ -1,0 +1,80 @@
+{
+ "id": "AUTO_SC_20",
+ "name": "需求预测",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "supply"
+ ],
+ "objects": [
+  {
+   "id": "SC-20",
+   "name": "需求预测",
+   "layer": "business",
+   "states": [
+    "draft",
+    "approved"
+   ],
+   "fields": [
+    "item",
+    "period",
+    "qty",
+    "method",
+    "confidence"
+   ],
+   "transitions": [
+    {
+     "from": "draft",
+     "to": "approved"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "SC-20",
+   "verb": "create",
+   "actor": "supply",
+   "title": "新建需求预测",
+   "consumes": [
+    "item",
+    "period",
+    "qty"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "SC-20",
+   "verb": "transition",
+   "actor": "supply",
+   "title": "需求预测状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "需求预测 状态必须在目录声明内：draft/approved",
+   "check": "status IN ('draft','approved')"
+  }
+ ]
+}

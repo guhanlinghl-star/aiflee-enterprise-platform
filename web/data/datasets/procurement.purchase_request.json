@@ -1,0 +1,122 @@
+{
+  "dataset": "procurement.purchase_request",
+  "objectType": "PurchaseRequest",
+  "ownerDomain": "procurement",
+  "systemOfRecord": "procurement",
+  "grain": "one row per purchase request",
+  "primaryKey": [
+    "request_id"
+  ],
+  "schemaVersion": "1.0.0",
+  "source": {
+    "system": "procurement",
+    "tables": [
+      "purchase_request"
+    ],
+    "mode": "api"
+  },
+  "fields": [
+    {
+      "name": "request_id",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "request_no",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "supplier",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "item",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "amount",
+      "type": "number",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "budget_code",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    }
+  ],
+  "quality": [
+    {
+      "rule": "unique",
+      "fields": [
+        "request_id"
+      ]
+    },
+    {
+      "rule": "not_null",
+      "fields": [
+        "request_id",
+        "request_no",
+        "amount"
+      ]
+    },
+    {
+      "rule": "range",
+      "fields": [
+        "amount"
+      ],
+      "min": 0
+    }
+  ],
+  "sla": {
+    "freshnessMinutes": 15
+  },
+  "access": {
+    "roles": [
+      "employee",
+      "manager",
+      "finance"
+    ]
+  },
+  "lineage": {
+    "upstream": [
+      "purchase_request"
+    ],
+    "downstream": [
+      "dwd_purchase_request"
+    ]
+  },
+  "storage": {
+    "tier": "hot",
+    "retentionDays": 2555,
+    "partitionBy": [
+      "month"
+    ],
+    "format": "postgres",
+    "engine": [
+      "postgres",
+      "starrocks"
+    ],
+    "objectLock": false,
+    "rebuildable": true,
+    "retentionYears": 20,
+    "disposal": "never",
+    "legalHold": true,
+    "archiveMedia": "ssd",
+    "restoreSla": "即时"
+  }
+}

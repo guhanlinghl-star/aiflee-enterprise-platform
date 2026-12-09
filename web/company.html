@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>示例互联网公司 · 经营全景</title><link rel="stylesheet" href="/enterprise.css">
+<style>
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:14px}
+.k{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.k b{font-size:22px;display:block;letter-spacing:-.02em}.k span{font-size:11px;color:#7b8494}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #f1f3f6}
+th{color:#6b7280;background:#fafbfc}
+.bar{height:8px;background:#eef2f7;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:#0a84ff}
+.chip{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#eef2f7;color:#5b6472;margin-right:6px}
+.chip.ok{background:#e8f8ef;color:#0f7a45}.chip.warn{background:#fff4e5;color:#a35d00}.chip.bad{background:#fdecef;color:#b4233c}
+</style></head><body>
+<header class="nav"><a class="brand" href="/enterprise"><span class="dot"></span>aiflee<em>.top</em></a>
+<nav class="nav-links"><a href="/enterprise">企业门户</a><a href="/cockpit">驾驶舱</a><a href="/company" class="on">示例公司</a><a href="/statements">报表</a></nav>
+<div class="nav-right"><span class="pill">11,500 人 · 5 年</span></div></header>
+<main class="wrap">
+<section class="hero" style="padding:24px 26px"><div class="eyebrow">示例互联网公司 · 2022–2026</div>
+<h1 style="font-size:clamp(22px,2.6vw,32px);margin:8px 0">一家 1.15 万人的公司，五年账。</h1>
+<p style="max-width:70ch">凭证、项目、薪酬、订阅、工单、日报与数字人对话——全部可下钻。</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="grid2">
+  <section class="panel"><h2 style="font-size:14px;margin:0 0 8px">前沿项目（60 个中的 8 个）</h2><table><thead><tr><th>项目</th><th>方向</th><th>预算</th><th>状态</th></tr></thead><tbody id="projects"></tbody></table></section>
+  <section class="panel"><h2 style="font-size:14px;margin:0 0 8px">逐年收入（亿元）</h2><div id="years"></div></section>
+</div>
+<div class="grid2">
+  <section class="panel"><h2 style="font-size:14px;margin:0 0 8px">运营健康</h2><div id="ops"></div></section>
+  <section class="panel"><h2 style="font-size:14px;margin:0 0 8px">数字人与员工</h2><div id="dh"></div></section>
+</div>
+</main><script src="/company.js"></script></body></html>

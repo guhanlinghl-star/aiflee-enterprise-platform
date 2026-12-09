@@ -1,0 +1,79 @@
+{
+ "id": "AUTO_KB_12",
+ "name": "主数据",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "platform"
+ ],
+ "objects": [
+  {
+   "id": "KB-12",
+   "name": "主数据",
+   "layer": "business",
+   "states": [
+    "active",
+    "merged"
+   ],
+   "fields": [
+    "mdm_id",
+    "type",
+    "canonical",
+    "aliases"
+   ],
+   "transitions": [
+    {
+     "from": "active",
+     "to": "merged"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "KB-12",
+   "verb": "create",
+   "actor": "platform",
+   "title": "新建主数据",
+   "consumes": [
+    "mdm_id",
+    "type",
+    "canonical"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "KB-12",
+   "verb": "transition",
+   "actor": "platform",
+   "title": "主数据状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "主数据 状态必须在目录声明内：active/merged",
+   "check": "status IN ('active','merged')"
+  }
+ ]
+}

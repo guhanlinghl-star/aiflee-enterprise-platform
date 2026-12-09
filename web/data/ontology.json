@@ -1,0 +1,2764 @@
+{
+ "schema": "wb.ontology.v1",
+ "version": "2.0.0",
+ "note": "企业本体：对象类型、关系、状态机、不变量。每个对象必须能追到一个数据契约或运行表；每条不变量必须有可执行 SQL。",
+ "layers": {
+  "kernel": [
+   "LegalEntity",
+   "OrgUnit",
+   "Employee",
+   "Position"
+  ],
+  "resource": [
+   "Supplier",
+   "Customer",
+   "Item",
+   "Asset",
+   "Account"
+  ],
+  "business": [
+   "Contract",
+   "PurchaseRequest",
+   "PurchaseOrder",
+   "GoodsReceipt",
+   "Invoice",
+   "ARItem",
+   "Receipt",
+   "Allocation",
+   "Expense",
+   "Budget",
+   "Project",
+   "Timesheet",
+   "Milestone",
+   "Release",
+   "Objective",
+   "Candidate",
+   "Offer",
+   "OnboardingCase"
+  ],
+  "behavior": [
+   "Voucher",
+   "VoucherLine",
+   "PayrollRun",
+   "PayrollItem",
+   "ApprovalInstance",
+   "ActionRun",
+   "Event"
+  ],
+  "knowledge": [
+   "Document",
+   "DocChunk"
+  ]
+ },
+ "objects": [
+  {
+   "id": "LegalEntity",
+   "layer": "kernel",
+   "key": "code",
+   "lifetime": "permanent",
+   "states": [
+    "active",
+    "closed"
+   ],
+   "dataset": null,
+   "note": "法人；当前单法人，代码内固定隐含"
+  },
+  {
+   "id": "OrgUnit",
+   "layer": "kernel",
+   "key": "id",
+   "lifetime": "permanent",
+   "states": [
+    "active",
+    "archived"
+   ],
+   "table": "org_unit"
+  },
+  {
+   "id": "Employee",
+   "layer": "kernel",
+   "key": "employee_id",
+   "lifetime": "hire→leave",
+   "states": [
+    "probation",
+    "active",
+    "left"
+   ],
+   "dataset": "hr.employee",
+   "table": "employee"
+  },
+  {
+   "id": "Position",
+   "layer": "kernel",
+   "key": "id",
+   "lifetime": "permanent",
+   "states": [
+    "active",
+    "archived"
+   ],
+   "dataset": null
+  },
+  {
+   "id": "Supplier",
+   "layer": "resource",
+   "key": "supplier_id",
+   "lifetime": "permanent",
+   "states": [
+    "active",
+    "suspended"
+   ],
+   "dataset": "supply.supplier",
+   "table": "supplier"
+  },
+  {
+   "id": "Customer",
+   "layer": "resource",
+   "key": "customer_id",
+   "lifetime": "permanent",
+   "states": [
+    "active"
+   ],
+   "dataset": null,
+   "note": "当前以名称引用，未独立主数据"
+  },
+  {
+   "id": "Item",
+   "layer": "resource",
+   "key": "item",
+   "lifetime": "permanent",
+   "states": [
+    "active",
+    "obsolete"
+   ],
+   "dataset": null,
+   "table": "stock_balance"
+  },
+  {
+   "id": "Asset",
+   "layer": "resource",
+   "key": "asset_id",
+   "lifetime": "acquire→retire",
+   "states": [
+    "in_stock",
+    "assigned",
+    "retired"
+   ],
+   "dataset": "asset.asset",
+   "table": "asset"
+  },
+  {
+   "id": "Account",
+   "layer": "resource",
+   "key": "code",
+   "lifetime": "permanent",
+   "states": [
+    "active"
+   ],
+   "dataset": null,
+   "table": "account"
+  },
+  {
+   "id": "Contract",
+   "layer": "business",
+   "key": "contract_id",
+   "lifetime": "draft→closed",
+   "states": [
+    "draft",
+    "approved",
+    "signed",
+    "active",
+    "closed"
+   ],
+   "dataset": "legal.contract",
+   "table": "contract"
+  },
+  {
+   "id": "PurchaseRequest",
+   "layer": "business",
+   "key": "request_id",
+   "lifetime": "draft→closed",
+   "states": [
+    "draft",
+    "submitted",
+    "approved",
+    "rejected",
+    "ordered",
+    "closed"
+   ],
+   "dataset": "procurement.purchase_request",
+   "table": "purchase_request"
+  },
+  {
+   "id": "PurchaseOrder",
+   "layer": "business",
+   "key": "po_id",
+   "lifetime": "open→closed",
+   "states": [
+    "open",
+    "received",
+    "closed",
+    "cancelled"
+   ],
+   "dataset": "supply.purchase_order",
+   "table": "purchase_order"
+  },
+  {
+   "id": "GoodsReceipt",
+   "layer": "business",
+   "key": "receipt_id",
+   "lifetime": "irreversible",
+   "states": [
+    "received",
+    "rejected"
+   ],
+   "dataset": null,
+   "table": "goods_receipt"
+  },
+  {
+   "id": "Invoice",
+   "layer": "business",
+   "key": "invoice_id",
+   "lifetime": "issued→red",
+   "states": [
+    "issued",
+    "red",
+    "paid"
+   ],
+   "dataset": "finance.invoice",
+   "table": "invoice"
+  },
+  {
+   "id": "ARItem",
+   "layer": "business",
+   "key": "ar_item_id",
+   "lifetime": "open→settled",
+   "states": [
+    "open",
+    "partial",
+    "settled"
+   ],
+   "dataset": null,
+   "table": "ar_item"
+  },
+  {
+   "id": "Receipt",
+   "layer": "business",
+   "key": "receipt_id",
+   "lifetime": "irreversible",
+   "states": [
+    "received"
+   ],
+   "dataset": null,
+   "table": "receipt"
+  },
+  {
+   "id": "Allocation",
+   "layer": "business",
+   "key": "allocation_id",
+   "lifetime": "irreversible",
+   "states": [
+    "applied"
+   ],
+   "dataset": null,
+   "table": "allocation"
+  },
+  {
+   "id": "Expense",
+   "layer": "business",
+   "key": "expense_id",
+   "lifetime": "draft→posted",
+   "states": [
+    "draft",
+    "submitted",
+    "approved",
+    "rejected",
+    "posted"
+   ],
+   "dataset": null,
+   "table": "expense"
+  },
+  {
+   "id": "Budget",
+   "layer": "business",
+   "key": "budget_code",
+   "lifetime": "per year",
+   "states": [
+    "open",
+    "closed"
+   ],
+   "dataset": null,
+   "table": "budget"
+  },
+  {
+   "id": "Period",
+   "layer": "business",
+   "key": "period",
+   "lifetime": "per month",
+   "states": [
+    "open",
+    "closed"
+   ],
+   "dataset": null,
+   "table": "period_close"
+  },
+  {
+   "id": "Project",
+   "layer": "business",
+   "key": "project_code",
+   "lifetime": "plan→close",
+   "states": [
+    "planned",
+    "active",
+    "closed"
+   ],
+   "dataset": "project.project",
+   "table": "dwd_project"
+  },
+  {
+   "id": "Timesheet",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "draft→approved",
+   "states": [
+    "draft",
+    "submitted",
+    "approved",
+    "rejected"
+   ],
+   "dataset": null,
+   "table": "timesheet"
+  },
+  {
+   "id": "Milestone",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "planned→done",
+   "states": [
+    "planned",
+    "done",
+    "late"
+   ],
+   "dataset": null,
+   "table": "milestone"
+  },
+  {
+   "id": "Release",
+   "layer": "business",
+   "key": "release_id",
+   "lifetime": "planned→released",
+   "states": [
+    "planned",
+    "released"
+   ],
+   "dataset": null,
+   "table": "release"
+  },
+  {
+   "id": "Objective",
+   "layer": "business",
+   "key": "objective_id",
+   "lifetime": "per cycle",
+   "states": [
+    "active",
+    "scored"
+   ],
+   "dataset": "strategy.okr",
+   "table": "okr_checkin"
+  },
+  {
+   "id": "Candidate",
+   "layer": "business",
+   "key": "candidate_id",
+   "lifetime": "applied→hired/rejected",
+   "states": [
+    "applied",
+    "screened",
+    "interview",
+    "offer",
+    "hired",
+    "rejected"
+   ],
+   "dataset": null,
+   "table": "candidate"
+  },
+  {
+   "id": "Offer",
+   "layer": "business",
+   "key": "offer_id",
+   "lifetime": "issued→accepted",
+   "states": [
+    "issued",
+    "accepted",
+    "declined"
+   ],
+   "dataset": null,
+   "table": "offer"
+  },
+  {
+   "id": "OnboardingCase",
+   "layer": "business",
+   "key": "case_id",
+   "lifetime": "start→confirmed",
+   "states": [
+    "in_progress",
+    "probation",
+    "confirmed",
+    "cancelled"
+   ],
+   "dataset": null,
+   "table": "onboarding_case"
+  },
+  {
+   "id": "Voucher",
+   "layer": "behavior",
+   "key": "voucher_id",
+   "lifetime": "immutable after post",
+   "states": [
+    "draft",
+    "posted",
+    "reversed"
+   ],
+   "dataset": null,
+   "table": "voucher"
+  },
+  {
+   "id": "VoucherLine",
+   "layer": "behavior",
+   "key": "line_id",
+   "lifetime": "immutable after post",
+   "states": [
+    "posted"
+   ],
+   "dataset": null,
+   "table": "voucher_line"
+  },
+  {
+   "id": "PayrollRun",
+   "layer": "behavior",
+   "key": "run_id",
+   "lifetime": "per period",
+   "states": [
+    "draft",
+    "calculated",
+    "approved",
+    "paid"
+   ],
+   "dataset": null,
+   "table": "payroll_run"
+  },
+  {
+   "id": "PayrollItem",
+   "layer": "behavior",
+   "key": "id",
+   "lifetime": "per run",
+   "states": [
+    "calculated"
+   ],
+   "dataset": null,
+   "table": "payroll_item"
+  },
+  {
+   "id": "ApprovalInstance",
+   "layer": "behavior",
+   "key": "instance_id",
+   "lifetime": "pending→final",
+   "states": [
+    "pending",
+    "completed",
+    "rejected",
+    "draft"
+   ],
+   "dataset": "workflow.instance",
+   "table": "action_run"
+  },
+  {
+   "id": "ActionRun",
+   "layer": "behavior",
+   "key": "id",
+   "lifetime": "append-only",
+   "states": [
+    "succeeded",
+    "failed"
+   ],
+   "dataset": null,
+   "table": "action_run"
+  },
+  {
+   "id": "Event",
+   "layer": "behavior",
+   "key": "id",
+   "lifetime": "append-only",
+   "states": [
+    "recorded"
+   ],
+   "dataset": null,
+   "table": "audit_log"
+  },
+  {
+   "id": "Document",
+   "layer": "knowledge",
+   "key": "document_id",
+   "lifetime": "permanent",
+   "states": [
+    "active",
+    "archived"
+   ],
+   "dataset": "knowledge.document",
+   "table": "document"
+  },
+  {
+   "id": "DocChunk",
+   "layer": "knowledge",
+   "key": "chunk_id",
+   "lifetime": "rebuildable",
+   "states": [
+    "indexed"
+   ],
+   "dataset": null,
+   "table": "doc_chunk"
+  },
+  {
+   "id": "GL-01",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "active",
+    "archived"
+   ],
+   "table": "m_gl_01",
+   "label": "会计科目",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "GL-02",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "draft",
+    "posted",
+    "reversed"
+   ],
+   "table": "m_gl_02",
+   "label": "凭证",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "GL-03",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "posted",
+    "archived"
+   ],
+   "table": "m_gl_03",
+   "label": "分录",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "GL-04",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "draft",
+    "active",
+    "retired"
+   ],
+   "table": "m_gl_04",
+   "label": "凭证模板",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "GL-05",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "draft",
+    "active",
+    "archived"
+   ],
+   "table": "m_gl_05",
+   "label": "辅助核算维度",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "GL-06",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "active",
+    "archived"
+   ],
+   "table": "m_gl_06",
+   "label": "辅助核算值",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "GL-07",
+   "layer": "behavior",
+   "key": "id",
+   "lifetime": "derived",
+   "states": [
+    "view"
+   ],
+   "table": "m_gl_07",
+   "label": "总账",
+   "note": "派生/视图对象，无独立生命周期"
+  },
+  {
+   "id": "GL-08",
+   "layer": "behavior",
+   "key": "id",
+   "lifetime": "derived",
+   "states": [
+    "view"
+   ],
+   "table": "m_gl_08",
+   "label": "明细账",
+   "note": "派生/视图对象，无独立生命周期"
+  },
+  {
+   "id": "GL-09",
+   "layer": "behavior",
+   "key": "id",
+   "lifetime": "derived",
+   "states": [
+    "view"
+   ],
+   "table": "m_gl_09",
+   "label": "试算平衡",
+   "note": "派生/视图对象，无独立生命周期"
+  },
+  {
+   "id": "GL-10",
+   "layer": "behavior",
+   "key": "id",
+   "lifetime": "derived",
+   "states": [
+    "view"
+   ],
+   "table": "m_gl_10",
+   "label": "科目余额表",
+   "note": "派生/视图对象，无独立生命周期"
+  },
+  {
+   "id": "GL-11",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "view"
+   ],
+   "table": "m_gl_11",
+   "label": "资产负债表",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "GL-12",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "view"
+   ],
+   "table": "m_gl_12",
+   "label": "利润表",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "GL-13",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "view"
+   ],
+   "table": "m_gl_13",
+   "label": "现金流量表",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "GL-14",
+   "layer": "behavior",
+   "key": "id",
+   "lifetime": "derived",
+   "states": [
+    "active",
+    "retired"
+   ],
+   "table": "m_gl_14",
+   "label": "报表模板",
+   "note": "派生/视图对象，无独立生命周期"
+  },
+  {
+   "id": "GL-15",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "open",
+    "closing",
+    "closed",
+    "reopened"
+   ],
+   "table": "m_gl_15",
+   "label": "期间",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "GL-16",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "recorded",
+    "archived"
+   ],
+   "table": "m_gl_16",
+   "label": "关账日志",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "GL-17",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "draft",
+    "posted"
+   ],
+   "table": "m_gl_17",
+   "label": "年结",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "GL-18",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "draft",
+    "active",
+    "archived"
+   ],
+   "table": "m_gl_18",
+   "label": "汇率",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "GL-19",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "draft",
+    "active",
+    "archived"
+   ],
+   "table": "m_gl_19",
+   "label": "币种",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "GL-20",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "view"
+   ],
+   "table": "m_gl_20",
+   "label": "外币折算",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "AR-01",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "active",
+    "suspended",
+    "blacklist"
+   ],
+   "table": "m_ar_01",
+   "label": "客户主数据",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "AR-02",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "draft",
+    "issued",
+    "red",
+    "paid"
+   ],
+   "table": "m_ar_02",
+   "label": "销售发票",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "AR-03",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "open",
+    "partial",
+    "settled",
+    "written_off"
+   ],
+   "table": "m_ar_03",
+   "label": "应收项",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "AR-04",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "received",
+    "bounced"
+   ],
+   "table": "m_ar_04",
+   "label": "收款单",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "AR-05",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "applied",
+    "reversed"
+   ],
+   "table": "m_ar_05",
+   "label": "核销",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "AR-06",
+   "layer": "behavior",
+   "key": "id",
+   "lifetime": "derived",
+   "states": [
+    "view"
+   ],
+   "table": "m_ar_06",
+   "label": "账龄",
+   "note": "派生/视图对象，无独立生命周期"
+  },
+  {
+   "id": "AR-07",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "calculated",
+    "approved"
+   ],
+   "table": "m_ar_07",
+   "label": "坏账准备",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "AR-08",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "approved",
+    "posted"
+   ],
+   "table": "m_ar_08",
+   "label": "坏账核销",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "AR-09",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "received",
+    "applied",
+    "refunded"
+   ],
+   "table": "m_ar_09",
+   "label": "预收款",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "AR-10",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "recognized",
+    "deferred"
+   ],
+   "table": "m_ar_10",
+   "label": "递延收入",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "AR-11",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "draft",
+    "sent",
+    "confirmed",
+    "disputed"
+   ],
+   "table": "m_ar_11",
+   "label": "对账单",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "AR-12",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "planned",
+    "sent",
+    "closed"
+   ],
+   "table": "m_ar_12",
+   "label": "催收计划",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "AP-01",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "active",
+    "suspended",
+    "blacklist"
+   ],
+   "table": "m_ap_01",
+   "label": "供应商主数据",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "AP-02",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "draft",
+    "matched",
+    "approved",
+    "posted"
+   ],
+   "table": "m_ap_02",
+   "label": "采购发票",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "AP-03",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "open",
+    "partial",
+    "settled"
+   ],
+   "table": "m_ap_03",
+   "label": "应付项",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "AP-04",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "draft",
+    "submitted",
+    "approved",
+    "paid",
+    "rejected"
+   ],
+   "table": "m_ap_04",
+   "label": "付款申请",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "AP-05",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "paid",
+    "failed"
+   ],
+   "table": "m_ap_05",
+   "label": "付款单",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "AP-06",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "pending",
+    "matched",
+    "exception"
+   ],
+   "table": "m_ap_06",
+   "label": "三单匹配",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "AP-07",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "paid",
+    "applied",
+    "refunded"
+   ],
+   "table": "m_ap_07",
+   "label": "预付账款",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "AP-08",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "estimated",
+    "reversed",
+    "posted"
+   ],
+   "table": "m_ap_08",
+   "label": "暂估入库",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "AP-09",
+   "layer": "behavior",
+   "key": "id",
+   "lifetime": "derived",
+   "states": [
+    "view"
+   ],
+   "table": "m_ap_09",
+   "label": "应付账龄",
+   "note": "派生/视图对象，无独立生命周期"
+  },
+  {
+   "id": "FA-01",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "in_stock",
+    "assigned",
+    "retired",
+    "disposed"
+   ],
+   "table": "m_fa_01",
+   "label": "资产卡片",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "FA-02",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "draft",
+    "active",
+    "retired"
+   ],
+   "table": "m_fa_02",
+   "label": "资产类别",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "FA-03",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "calculated",
+    "posted"
+   ],
+   "table": "m_fa_03",
+   "label": "折旧",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "FA-04",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "assigned",
+    "returned",
+    "transferred"
+   ],
+   "table": "m_fa_04",
+   "label": "领用/归还",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "FA-05",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "tested",
+    "posted"
+   ],
+   "table": "m_fa_05",
+   "label": "资产减值",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "FA-06",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "approved",
+    "posted"
+   ],
+   "table": "m_fa_06",
+   "label": "资产处置",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "FA-07",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "planned",
+    "counting",
+    "done"
+   ],
+   "table": "m_fa_07",
+   "label": "资产盘点",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "FA-08",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "in_progress",
+    "transferred"
+   ],
+   "table": "m_fa_08",
+   "label": "在建工程",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "CO-01",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "draft",
+    "submitted",
+    "approved",
+    "posted",
+    "rejected"
+   ],
+   "table": "m_co_01",
+   "label": "费用报销",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "CO-02",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "open",
+    "closed"
+   ],
+   "table": "m_co_02",
+   "label": "预算",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "CO-03",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "consumed",
+    "released"
+   ],
+   "table": "m_co_03",
+   "label": "预算占用/释放",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "CO-04",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "draft",
+    "active",
+    "retired"
+   ],
+   "table": "m_co_04",
+   "label": "成本中心",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "CO-05",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "draft",
+    "posted"
+   ],
+   "table": "m_co_05",
+   "label": "成本分摊",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "CO-06",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "active",
+    "retired"
+   ],
+   "table": "m_co_06",
+   "label": "分摊规则",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "CO-07",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "active",
+    "revised"
+   ],
+   "table": "m_co_07",
+   "label": "标准成本",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "CO-08",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "calculated",
+    "confirmed",
+    "archived"
+   ],
+   "table": "m_co_08",
+   "label": "成本差异",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "CO-09",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "calculated",
+    "confirmed",
+    "archived"
+   ],
+   "table": "m_co_09",
+   "label": "产品成本",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "CO-10",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "draft",
+    "posted"
+   ],
+   "table": "m_co_10",
+   "label": "内部结算",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "TR-01",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "active",
+    "closed"
+   ],
+   "table": "m_tr_01",
+   "label": "银行账户",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "TR-02",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "imported",
+    "matched",
+    "unmatched"
+   ],
+   "table": "m_tr_02",
+   "label": "银行流水",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "TR-03",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "open",
+    "balanced",
+    "exception"
+   ],
+   "table": "m_tr_03",
+   "label": "银行对账",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "TR-04",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "draft",
+    "approved",
+    "executed"
+   ],
+   "table": "m_tr_04",
+   "label": "资金计划",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "TR-05",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "received",
+    "endorsed",
+    "discounted",
+    "matured"
+   ],
+   "table": "m_tr_05",
+   "label": "票据",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "TR-06",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "active",
+    "repaid"
+   ],
+   "table": "m_tr_06",
+   "label": "借款",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "TX-01",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "draft",
+    "active",
+    "retired"
+   ],
+   "table": "m_tx_01",
+   "label": "税种",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "TX-02",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "calculated",
+    "declared"
+   ],
+   "table": "m_tx_02",
+   "label": "销项税",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "TX-03",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "calculated",
+    "declared",
+    "transferred_out"
+   ],
+   "table": "m_tx_03",
+   "label": "进项税",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "TX-04",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "draft",
+    "filed",
+    "paid"
+   ],
+   "table": "m_tx_04",
+   "label": "增值税申报",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "TX-05",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "calculated",
+    "declared",
+    "paid"
+   ],
+   "table": "m_tx_05",
+   "label": "个税代扣",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "TX-06",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "calculated",
+    "declared",
+    "paid"
+   ],
+   "table": "m_tx_06",
+   "label": "社保公积金",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "TX-07",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "calculated",
+    "declared",
+    "paid"
+   ],
+   "table": "m_tx_07",
+   "label": "企业所得税",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "TX-08",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "calculated",
+    "declared"
+   ],
+   "table": "m_tx_08",
+   "label": "印花税/附加",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "PR-01",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "draft",
+    "calculated",
+    "approved",
+    "paid"
+   ],
+   "table": "m_pr_01",
+   "label": "薪酬批次",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "PR-02",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "calculated",
+    "approved",
+    "paid",
+    "archived"
+   ],
+   "table": "m_pr_02",
+   "label": "薪酬明细",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "PR-03",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "calculated",
+    "approved",
+    "paid"
+   ],
+   "table": "m_pr_03",
+   "label": "奖金",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "PR-04",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "calculated",
+    "declared"
+   ],
+   "table": "m_pr_04",
+   "label": "个税汇算",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "IC-01",
+   "layer": "behavior",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "pending",
+    "completed",
+    "rejected",
+    "cancelled"
+   ],
+   "table": "m_ic_01",
+   "label": "审批流",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "IC-02",
+   "layer": "behavior",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "pending",
+    "done",
+    "delegated",
+    "escalated"
+   ],
+   "table": "m_ic_02",
+   "label": "审批任务",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "IC-03",
+   "layer": "behavior",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "draft",
+    "active",
+    "retired"
+   ],
+   "table": "m_ic_03",
+   "label": "职责分离矩阵",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "IC-04",
+   "layer": "behavior",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "recorded",
+    "archived"
+   ],
+   "table": "m_ic_04",
+   "label": "审计日志",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "IC-05",
+   "layer": "behavior",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "anchored",
+    "archived"
+   ],
+   "table": "m_ic_05",
+   "label": "锚点",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "IC-06",
+   "layer": "behavior",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "active",
+    "retired"
+   ],
+   "table": "m_ic_06",
+   "label": "权限策略",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "IC-07",
+   "layer": "behavior",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "draft",
+    "active",
+    "retired"
+   ],
+   "table": "m_ic_07",
+   "label": "数据分级",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "IC-08",
+   "layer": "behavior",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "uploaded",
+    "linked"
+   ],
+   "table": "m_ic_08",
+   "label": "凭证附件",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "SC-01",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "active",
+    "obsolete"
+   ],
+   "table": "m_sc_01",
+   "label": "物料主数据",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "SC-02",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "draft",
+    "active",
+    "retired"
+   ],
+   "table": "m_sc_02",
+   "label": "物料类别",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "SC-03",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "applied",
+    "reviewed",
+    "approved",
+    "rejected"
+   ],
+   "table": "m_sc_03",
+   "label": "供应商准入",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "SC-04",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "calculated",
+    "confirmed",
+    "archived"
+   ],
+   "table": "m_sc_04",
+   "label": "供应商绩效",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "SC-05",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "draft",
+    "submitted",
+    "approved",
+    "rejected",
+    "ordered",
+    "closed"
+   ],
+   "table": "m_sc_05",
+   "label": "采购申请",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "SC-06",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "open",
+    "closed",
+    "cancelled"
+   ],
+   "table": "m_sc_06",
+   "label": "询价比价",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "SC-07",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "open",
+    "received",
+    "closed",
+    "cancelled"
+   ],
+   "table": "m_sc_07",
+   "label": "采购订单",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "SC-08",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "received",
+    "rejected",
+    "returned"
+   ],
+   "table": "m_sc_08",
+   "label": "收货单",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "SC-09",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "pending",
+    "passed",
+    "failed",
+    "concession"
+   ],
+   "table": "m_sc_09",
+   "label": "质检单",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "SC-10",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "requested",
+    "approved",
+    "posted"
+   ],
+   "table": "m_sc_10",
+   "label": "退货折让",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "SC-11",
+   "layer": "behavior",
+   "key": "id",
+   "lifetime": "derived",
+   "states": [
+    "view"
+   ],
+   "table": "m_sc_11",
+   "label": "库存余额",
+   "note": "派生/视图对象，无独立生命周期"
+  },
+  {
+   "id": "SC-12",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "recorded",
+    "archived"
+   ],
+   "table": "m_sc_12",
+   "label": "库存流水",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "SC-13",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "draft",
+    "active",
+    "retired"
+   ],
+   "table": "m_sc_13",
+   "label": "仓库",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "SC-14",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "draft",
+    "active",
+    "retired"
+   ],
+   "table": "m_sc_14",
+   "label": "库位",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "SC-15",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "active",
+    "consumed",
+    "expired"
+   ],
+   "table": "m_sc_15",
+   "label": "批次/序列号",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "SC-16",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "draft",
+    "shipped",
+    "received"
+   ],
+   "table": "m_sc_16",
+   "label": "调拨",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "SC-17",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "planned",
+    "counting",
+    "done"
+   ],
+   "table": "m_sc_17",
+   "label": "盘点",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "SC-18",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "draft",
+    "active",
+    "retired"
+   ],
+   "table": "m_sc_18",
+   "label": "安全库存",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "SC-19",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "open",
+    "acknowledged",
+    "closed"
+   ],
+   "table": "m_sc_19",
+   "label": "库存预警",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "SC-20",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "draft",
+    "approved"
+   ],
+   "table": "m_sc_20",
+   "label": "需求预测",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "SC-21",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "planned",
+    "released"
+   ],
+   "table": "m_sc_21",
+   "label": "MRP运算",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "SC-22",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "planned",
+    "released",
+    "in_progress",
+    "completed",
+    "closed"
+   ],
+   "table": "m_sc_22",
+   "label": "生产工单",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "SC-23",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "issued",
+    "returned"
+   ],
+   "table": "m_sc_23",
+   "label": "领料",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "SC-24",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "issued",
+    "received",
+    "settled"
+   ],
+   "table": "m_sc_24",
+   "label": "委外加工",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "SC-25",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "draft",
+    "confirmed",
+    "shipped",
+    "invoiced",
+    "paid",
+    "cancelled"
+   ],
+   "table": "m_sc_25",
+   "label": "销售订单",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "SC-26",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "picked",
+    "shipped",
+    "delivered",
+    "returned"
+   ],
+   "table": "m_sc_26",
+   "label": "发货单",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "SC-27",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "requested",
+    "approved",
+    "received",
+    "credited"
+   ],
+   "table": "m_sc_27",
+   "label": "销售退货",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "SC-28",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "active",
+    "frozen"
+   ],
+   "table": "m_sc_28",
+   "label": "信用额度",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "SC-29",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "active",
+    "retired"
+   ],
+   "table": "m_sc_29",
+   "label": "价格策略",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "SC-30",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "invited",
+    "active"
+   ],
+   "table": "m_sc_30",
+   "label": "供应商协同",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "HR-01",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "active",
+    "archived"
+   ],
+   "table": "m_hr_01",
+   "label": "组织",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "HR-02",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "active",
+    "archived"
+   ],
+   "table": "m_hr_02",
+   "label": "岗位",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "HR-03",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "probation",
+    "active",
+    "left"
+   ],
+   "table": "m_hr_03",
+   "label": "员工",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "HR-04",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "open",
+    "filled",
+    "closed"
+   ],
+   "table": "m_hr_04",
+   "label": "招聘需求",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "HR-05",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "applied",
+    "screened",
+    "interview",
+    "offer",
+    "hired",
+    "rejected"
+   ],
+   "table": "m_hr_05",
+   "label": "候选人",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "HR-06",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "issued",
+    "accepted",
+    "declined"
+   ],
+   "table": "m_hr_06",
+   "label": "Offer",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "HR-07",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "in_progress",
+    "probation",
+    "confirmed",
+    "cancelled"
+   ],
+   "table": "m_hr_07",
+   "label": "入职",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "HR-08",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "requested",
+    "approved",
+    "handover",
+    "done"
+   ],
+   "table": "m_hr_08",
+   "label": "离职",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "HR-09",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "recorded",
+    "exception"
+   ],
+   "table": "m_hr_09",
+   "label": "考勤",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "HR-10",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "active",
+    "closed",
+    "archived"
+   ],
+   "table": "m_hr_10",
+   "label": "假勤额度",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "HR-11",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "submitted",
+    "approved",
+    "rejected",
+    "cancelled"
+   ],
+   "table": "m_hr_11",
+   "label": "请假",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "HR-12",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "draft",
+    "submitted",
+    "self_reviewed",
+    "manager_reviewed",
+    "calibrated"
+   ],
+   "table": "m_hr_12",
+   "label": "绩效目标",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "HR-13",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "self",
+    "manager",
+    "calibration"
+   ],
+   "table": "m_hr_13",
+   "label": "绩效评审",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "HR-14",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "active",
+    "scored"
+   ],
+   "table": "m_hr_14",
+   "label": "OKR",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "HR-15",
+   "layer": "business",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "planned",
+    "ongoing",
+    "completed"
+   ],
+   "table": "m_hr_15",
+   "label": "培训",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "KB-01",
+   "layer": "knowledge",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "active",
+    "archived"
+   ],
+   "table": "m_kb_01",
+   "label": "文档",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "KB-02",
+   "layer": "behavior",
+   "key": "id",
+   "lifetime": "derived",
+   "states": [
+    "indexed",
+    "archived"
+   ],
+   "table": "m_kb_02",
+   "label": "分块",
+   "note": "派生/视图对象，无独立生命周期"
+  },
+  {
+   "id": "KB-03",
+   "layer": "behavior",
+   "key": "id",
+   "lifetime": "derived",
+   "states": [
+    "indexed",
+    "archived"
+   ],
+   "table": "m_kb_03",
+   "label": "向量",
+   "note": "派生/视图对象，无独立生命周期"
+  },
+  {
+   "id": "KB-04",
+   "layer": "behavior",
+   "key": "id",
+   "lifetime": "derived",
+   "states": [
+    "draft",
+    "active",
+    "retired"
+   ],
+   "table": "m_kb_04",
+   "label": "检索评测",
+   "note": "派生/视图对象，无独立生命周期"
+  },
+  {
+   "id": "KB-05",
+   "layer": "behavior",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "active",
+    "deprecated"
+   ],
+   "table": "m_kb_05",
+   "label": "数据契约",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "KB-06",
+   "layer": "behavior",
+   "key": "id",
+   "lifetime": "derived",
+   "states": [
+    "active",
+    "archived"
+   ],
+   "table": "m_kb_06",
+   "label": "数据地图",
+   "note": "派生/视图对象，无独立生命周期"
+  },
+  {
+   "id": "KB-07",
+   "layer": "behavior",
+   "key": "id",
+   "lifetime": "derived",
+   "states": [
+    "recorded",
+    "archived"
+   ],
+   "table": "m_kb_07",
+   "label": "血缘",
+   "note": "派生/视图对象，无独立生命周期"
+  },
+  {
+   "id": "KB-08",
+   "layer": "behavior",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "scheduled",
+    "running",
+    "ok",
+    "failed"
+   ],
+   "table": "m_kb_08",
+   "label": "ETL 任务",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "KB-09",
+   "layer": "behavior",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "active",
+    "disabled"
+   ],
+   "table": "m_kb_09",
+   "label": "连接器",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "KB-10",
+   "layer": "behavior",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "succeeded",
+    "failed"
+   ],
+   "table": "m_kb_10",
+   "label": "动作",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "KB-11",
+   "layer": "behavior",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "recorded",
+    "archived"
+   ],
+   "table": "m_kb_11",
+   "label": "事件",
+   "note": "业务对象，状态机由目录声明"
+  },
+  {
+   "id": "KB-12",
+   "layer": "behavior",
+   "key": "id",
+   "lifetime": "lifecycle",
+   "states": [
+    "active",
+    "merged"
+   ],
+   "table": "m_kb_12",
+   "label": "主数据",
+   "note": "业务对象，状态机由目录声明"
+  }
+ ],
+ "relations": [
+  {
+   "id": "R01",
+   "src": "Employee",
+   "dst": "OrgUnit",
+   "name": "belongs_to",
+   "card": "N:1",
+   "required": true
+  },
+  {
+   "id": "R02",
+   "src": "Employee",
+   "dst": "Employee",
+   "name": "reports_to",
+   "card": "N:1",
+   "required": false,
+   "acyclic": true
+  },
+  {
+   "id": "R03",
+   "src": "PurchaseRequest",
+   "dst": "Supplier",
+   "name": "from_supplier",
+   "card": "N:1",
+   "required": true
+  },
+  {
+   "id": "R04",
+   "src": "PurchaseRequest",
+   "dst": "Employee",
+   "name": "requested_by",
+   "card": "N:1",
+   "required": true
+  },
+  {
+   "id": "R05",
+   "src": "PurchaseOrder",
+   "dst": "PurchaseRequest",
+   "name": "fulfills",
+   "card": "1:1",
+   "required": true
+  },
+  {
+   "id": "R06",
+   "src": "GoodsReceipt",
+   "dst": "PurchaseOrder",
+   "name": "receives",
+   "card": "N:1",
+   "required": true
+  },
+  {
+   "id": "R07",
+   "src": "Invoice",
+   "dst": "ARItem",
+   "name": "billed_as",
+   "card": "1:1",
+   "required": true
+  },
+  {
+   "id": "R08",
+   "src": "ARItem",
+   "dst": "Customer",
+   "name": "owed_by",
+   "card": "N:1",
+   "required": true
+  },
+  {
+   "id": "R09",
+   "src": "Allocation",
+   "dst": "Receipt",
+   "name": "applied_receipt",
+   "card": "N:1",
+   "required": true
+  },
+  {
+   "id": "R10",
+   "src": "Allocation",
+   "dst": "ARItem",
+   "name": "settles",
+   "card": "N:1",
+   "required": true
+  },
+  {
+   "id": "R11",
+   "src": "Expense",
+   "dst": "Employee",
+   "name": "claimed_by",
+   "card": "N:1",
+   "required": true
+  },
+  {
+   "id": "R12",
+   "src": "Expense",
+   "dst": "Voucher",
+   "name": "posted_as",
+   "card": "1:1",
+   "required": false
+  },
+  {
+   "id": "R13",
+   "src": "VoucherLine",
+   "dst": "Voucher",
+   "name": "belongs_to",
+   "card": "N:1",
+   "required": true
+  },
+  {
+   "id": "R14",
+   "src": "VoucherLine",
+   "dst": "Account",
+   "name": "accounted_to",
+   "card": "N:1",
+   "required": true
+  },
+  {
+   "id": "R15",
+   "src": "Timesheet",
+   "dst": "Project",
+   "name": "charges",
+   "card": "N:1",
+   "required": true
+  },
+  {
+   "id": "R16",
+   "src": "Milestone",
+   "dst": "Project",
+   "name": "of_project",
+   "card": "N:1",
+   "required": true
+  },
+  {
+   "id": "R17",
+   "src": "Asset",
+   "dst": "Employee",
+   "name": "assigned_to",
+   "card": "N:1",
+   "required": false
+  },
+  {
+   "id": "R18",
+   "src": "PayrollItem",
+   "dst": "PayrollRun",
+   "name": "belongs_to",
+   "card": "N:1",
+   "required": true
+  },
+  {
+   "id": "R19",
+   "src": "PayrollItem",
+   "dst": "Employee",
+   "name": "pays",
+   "card": "N:1",
+   "required": true
+  },
+  {
+   "id": "R20",
+   "src": "Candidate",
+   "dst": "Offer",
+   "name": "converted_to",
+   "card": "1:1",
+   "required": false
+  },
+  {
+   "id": "R21",
+   "src": "Offer",
+   "dst": "Employee",
+   "name": "creates",
+   "card": "1:1",
+   "required": false
+  },
+  {
+   "id": "R22",
+   "src": "OnboardingCase",
+   "dst": "Employee",
+   "name": "onboards",
+   "card": "1:1",
+   "required": true
+  },
+  {
+   "id": "R23",
+   "src": "DocChunk",
+   "dst": "Document",
+   "name": "from_doc",
+   "card": "N:1",
+   "required": true
+  },
+  {
+   "id": "R24",
+   "src": "ApprovalInstance",
+   "dst": "ActionRun",
+   "name": "recorded_as",
+   "card": "1:N",
+   "required": true
+  }
+ ],
+ "axioms": [
+  {
+   "id": "AX01",
+   "name": "借贷平衡",
+   "sql": "SELECT COUNT(*) c FROM (SELECT v.voucher_id, SUM(CASE WHEN l.direction='debit' THEN l.amount_cents ELSE 0 END) d, SUM(CASE WHEN l.direction='credit' THEN l.amount_cents ELSE 0 END) cr FROM voucher v JOIN voucher_line l ON l.voucher_id=v.voucher_id GROUP BY v.voucher_id HAVING d<>cr)",
+   "expect": 0
+  },
+  {
+   "id": "AX02",
+   "name": "金额整数分",
+   "sql": "SELECT COUNT(*) c FROM voucher_line WHERE amount_cents <> ROUND(amount_cents)",
+   "expect": 0
+  },
+  {
+   "id": "AX03",
+   "name": "凭证状态单向",
+   "sql": "SELECT COUNT(*) c FROM voucher WHERE status NOT IN ('draft','posted','reversed')",
+   "expect": 0
+  },
+  {
+   "id": "AX04",
+   "name": "已过账不可改（触发器存在）",
+   "sql": "SELECT COUNT(*) c FROM sqlite_master WHERE type='trigger' AND name IN ('trg_voucher_line_no_update','trg_voucher_line_no_delete','trg_voucher_no_update','trg_voucher_no_delete')",
+   "expect": 4
+  },
+  {
+   "id": "AX05",
+   "name": "库存不为负",
+   "sql": "SELECT COUNT(*) c FROM stock_balance WHERE qty < 0",
+   "expect": 0
+  },
+  {
+   "id": "AX06",
+   "name": "AR 未收不超原额",
+   "sql": "SELECT COUNT(*) c FROM ar_item WHERE received > amount + 0.005",
+   "expect": 0
+  },
+  {
+   "id": "AX07",
+   "name": "AR 状态与实收一致",
+   "sql": "SELECT COUNT(*) c FROM ar_item WHERE (status='settled' AND received < amount-0.005) OR (status='open' AND received > 0.005)",
+   "expect": 0
+  },
+  {
+   "id": "AX08",
+   "name": "资产净值不高于原值",
+   "sql": "SELECT COUNT(*) c FROM asset WHERE book_value > original_net + 0.005",
+   "expect": 0
+  },
+  {
+   "id": "AX09",
+   "name": "报销必须有凭证才算 posted",
+   "sql": "SELECT COUNT(*) c FROM expense WHERE status='posted' AND (voucher_id IS NULL OR voucher_id='')",
+   "expect": 0
+  },
+  {
+   "id": "AX10",
+   "name": "薪酬 gross = net + 社保 + 个税",
+   "sql": "SELECT COUNT(*) c FROM payroll_item WHERE ABS(gross - net - social_insurance - tax) > 0.005",
+   "expect": 0
+  },
+  {
+   "id": "AX11",
+   "name": "审计链连续（无断号）",
+   "sql": "SELECT COUNT(*) c FROM audit_log WHERE prev_hash IS NULL OR hash IS NULL",
+   "expect": 0
+  },
+  {
+   "id": "AX12",
+   "name": "每个 chunk 必有文档",
+   "sql": "SELECT COUNT(*) c FROM doc_chunk WHERE document_id NOT IN (SELECT document_id FROM document)",
+   "expect": 0
+  },
+  {
+   "id": "AX13",
+   "name": "已过账凭证必须有分录",
+   "sql": "SELECT COUNT(*) c FROM voucher v WHERE v.status='posted' AND NOT EXISTS (SELECT 1 FROM voucher_line l WHERE l.voucher_id=v.voucher_id)",
+   "expect": 0
+  },
+  {
+   "id": "AX14",
+   "name": "银行存款余额不为负",
+   "sql": "SELECT COUNT(*) c FROM (SELECT SUM(CASE WHEN direction='debit' THEN amount_cents ELSE -amount_cents END) b FROM voucher_line l JOIN voucher v ON v.voucher_id=l.voucher_id WHERE l.account_code='1002' AND v.status='posted' HAVING b < 0)",
+   "expect": 0
+  },
+  {
+   "id": "AX15",
+   "name": "模块表 status 必须在目录声明内",
+   "sql": "SELECT COUNT(*) c FROM m_tx_01 WHERE status NOT IN ('draft','active','retired')",
+   "expect": 0
+  },
+  {
+   "id": "AX16",
+   "name": "图谱边必须指向存在的对象类型",
+   "sql": "SELECT COUNT(*) c FROM edge WHERE src_type NOT IN (SELECT id FROM (SELECT 'Voucher' id UNION SELECT 'VoucherLine' UNION SELECT 'Employee' UNION SELECT 'OrgUnit' UNION SELECT 'PurchaseRequest' UNION SELECT 'PurchaseOrder' UNION SELECT 'GoodsReceipt' UNION SELECT 'ARItem' UNION SELECT 'Invoice' UNION SELECT 'Customer' UNION SELECT 'Receipt' UNION SELECT 'Allocation' UNION SELECT 'Expense' UNION SELECT 'Timesheet' UNION SELECT 'Project' UNION SELECT 'Milestone' UNION SELECT 'Asset' UNION SELECT 'DocChunk' UNION SELECT 'Document' UNION SELECT 'Account'))",
+   "expect": 0
+  }
+ ]
+}

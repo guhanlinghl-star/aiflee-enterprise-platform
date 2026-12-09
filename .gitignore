@@ -1,0 +1,23 @@
+# 大文件/生成物不入库
+output/
+repos/
+node_modules/
+web/data/*.db
+web/data/*.db-*
+web/data/*.db-wal
+web/data/*.db-shm
+web/data/company.db*
+web/data/audit/anchors.jsonl
+web/backups/
+backups/*.json
+backups/*.jsonl
+backups/*.md
+*.mp3
+*.mp4
+*.zip
+.DS_Store
+backups/
+web/screenshots/
+web/qa/
+web/data/talent-data.json
+web/data/kb/

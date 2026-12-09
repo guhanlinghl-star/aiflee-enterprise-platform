@@ -1,0 +1,88 @@
+{
+ "id": "AUTO_KB_04",
+ "name": "检索评测",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "knowledge"
+ ],
+ "objects": [
+  {
+   "id": "KB-04",
+   "name": "检索评测",
+   "layer": "business",
+   "states": [
+    "draft",
+    "active",
+    "retired"
+   ],
+   "fields": [
+    "case_id",
+    "query",
+    "expect",
+    "recall"
+   ],
+   "transitions": [
+    {
+     "from": "draft",
+     "to": "active"
+    },
+    {
+     "from": "draft",
+     "to": "retired"
+    },
+    {
+     "from": "active",
+     "to": "retired"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "KB-04",
+   "verb": "create",
+   "actor": "knowledge",
+   "title": "新建检索评测",
+   "consumes": [
+    "case_id",
+    "query",
+    "expect"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "KB-04",
+   "verb": "transition",
+   "actor": "knowledge",
+   "title": "检索评测状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "检索评测 状态必须在目录声明内：draft/active/retired",
+   "check": "status IN ('draft','active','retired')"
+  }
+ ]
+}

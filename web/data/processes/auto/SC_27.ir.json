@@ -1,0 +1,101 @@
+{
+ "id": "AUTO_SC_27",
+ "name": "销售退货",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "supply"
+ ],
+ "objects": [
+  {
+   "id": "SC-27",
+   "name": "销售退货",
+   "layer": "business",
+   "states": [
+    "requested",
+    "approved",
+    "received",
+    "credited"
+   ],
+   "fields": [
+    "return_id",
+    "order_id",
+    "qty",
+    "amount"
+   ],
+   "transitions": [
+    {
+     "from": "requested",
+     "to": "approved"
+    },
+    {
+     "from": "requested",
+     "to": "received"
+    },
+    {
+     "from": "requested",
+     "to": "credited"
+    },
+    {
+     "from": "approved",
+     "to": "received"
+    },
+    {
+     "from": "approved",
+     "to": "credited"
+    },
+    {
+     "from": "received",
+     "to": "credited"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "SC-27",
+   "verb": "create",
+   "actor": "supply",
+   "title": "新建销售退货",
+   "consumes": [
+    "return_id",
+    "order_id",
+    "qty"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "SC-27",
+   "verb": "transition",
+   "actor": "supply",
+   "title": "销售退货状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "销售退货 状态必须在目录声明内：requested/approved/received/credited",
+   "check": "status IN ('requested','approved','received','credited')"
+  }
+ ]
+}

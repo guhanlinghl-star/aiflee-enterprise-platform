@@ -1,0 +1,79 @@
+{
+ "id": "AUTO_GL_03",
+ "name": "分录",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "GL-03",
+   "name": "分录",
+   "layer": "business",
+   "states": [
+    "posted",
+    "archived"
+   ],
+   "fields": [
+    "voucher_id",
+    "account_code",
+    "direction",
+    "amount_cents"
+   ],
+   "transitions": [
+    {
+     "from": "posted",
+     "to": "archived"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "GL-03",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建分录",
+   "consumes": [
+    "voucher_id",
+    "account_code",
+    "direction"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "event_sourced",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "GL-03",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "分录状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "event_sourced",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "分录 状态必须在目录声明内：posted/archived",
+   "check": "status IN ('posted','archived')"
+  }
+ ]
+}

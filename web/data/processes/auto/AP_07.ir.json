@@ -1,0 +1,87 @@
+{
+ "id": "AUTO_AP_07",
+ "name": "预付账款",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "AP-07",
+   "name": "预付账款",
+   "layer": "business",
+   "states": [
+    "paid",
+    "applied",
+    "refunded"
+   ],
+   "fields": [
+    "supplier",
+    "amount",
+    "at"
+   ],
+   "transitions": [
+    {
+     "from": "paid",
+     "to": "applied"
+    },
+    {
+     "from": "paid",
+     "to": "refunded"
+    },
+    {
+     "from": "applied",
+     "to": "refunded"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "AP-07",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建预付账款",
+   "consumes": [
+    "supplier",
+    "amount",
+    "at"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "AP-07",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "预付账款状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "预付账款 状态必须在目录声明内：paid/applied/refunded",
+   "check": "status IN ('paid','applied','refunded')"
+  }
+ ]
+}

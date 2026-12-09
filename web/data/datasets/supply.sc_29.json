@@ -1,0 +1,89 @@
+{
+  "dataset": "supply.sc_29",
+  "objectType": "SC-29",
+  "ownerDomain": "supply",
+  "systemOfRecord": "platform",
+  "grain": "one row per record",
+  "primaryKey": [
+    "id"
+  ],
+  "schemaVersion": "1.0.0",
+  "access": {
+    "roles": [
+      "admin",
+      "auditor"
+    ]
+  },
+  "sla": {
+    "freshnessMinutes": 60,
+    "qualityRules": []
+  },
+  "source": {
+    "system": "platform",
+    "tables": [
+      "m_sc_29"
+    ],
+    "mode": "api"
+  },
+  "fields": [
+    {
+      "name": "id",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "policy_id",
+      "type": "string",
+      "nullable": true,
+      "pii": "none"
+    },
+    {
+      "name": "customer",
+      "type": "string",
+      "nullable": true,
+      "pii": "none"
+    },
+    {
+      "name": "item",
+      "type": "string",
+      "nullable": true,
+      "pii": "none"
+    },
+    {
+      "name": "price",
+      "type": "number",
+      "nullable": true,
+      "pii": "none"
+    },
+    {
+      "name": "valid_from",
+      "type": "string",
+      "nullable": true,
+      "pii": "none"
+    }
+  ],
+  "quality": [],
+  "lineage": {
+    "upstream": [],
+    "downstream": []
+  },
+  "storage": {
+    "tier": "hot",
+    "retentionDays": 7300,
+    "retentionYears": 20,
+    "partitionBy": [
+      "id"
+    ],
+    "format": "iceberg",
+    "engine": [
+      "postgres"
+    ],
+    "objectLock": false,
+    "rebuildable": false,
+    "disposal": "never",
+    "legalHold": true,
+    "archiveMedia": "ssd",
+    "restoreSla": "4h"
+  }
+}

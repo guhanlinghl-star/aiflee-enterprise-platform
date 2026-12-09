@@ -1,0 +1,400 @@
+{
+ "version": "1.0.0",
+ "generatedAt": "2026-12-09T06:32:43.297Z",
+ "agents": [
+  {
+   "id": "AG-SRC",
+   "name": "数据源 Agent",
+   "stage": "接入",
+   "modules": [
+    "01",
+    "02"
+   ],
+   "reads": [
+    "文件/库/API"
+   ],
+   "writes": [
+    "source_registry",
+    "intake_run"
+   ],
+   "tools": [
+    "connector",
+    "schema-probe"
+   ],
+   "autonomy": "L2",
+   "checkpoint": "源可枚举 + 字段契约存在",
+   "fail": "缺源 → blocked(source_missing)，不猜"
+  },
+  {
+   "id": "AG-PARSE",
+   "name": "解析 Agent",
+   "stage": "解析",
+   "modules": [
+    "03"
+   ],
+   "reads": [
+    "原始文件"
+   ],
+   "writes": [
+    "document",
+    "doc_chunk(粗)"
+   ],
+   "tools": [
+    "docling",
+    "paddleocr",
+    "tree-sitter"
+   ],
+   "autonomy": "L2",
+   "checkpoint": "页码/表格可定位",
+   "fail": "格式不支持 → 标 unsupported，不伪造文本"
+  },
+  {
+   "id": "AG-CLEAN",
+   "name": "清洗 Agent",
+   "stage": "清洗",
+   "modules": [
+    "04"
+   ],
+   "reads": [
+    "doc_chunk(粗)"
+   ],
+   "writes": [
+    "doc_chunk(净)",
+    "quality_report"
+   ],
+   "tools": [
+    "dedupe",
+    "normalize",
+    "pii-scan"
+   ],
+   "autonomy": "L2",
+   "checkpoint": "重复率/空值率达标",
+   "fail": "质量分低 → 隔离待人工，不静默入库"
+  },
+  {
+   "id": "AG-CHUNK",
+   "name": "分块 Agent",
+   "stage": "分块",
+   "modules": [
+    "05"
+   ],
+   "reads": [
+    "doc_chunk(净)"
+   ],
+   "writes": [
+    "doc_chunk(节/块)",
+    "document"
+   ],
+   "tools": [
+    "semantic-split"
+   ],
+   "autonomy": "L1",
+   "checkpoint": "父子块可回指",
+   "fail": "边界不明 → 按段落退化"
+  },
+  {
+   "id": "AG-EMBED",
+   "name": "向量 Agent",
+   "stage": "向量化",
+   "modules": [
+    "10"
+   ],
+   "reads": [
+    "chunk 文本"
+   ],
+   "writes": [
+    "embedding",
+    "embedding_version"
+   ],
+   "tools": [
+    "bge-m3/e5",
+    "quantize"
+   ],
+   "autonomy": "L2",
+   "checkpoint": "向量模型版本写入",
+   "fail": "模型不匹配版本 → 拒绝混用"
+  },
+  {
+   "id": "AG-KG",
+   "name": "图谱 Agent",
+   "stage": "图谱化",
+   "modules": [
+    "06",
+    "07",
+    "08",
+    "09"
+   ],
+   "reads": [
+    "chunk + 本体"
+   ],
+   "writes": [
+    "kg_triple",
+    "edge_bitemporal"
+   ],
+   "tools": [
+    "ner",
+    "re",
+    "entity-link",
+    "owl/shacl"
+   ],
+   "autonomy": "L1",
+   "checkpoint": "每条三元组带证据与置信度",
+   "fail": "冲突 → 标 conflict，不覆盖"
+  },
+  {
+   "id": "AG-INDEX",
+   "name": "索引 Agent",
+   "stage": "索引",
+   "modules": [
+    "11",
+    "12",
+    "13"
+   ],
+   "reads": [
+    "chunk + 向量 + 边"
+   ],
+   "writes": [
+    "inverted",
+    "ann",
+    "graph_index"
+   ],
+   "tools": [
+    "iceberg",
+    "hnsw/ivf",
+    "opensearch"
+   ],
+   "autonomy": "L2",
+   "checkpoint": "索引可重建、快照可回滚",
+   "fail": "重建失败 → 保留旧索引并告警"
+  },
+  {
+   "id": "AG-RETRIEVE",
+   "name": "检索 Agent",
+   "stage": "检索",
+   "modules": [
+    "25",
+    "14"
+   ],
+   "reads": [
+    "查询 + 索引"
+   ],
+   "writes": [
+    "候选集",
+    "检索轨迹"
+   ],
+   "tools": [
+    "bm25",
+    "dense",
+    "rrf",
+    "route"
+   ],
+   "autonomy": "L1",
+   "checkpoint": "每路召回数可解释",
+   "fail": "某路空 → 降级并标注"
+  },
+  {
+   "id": "AG-RANK",
+   "name": "排序 Agent",
+   "stage": "排序",
+   "modules": [
+    "15",
+    "28"
+   ],
+   "reads": [
+    "候选集"
+   ],
+   "writes": [
+    "排序结果",
+    "证据链"
+   ],
+   "tools": [
+    "cross-encoder",
+    "late-maxsim",
+    "ltr"
+   ],
+   "autonomy": "L1",
+   "checkpoint": "逐条给证据引用",
+   "fail": "证据不齐 → 标不完整或拒答"
+  },
+  {
+   "id": "AG-GOV",
+   "name": "治理 Agent",
+   "stage": "治理",
+   "modules": [
+    "18",
+    "26"
+   ],
+   "reads": [
+    "身份/策略"
+   ],
+   "writes": [
+    "过滤决策",
+    "审计"
+   ],
+   "tools": [
+    "authz",
+    "quota",
+    "stepup"
+   ],
+   "autonomy": "L2",
+   "checkpoint": "每次过滤留痕",
+   "fail": "策略不可判定 → deny"
+  },
+  {
+   "id": "AG-EVAL",
+   "name": "评测 Agent",
+   "stage": "评测",
+   "modules": [
+    "19",
+    "27"
+   ],
+   "reads": [
+    "结果 + 反馈"
+   ],
+   "writes": [
+    "指标",
+    "训练样本"
+   ],
+   "tools": [
+    "eval-harness",
+    "exposure-log"
+   ],
+   "autonomy": "L0",
+   "checkpoint": "指标可复算",
+   "fail": "样本不足 → 不训练，保留旧模型"
+  },
+  {
+   "id": "AG-OPS",
+   "name": "运维 Agent",
+   "stage": "运维",
+   "modules": [
+    "16",
+    "17",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24"
+   ],
+   "reads": [
+    "运行态"
+   ],
+   "writes": [
+    "编排状态",
+    "告警",
+    "配额"
+   ],
+   "tools": [
+    "temporal",
+    "otel",
+    "k8s"
+   ],
+   "autonomy": "L2",
+   "checkpoint": "每步可重放",
+   "fail": "超预算 → 熔断并交人工"
+  }
+ ],
+ "stageVisuals": [
+  {
+   "stage": "接入",
+   "show": [
+    "源清单",
+    "字段契约",
+    "批次/水位",
+    "阻断原因"
+   ],
+   "metric": "批次成功率 / 水位滞后",
+   "color": "#8fa7c6"
+  },
+  {
+   "stage": "解析",
+   "show": [
+    "格式分布",
+    "页/表格",
+    "OCR 置信度",
+    "不支持清单"
+   ],
+   "metric": "解析成功率 / 定位可回指率",
+   "color": "#5aa9ff"
+  },
+  {
+   "stage": "清洗",
+   "show": [
+    "重复率",
+    "空值率",
+    "PII 命中",
+    "质量分"
+   ],
+   "metric": "质量分分布 / 隔离量",
+   "color": "#7fe0a8"
+  },
+  {
+   "stage": "分块",
+   "show": [
+    "文档/节/块计数",
+    "父子关系",
+    "平均块长"
+   ],
+   "metric": "块覆盖率 / 回指成功率",
+   "color": "#9bd1ff"
+  },
+  {
+   "stage": "向量化",
+   "show": [
+    "向量数",
+    "维度",
+    "模型版本",
+    "量化比"
+   ],
+   "metric": "覆盖率 / ANN 召回@100",
+   "color": "#ffb454"
+  },
+  {
+   "stage": "图谱化",
+   "show": [
+    "实体/关系/三元组",
+    "冲突数",
+    "证据覆盖率"
+   ],
+   "metric": "实体链接准确率 / 冲突率",
+   "color": "#ff9a8f"
+  },
+  {
+   "stage": "索引",
+   "show": [
+    "倒排/ANN/图索引",
+    "快照",
+    "重建状态"
+   ],
+   "metric": "索引可见延迟 / 重建耗时",
+   "color": "#c9a3ff"
+  },
+  {
+   "stage": "检索",
+   "show": [
+    "各路候选数",
+    "过滤拒",
+    "融合分"
+   ],
+   "metric": "Recall@K / P99",
+   "color": "#5aa9ff"
+  },
+  {
+   "stage": "排序",
+   "show": [
+    "粗排→精排",
+    "证据链",
+    "拒答率"
+   ],
+   "metric": "NDCG@10 / 引用支持率",
+   "color": "#7fe0a8"
+  }
+ ],
+ "coverage": {
+  "modules": 28,
+  "covered": 28,
+  "missing": []
+ },
+ "problems": [],
+ "ok": true
+}

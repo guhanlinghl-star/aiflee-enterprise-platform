@@ -1,0 +1,14 @@
+{
+  "meta": { "system": "HR", "exportedAt": "2026-11-30T22:10:00+08:00", "operator": "客户 HR 负责人" },
+  "declared": { "count": 8, "amount_total": null },
+  "rows": [
+    { "employee_id": "E001", "name": "王芳", "org_id": "OU001", "status": "active", "hire_date": "2020-01-06" },
+    { "employee_id": "E002", "name": "李强", "org_id": "OU002", "status": "active", "hire_date": "2020-03-02" },
+    { "employee_id": "E003", "name": "张敏", "org_id": "OU004", "status": "active", "hire_date": "2020-05-11" },
+    { "employee_id": "E004", "name": "赵磊", "org_id": "OU002", "status": "active", "hire_date": "2022-05-09" },
+    { "employee_id": "E005", "name": "陈静", "org_id": "OU001", "status": "active", "hire_date": "2021-08-16" },
+    { "employee_id": "E006", "name": "刘洋", "org_id": "OU001", "status": "active", "hire_date": "2021-02-01" },
+    { "employee_id": "E007", "name": "周婷", "org_id": "OU001", "status": "active", "hire_date": "2022-11-07" },
+    { "employee_id": "E008", "name": "员工08", "org_id": "OU002", "status": "left", "hire_date": "2023-07-08" }
+  ]
+}

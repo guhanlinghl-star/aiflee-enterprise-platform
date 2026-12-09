@@ -1,0 +1,89 @@
+{
+ "id": "AUTO_AP_03",
+ "name": "应付项",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "AP-03",
+   "name": "应付项",
+   "layer": "business",
+   "states": [
+    "open",
+    "partial",
+    "settled"
+   ],
+   "fields": [
+    "invoice_id",
+    "supplier",
+    "amount",
+    "paid",
+    "due_date"
+   ],
+   "transitions": [
+    {
+     "from": "open",
+     "to": "partial"
+    },
+    {
+     "from": "open",
+     "to": "settled"
+    },
+    {
+     "from": "partial",
+     "to": "settled"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "AP-03",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建应付项",
+   "consumes": [
+    "invoice_id",
+    "supplier",
+    "amount"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "event_sourced",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "AP-03",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "应付项状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "event_sourced",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "应付项 状态必须在目录声明内：open/partial/settled",
+   "check": "status IN ('open','partial','settled')"
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "id": "AUTO_AP_04",
+ "name": "付款申请",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "AP-04",
+   "name": "付款申请",
+   "layer": "business",
+   "states": [
+    "draft",
+    "submitted",
+    "approved",
+    "paid",
+    "rejected"
+   ],
+   "fields": [
+    "request_no",
+    "supplier",
+    "amount",
+    "applicant"
+   ],
+   "transitions": [
+    {
+     "from": "draft",
+     "to": "submitted"
+    },
+    {
+     "from": "draft",
+     "to": "approved"
+    },
+    {
+     "from": "draft",
+     "to": "paid"
+    },
+    {
+     "from": "draft",
+     "to": "rejected"
+    },
+    {
+     "from": "submitted",
+     "to": "approved"
+    },
+    {
+     "from": "submitted",
+     "to": "paid"
+    },
+    {
+     "from": "submitted",
+     "to": "rejected"
+    },
+    {
+     "from": "approved",
+     "to": "paid"
+    },
+    {
+     "from": "approved",
+     "to": "rejected"
+    },
+    {
+     "from": "paid",
+     "to": "rejected"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "AP-04",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建付款申请",
+   "consumes": [
+    "request_no",
+    "supplier",
+    "amount"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "AP-04",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "付款申请状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "付款申请 状态必须在目录声明内：draft/submitted/approved/paid/rejected",
+   "check": "status IN ('draft','submitted','approved','paid','rejected')"
+  }
+ ]
+}

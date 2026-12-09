@@ -1,0 +1,81 @@
+{
+ "id": "AUTO_GL_01",
+ "name": "会计科目",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "GL-01",
+   "name": "会计科目",
+   "layer": "business",
+   "states": [
+    "active",
+    "archived"
+   ],
+   "fields": [
+    "code",
+    "name",
+    "type",
+    "parent_code",
+    "normal_side",
+    "report_line"
+   ],
+   "transitions": [
+    {
+     "from": "active",
+     "to": "archived"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "GL-01",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建会计科目",
+   "consumes": [
+    "code",
+    "name",
+    "type"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "GL-01",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "会计科目状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "会计科目 状态必须在目录声明内：active/archived",
+   "check": "status IN ('active','archived')"
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "id": "LEAVE",
+ "name": "请假与销假",
+ "actors": [
+  "employee",
+  "manager",
+  "hrbp"
+ ],
+ "objects": [
+  {
+   "id": "HR-10",
+   "name": "假勤额度",
+   "layer": "business",
+   "states": [
+    "active",
+    "closed",
+    "archived"
+   ],
+   "fields": [
+    "entitled",
+    "used"
+   ]
+  },
+  {
+   "id": "LEAVE-01",
+   "name": "请假单",
+   "layer": "business",
+   "states": [
+    "submitted",
+    "manager_approved",
+    "hrbp_approved",
+    "approved",
+    "rejected",
+    "cancelled"
+   ],
+   "fields": [
+    "leave_type",
+    "start_date",
+    "end_date",
+    "days",
+    "reason"
+   ],
+   "catalogId": "HR-10"
+  }
+ ],
+ "activities": [
+  {
+   "id": "submit",
+   "object": "LEAVE-01",
+   "verb": "submit",
+   "actor": "employee",
+   "title": "提交请假",
+   "consumes": [
+    "leave_type",
+    "start_date",
+    "end_date"
+   ],
+   "produces": [
+    "days"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "给出字段候选与缺项提示",
+   "aiMayNot": "代签、直接生效、跨权限取数"
+  },
+  {
+   "id": "approve",
+   "object": "LEAVE-01",
+   "verb": "decide",
+   "actor": "manager",
+   "title": "经理审批",
+   "consumes": [
+    "days"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "event_sourced",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "给出字段候选与缺项提示",
+   "aiMayNot": "代签、直接生效、跨权限取数"
+  },
+  {
+   "id": "hrbp",
+   "object": "LEAVE-01",
+   "verb": "decide_hrbp",
+   "actor": "hrbp",
+   "title": "HRBP 审批（>3 天）",
+   "consumes": [
+    "days"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "event_sourced",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "给出字段候选与缺项提示",
+   "aiMayNot": "代签、直接生效、跨权限取数"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "剩余额度不足时不得提交",
+   "check": "days <= remaining"
+  },
+  {
+   "statement": "申请人不得审批自己",
+   "check": "employee != approver"
+  }
+ ]
+}

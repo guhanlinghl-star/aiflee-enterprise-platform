@@ -1,0 +1,88 @@
+{
+ "id": "AUTO_GL_18",
+ "name": "汇率",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "GL-18",
+   "name": "汇率",
+   "layer": "business",
+   "states": [
+    "draft",
+    "active",
+    "archived"
+   ],
+   "fields": [
+    "currency",
+    "period",
+    "rate_type",
+    "rate"
+   ],
+   "transitions": [
+    {
+     "from": "draft",
+     "to": "active"
+    },
+    {
+     "from": "draft",
+     "to": "archived"
+    },
+    {
+     "from": "active",
+     "to": "archived"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "GL-18",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建汇率",
+   "consumes": [
+    "currency",
+    "period",
+    "rate_type"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "GL-18",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "汇率状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "汇率 状态必须在目录声明内：draft/active/archived",
+   "check": "status IN ('draft','active','archived')"
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>运营闭环 · aiflee.top</title>
+<link rel="stylesheet" href="/enterprise.css">
+<style>
+.op-hero{background:linear-gradient(135deg,#0b1424,#14233d);color:#fff;border-radius:28px;padding:36px 40px;position:relative;overflow:hidden}
+.op-hero:after{content:"";position:absolute;right:-80px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(10,132,255,.3),transparent 65%)}
+.op-hero h1{font-size:clamp(28px,3.6vw,46px);letter-spacing:-.04em;margin:10px 0 8px}
+.op-hero p{color:#c7d2e3;max-width:820px;margin:0}
+.op-hero .mod-metrics{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.mod-metrics div{min-width:118px;padding:10px 12px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.05)}
+.mod-metrics b{display:block;font-size:20px}.mod-metrics span{font-size:11px;color:#93a4bd}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}
+.panel2{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}
+.panel2 h2{font-size:15px;margin:0 0 12px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid #f0f2f5}
+th{color:#6b7280;background:#fafbfc}
+.ok{color:#0f7a45;font-weight:600}.bad{color:#b4234a;font-weight:600}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:600 12px/1 inherit;cursor:pointer;background:#0a84ff;color:#fff}
+.btn.ghost{background:#f1f5f9;color:#0b1424}
+.btn:disabled{opacity:.45}
+.log{font:11px/1.5 ui-monospace,monospace;background:#0b1424;color:#c7d2e3;border-radius:10px;padding:10px;max-height:220px;overflow:auto;white-space:pre-wrap;margin-top:10px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}.op-hero{padding:26px 20px}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/enterprise"><span class="dot"></span>aiflee<em>.top</em></a>
+  <nav class="nav-links"><a href="/enterprise">企业门户</a><a href="/operations" class="on">运营闭环</a><a href="/datasets">数据契约</a><a href="/retention">20 年保留</a></nav>
+  <div class="nav-right"><span class="pill">合成数据</span><a class="quiet" href="/api/logout">退出</a></div>
+</header>
+<main class="wrap">
+  <a class="back" href="/enterprise" style="font-size:12px;color:#6b7280;display:inline-block;margin-bottom:14px">← 返回企业门户</a>
+  <section class="op-hero">
+    <div class="eyebrow">运营闭环 · 合成数据</div>
+    <h1>采购、销售、招聘，<br>各自跑到终点。</h1>
+    <p>每个闭环都走「动作 → 状态 → 凭证 → 审计哈希」，最后用试算平衡和哈希链证明没算错、没被改。</p>
+    <div class="mod-metrics" id="op-stats"></div>
+  </section>
+
+  <section class="panel2">
+    <h2>平台登录（服务端签发 token）</h2>
+    <div class="btns" style="align-items:center">
+      <input id="mod-user" value="E002" style="border:1px solid #dfe3e9;border-radius:8px;padding:8px;font:12px inherit;width:110px">
+      <input id="mod-pass" type="password" value="aiflee-E002" placeholder="口令" style="border:1px solid #dfe3e9;border-radius:8px;padding:8px;font:12px inherit;width:150px">
+      <button class="btn ghost" id="mod-login">登录</button>
+      <span id="login-state" style="font-size:12px;color:#6b7280">未登录</span>
+    </div>
+  </section>
+
+  <section class="panel2">
+    <h2>全部模块</h2>
+    <div class="btns" style="margin-bottom:10px">
+      <button class="btn" id="run-all">一键跑全部模块</button>
+      <span id="all-state" style="font-size:12px;color:#6b7280"></span>
+    </div>
+    <table><thead><tr><th>模块</th><th>对象/单据</th><th>关键指标</th></tr></thead>
+      <tbody id="mod-body"></tbody></table>
+  </section>
+
+  <div class="grid2">
+    <section class="panel2">
+      <h2>跑闭环</h2>
+      <div class="btns">
+        <button class="btn" data-loop="procure">采购闭环</button>
+        <button class="btn" data-loop="order2cash">订单到回款</button>
+        <button class="btn" data-loop="recruit">招聘闭环</button>
+        <button class="btn ghost" id="run-etl">重跑 ETL</button>
+      </div>
+      <div class="log" id="op-log">点上面的按钮跑一遍。</div>
+    </section>
+
+    <section class="panel2">
+      <h2>试算平衡</h2>
+      <table><thead><tr><th>科目</th><th>名称</th><th>借方</th><th>贷方</th><th>余额</th></tr></thead>
+        <tbody id="tb-body"></tbody></table>
+      <div id="tb-sum" style="margin-top:8px;font-size:12px"></div>
+    </section>
+  </div>
+
+  <section class="panel2">
+    <h2>企业本体与不变量</h2>
+    <div id="ont-sum" style="font-size:12px;margin-bottom:8px"></div>
+    <table><thead><tr><th>ID</th><th>不变量</th><th>期望</th><th>实测</th><th>结果</th></tr></thead>
+      <tbody id="ont-body"></tbody></table>
+  </section>
+
+  <div class="grid2">
+    <section class="panel2">
+      <h2>ETL 覆盖</h2>
+      <table><thead><tr><th>数据集</th><th>状态</th><th>入</th><th>出</th><th>差异</th></tr></thead>
+        <tbody id="etl-body"></tbody></table>
+    </section>
+    <section class="panel2">
+      <h2>审计链</h2>
+      <div id="audit-sum" style="font-size:12px;margin-bottom:8px"></div>
+      <table><thead><tr><th>时间</th><th>人</th><th>动作</th><th>对象</th></tr></thead>
+        <tbody id="audit-body"></tbody></table>
+    </section>
+  </div>
+</main>
+<script src="/operations.js"></script>
+</body>
+</html>

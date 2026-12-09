@@ -1,0 +1,88 @@
+{
+ "id": "AUTO_FA_07",
+ "name": "资产盘点",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "FA-07",
+   "name": "资产盘点",
+   "layer": "business",
+   "states": [
+    "planned",
+    "counting",
+    "done"
+   ],
+   "fields": [
+    "period",
+    "location",
+    "counted",
+    "diff"
+   ],
+   "transitions": [
+    {
+     "from": "planned",
+     "to": "counting"
+    },
+    {
+     "from": "planned",
+     "to": "done"
+    },
+    {
+     "from": "counting",
+     "to": "done"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "FA-07",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建资产盘点",
+   "consumes": [
+    "period",
+    "location",
+    "counted"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "FA-07",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "资产盘点状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "资产盘点 状态必须在目录声明内：planned/counting/done",
+   "check": "status IN ('planned','counting','done')"
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%230071e3'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI人力资源工作台 · 某互联网科技公司组织人才盘点</title>
+<style>
+:root{--bg:#f4f6fa;--ink:#18263c;--muted:#53657d;--line:#dfe6ef;--blue:#235de5;--green:#147453;--orange:#955400;--purple:#7250b7}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}a{color:var(--blue)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #669cff;outline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,38px);line-height:1.3;letter-spacing:-1px}h2{font-size:22px}h3{font-size:16px}small,.muted{color:var(--muted)}.shell{max-width:1440px;margin:auto;padding:0 30px}.top{border-bottom:1px solid var(--line);background:#fff}.top .shell{min-height:66px;display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}.brand{text-decoration:none;color:var(--ink);font-size:22px;font-weight:750}.brand i{color:var(--blue);font-style:normal}.spacer{flex:1}.btn{border:1px solid var(--line);background:white;border-radius:9px;padding:8px 14px;color:var(--ink);text-decoration:none;font-size:13px}.btn.primary{background:var(--blue);border-color:var(--blue);color:white}.layout{display:grid;grid-template-columns:180px minmax(0,1fr);gap:28px;padding-top:30px;padding-bottom:50px}.side{align-self:start;position:sticky;top:24px}.side small{font-size:10px;letter-spacing:2px}.side nav{display:grid;gap:6px;margin:16px 0 24px}.side a{border-radius:10px;padding:11px 12px;color:var(--muted);text-decoration:none;font-size:13px}.side a:hover,.side a:first-child{background:#e9efff;color:var(--blue)}.note{border:1px solid var(--line);padding:14px;border-radius:12px;font-size:12px;color:var(--muted)}.note b{display:block;color:var(--ink);margin-bottom:5px}main{min-width:0}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--blue);font-weight:700;margin-bottom:8px}.subtitle{margin-top:12px;color:var(--muted);max-width:790px}.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.tag{display:inline-block;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:650;background:#eef2f8;color:#4b5c74}.tag.blue{background:#eaf0ff;color:var(--blue)}.tag.green{background:#e8f5ee;color:var(--green)}.tag.orange{background:#fff2df;color:var(--orange)}.tag.purple{background:#f0eafb;color:var(--purple)}.banner{border:1px solid #eddab1;background:#fff9ec;color:#805723;border-radius:10px;padding:12px 16px;font-size:12px;margin:20px 0}.toolbar,.table-top,.pagination{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.toolbar{background:white;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:20px}.toolbar label,.table-top label{font-size:12px;color:var(--muted)}select,input{border:1px solid var(--line);border-radius:7px;background:white;padding:7px 10px;color:var(--ink);max-width:100%}.toolbar select{max-width:390px}.toolbar span{margin-left:auto;font-size:12px;color:var(--muted)}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:26px}.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px 20px;border-left:3px solid var(--blue)}.kpi .label{color:var(--muted);font-size:12px}.number{font-size:31px;font-weight:750;line-height:1.3;margin:7px 0;font-variant-numeric:tabular-nums}.number span{font-size:12px;font-weight:500;color:var(--muted);margin-left:6px}.kpi small{font-size:11px;display:block}.section{margin-top:28px;scroll-margin-top:20px}.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:15px}.step{font-size:11px;color:var(--blue);background:#e9efff;border-radius:7px;width:29px;height:29px;display:grid;place-items:center;font-weight:700}.right{margin-left:auto;color:var(--muted);font-size:11px}.card{border:1px solid var(--line);border-radius:18px;background:white;padding:24px}.grid2,.insight-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.chart-title{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px}.chart-title small{font-size:11px}.dist{display:grid;grid-template-columns:155px minmax(30px,1fr) 95px;align-items:center;gap:12px;margin:17px 0}.dist button{padding:0;border:0;background:none;text-align:left;color:var(--ink);font-size:12px}.dist button:hover{text-decoration:underline}.track{height:11px;background:#edf1f7;border-radius:20px;overflow:hidden;position:relative}.track i{position:absolute;left:0;top:0;height:100%;border-radius:20px;background:#a7bfff}.track i.certified{background:var(--blue);height:5px;top:3px}.value{font-size:11px;text-align:right;font-variant-numeric:tabular-nums}.chart-foot,.footnote{font-size:11px;color:var(--muted);margin-top:13px}.chart-foot{border-top:1px solid var(--line);padding-top:13px}.callout{background:#f1f5ff;border-radius:10px;padding:13px 16px;margin-top:15px;color:#37527e;font-size:12px}.insight{border:1px solid var(--line);border-top:3px solid var(--tone);border-radius:14px;background:#fff;padding:21px}.insight .topline{display:flex;justify-content:space-between;gap:8px;margin-bottom:12px}.idx{font-size:10px;color:var(--muted);letter-spacing:1px}.insight h3{line-height:1.5;margin-bottom:12px}dl{margin:0;font-size:12px}dt{font-weight:650;margin-top:11px}dd{margin:4px 0 0;color:var(--muted)}.source-btn,.person-btn{border:0;background:none;color:var(--blue);padding:0;text-align:left;text-decoration:underline;text-underline-offset:3px;font-size:12px}.person-btn{font-weight:700}.table-top{margin-bottom:17px}.table-top input{width:240px}.table-top span{margin-left:auto;font-size:11px;color:var(--muted)}.table-scroll{overflow:auto}.matrix{border-collapse:collapse;width:100%;min-width:970px;font-size:12px}.matrix th{text-align:left;padding:11px 10px;background:#f6f8fc;color:var(--muted);font-size:11px;font-weight:600}.matrix td{padding:13px 10px;border-bottom:1px solid #edf1f6;vertical-align:top}.matrix small{font-size:10px;display:block;margin-top:3px}.skill-line{min-height:25px;white-space:nowrap}.empty{padding:32px;text-align:center;color:var(--muted)}.pagination{justify-content:flex-end;margin-top:18px}.pagination span{font-size:12px;color:var(--muted)}.job-header{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px}.job-section{padding-top:20px}.job-section h3{margin-bottom:10px}.info-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;background:#f7f9fc;padding:16px;border-radius:10px}.info-grid small{display:block;font-size:11px}.info-grid b{font-size:12px}.actions{display:grid;gap:10px}.action{display:grid;grid-template-columns:26px 1fr auto;gap:10px;padding:14px;border:1px solid var(--line);border-radius:10px}.action .num{color:var(--blue);font-size:11px;font-weight:700}.action p{font-size:12px;color:var(--muted);margin-top:4px}details{margin-top:15px;border:1px solid var(--line);border-radius:10px;padding:13px 16px;font-size:12px}summary{cursor:pointer;font-weight:650}details p,details ul{margin-top:10px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:11px;margin-top:30px}.dialog{width:min(1000px,calc(100% - 28px));max-height:85vh;overflow:auto;border:1px solid var(--line);border-radius:18px;padding:27px;color:var(--ink)}.dialog::backdrop{background:#15223877}.dialog .close{float:right}.dialog h2{margin-bottom:16px}.dialog h3{margin-top:20px;font-size:14px}.dialog p{font-size:13px;color:var(--muted)}.dialog .matrix{min-width:760px}.record{padding:12px;background:#f5f7fb;border-radius:9px;margin:10px 0;font-size:12px}#liveStatus{font-size:12px;color:var(--muted);min-height:20px;margin-top:8px}[hidden]{display:none!important}
+@media(max-width:1150px){.layout{grid-template-columns:1fr}.side{display:none}.shell{padding:0 22px}}@media(max-width:750px){.shell{padding:0 14px}.top-caption,.right{display:none}.layout{padding-top:22px}.kpis{grid-template-columns:1fr 1fr;gap:10px}.kpi{padding:15px}.number{font-size:27px}.grid2,.insight-grid,.info-grid{grid-template-columns:1fr}.card{padding:18px}.dist{grid-template-columns:120px 1fr 80px;gap:8px}.sec-head h2{font-size:19px}.toolbar span,.table-top span{width:100%;margin:0}.action{grid-template-columns:20px 1fr}.action>.tag{grid-column:2;justify-self:start}}@media print{@page{size:A4;margin:12mm}body{background:white;font-size:11px}.shell{padding:0}.layout{display:block;padding:0}.top,.side,.toolbar,.table-top,.pagination,.no-print,dialog,#liveStatus{display:none!important}.card,.insight,.kpi{box-shadow:none;break-inside:avoid;padding:14px}.section{margin-top:20px}.matrix{min-width:0;font-size:9px}.matrix th,.matrix td{padding:6px}.table-scroll{overflow:visible}.track,.tag{print-color-adjust:exact;-webkit-print-color-adjust:exact}.page-head h1{font-size:25px}a{color:inherit;text-decoration:none}.skill-line{white-space:normal}}
+
+/* 窄屏：970px 宽的人员矩阵横滑时吸附首列（工号/组织），避免不知道在看谁 */
+@media(max-width:900px){
+  .matrix th:first-child,.matrix td:first-child{position:sticky;left:0;z-index:2;background:#fff;box-shadow:1px 0 0 #e6edf6}
+  .matrix thead th:first-child{background:#f6f8fc;z-index:3}
+  .table-scroll{scroll-snap-type:x proximity}
+}
+@media(max-width:750px){
+  .toolbar label,.table-top label{font-size:11.5px}
+}
+</style>
+<style>.brand{gap:9px!important;font-size:18px!important;letter-spacing:0!important}.brand>i{display:none!important}.brand img{flex:none;vertical-align:middle}.brand span:empty{display:none}</style>
+<link rel="stylesheet" href="lib/scroll-hint.css?v=20261110-hint">
+<link rel="stylesheet" href="lib/readability.css?v=20261110-read">
+</head>
+<body>
+<header class="top"><div class="shell"><a class="brand" href="app.html">AI人力资源工作台</a><div class="spacer"></div><a class="btn" href="app.html#reports">返回报告中心</a><button class="btn" id="exportBtn" disabled>导出筛选全量 CSV</button><button class="btn primary" id="printBtn" disabled>打印当前页</button></div></header>
+<div class="shell layout">
+<aside class="side"><small>REPORT CONTENTS</small><nav aria-label="报告目录"><a href="#overview">01　人口与能力覆盖</a><a href="#insights">02　事实与洞察</a><a href="#people">03　人员能力矩阵</a><a href="#job">04　职责与判定锚</a><a href="#actions">05　行动建议</a><a href="#method">06　口径与边界</a></nav><div class="note"><b>先看证据，再做判断</b>覆盖描述资料是否存在，不给人贴成长、潜力或淘汰标签。</div></aside>
+<main>
+<div class="page-head"><p class="eyebrow">ORGANIZATION & TALENT REVIEW</p><h1>某互联网科技公司 · 组织人才盘点与岗位解析</h1><p class="subtitle">覆盖项目完整在职模拟人口。以技能快照、评估源记录与岗位职责为讨论起点，区分数据事实、待验证解释、建议与使用边界。</p><div class="meta"><span class="tag blue">项目模拟数据 · 3,000在职</span><span class="tag" id="populationTag">人口基准：2026-10-31</span><span class="tag" id="windowTag">技能日期：加载中</span><span class="tag orange">模拟源文件快照 · 非真实人员测评</span><span class="tag" id="buildTag">快照构建时间：加载中</span></div></div>
+<p class="banner"><b>数据声明：</b>本页从本站项目CSV读取某互联网科技公司模拟数据，不代表真实企业或真实员工。人口与技能日期分别标示；不补造缺失观测，不生成双期能力变化、AI采用率、人格或人事结论。记录完整≠能力已验证。</p>
+<div id="loadState" class="card" role="status" aria-live="polite"><p id="loadMessage">正在请求 /api/talent-data …</p><button id="retryBtn" class="btn" hidden>重新加载</button></div>
+<div id="report" hidden>
+<div class="toolbar"><label for="deptFilter">部门 / 组织范围</label><select id="deptFilter"><option value="all">全部在职模拟人口</option></select><button class="btn" id="resetBtn">重置全部筛选</button><span id="scopeCaption"></span></div>
+<p class="footnote" id="printScope"></p>
+<section id="overview"><div class="kpis" id="kpis"></div><div class="sec-head"><span class="step">01</span><h2>人口与能力覆盖</h2><span class="right">覆盖条形图 · 分母为当前组织在职人数</span></div><div class="grid2"><div class="card"><div class="chart-title"><h3>技能资料覆盖分布</h3><small>点击分组定位人员</small></div><div id="distribution"></div><p class="chart-foot">互斥分组：有认证等级字段 / 有快照但无认证等级 / 当前快照无记录。认证等级只是源字段，不代表独立验证、合格率或人岗匹配。</p><div class="callout" id="populationSummary"></div></div><div class="card"><div class="chart-title"><h3>高覆盖技能 · 当前组织前8项</h3><small>点击技能筛选明细</small></div><div id="skillChart"></div><p class="chart-foot">浅蓝：有该技能快照的人数；深蓝：其中有认证等级字段的人数。每技能按人去重，技能之间可重叠，不可累加为人口。低覆盖不等于业务短缺。</p></div></div></section>
+<section class="section" id="insights"><div class="sec-head"><span class="step">02</span><h2>事实与待验证洞察</h2><span class="right">事实 → 解释 → 建议 → 边界</span></div><div class="insight-grid" id="insightCards"></div></section>
+<section class="section" id="people"><div class="sec-head"><span class="step">03</span><h2>人员 / 能力矩阵</h2><span class="right">一人一行 · 点工号查看全部技能与来源</span></div><div class="card"><div class="table-top"><label for="search">搜索</label><input id="search" type="search" placeholder="员工ID、工号、部门、岗位或技能"><label for="groupFilter">资料覆盖</label><select id="groupFilter"><option value="all">全部覆盖状态</option><option value="certified">有认证等级字段</option><option value="recorded">仅有技能快照</option><option value="missing">当前快照无记录</option></select><label for="skillFilter">技能</label><select id="skillFilter"><option value="all">全部技能</option></select><span id="rowCount"></span></div><div class="table-scroll" tabindex="0" aria-label="人员能力矩阵，可横向滚动"><table class="matrix"><thead><tr><th scope="col">模拟员工ID / 组织</th><th scope="col">岗位 / 职级</th><th scope="col">技能（前4项）</th><th scope="col">自评</th><th scope="col">上级评定</th><th scope="col">认证等级字段</th><th scope="col">资料覆盖 / 源记录</th></tr></thead><tbody id="rows"></tbody></table></div><p class="footnote">分别保留三类等级，不混算综合能力分。L1–L5锚点来自技能维表；“缺失”不是L0。无当前快照记录的人仍计入人口。每页最多60人，CSV导出当前筛选全部人员×技能记录（不受分页或前4项截断影响）。打印仅含当前分页。</p><div class="pagination no-print"><label for="pageSize">每页</label><select id="pageSize"><option value="20">20人</option><option value="40">40人</option><option value="60">60人</option></select><button class="btn" id="prevBtn">上一页</button><span id="pageCaption"></span><button class="btn" id="nextBtn">下一页</button></div><div id="liveStatus" role="status" aria-live="polite"></div></div></section>
+<section class="section" id="job"><div class="sec-head"><span class="step">04</span><h2>岗位职责与判定锚</h2><span class="right">项目源职责 · 不自动输出招聘或晋升结论</span></div><div class="card"><div class="job-header"><div><p class="eyebrow">JOB PROFILE / SOURCE RECORD</p><h3 id="jobTitle"></h3></div><label for="jobFilter" class="no-print">当前组织岗位 <select id="jobFilter"></select></label></div><div id="jobBody"></div></div></section>
+<section class="section" id="actions"><div class="sec-head"><span class="step">05</span><h2>行动建议与验收</h2><span class="right">建议 ≠ 已批准行动</span></div><div class="card"><div class="actions"><div class="action"><span class="num">01</span><div><b>先校准人口、技能日期与资料缺口</b><p>拟责任：HR数据负责人 + 业务评估负责人 · 建议2周内核查 · 验收：确认3000人口口径、再入职时序、无快照人员与授权范围；保留无法解释的例外。</p></div><span class="tag orange">待确认</span></div><div class="action"><span class="num">02</span><div><b>用岗位任务锚验证技能，而非追求等级涨幅</b><p>拟责任：业务导师 + 岗位负责人 · 建议4周限域试点 · 验收：抽样提交经授权的任务产物、评估锚、复核结果与反证；不预设培训收益或AI因果。</p></div><span class="tag orange">待确认</span></div><div class="action"><span class="num">03</span><div><b>核对职责、JD与技能字典的映射</b><p>拟责任：业务负责人 + 招聘负责人 · 使用前完成 · 验收：明确哪些要求有源记录、哪些只是候选核查锚，审批评价渠道与合理的等效证据。</p></div><span class="tag orange">待确认</span></div></div><div class="callout">本页只读，不发起审批、不调整人员、不自动发布JD；资源、权限或关键异议未确认时，不批准人事干预。</div></div></section>
+<section class="section" id="method"><div class="sec-head"><span class="step">06</span><h2>数据口径与使用边界</h2></div><div class="card"><details open><summary>人口、日期、分母与筛选</summary><p id="methodPopulation"></p><p>部门筛选覆盖该组织及其下级；汇总来自人员主表关联组织路径，不累加组织维表的层级预算。搜索、技能与覆盖筛选只影响矩阵和CSV，不改变上方图表/洞察分母。CSV是一人×技能一行，无技能人员保留一行；导出行数不等于人口。</p></details><details open><summary>等级、证据与缺失观测</summary><p id="methodBoundary"></p><p>有两期快照不等于已验证跨期可比；本页不计算A/B/C/D成长分类。AI使用、实际任务产物、独立复核、潜力、人岗匹配与培训因果无充分观测，均不适用。评估建议是源文本，不是本页已批准行动；数值与评语可能存在模拟生成的不一致。</p><div id="dataWarnings"></div></details><details open><summary>数据出处（可定位CSV源记录）</summary><div id="sources"></div><p>API返回构建时间，不等于人口或技能观察日期。读取失败明确提示，不回退到固定人员样本或补造数据。</p></details><details open><summary>隐私、异议与高风险边界</summary><p>人员ID与工号均为项目模拟字段；报告不展示姓名、手机号、邮箱、证件、家庭资料或意愿标签。实际业务接入需先实现授权、最小披露、纠错反证、处理人回避及关键异议阻断。本页不推断人格、忠诚、学习意愿、离职或淘汰风险，不形成招聘、晋升、绩效或解雇结论。</p></details></div></section>
+<footer>AI人力资源工作台 · 某互联网科技公司项目模拟数据 / 只读报告 / 无模型判断<br>从证据到判断，从判断到经人确认的行动</footer>
+</div>
+</main></div>
+<dialog class="dialog" id="detailDialog" aria-labelledby="dialogTitle"><button class="btn close" id="closeDialog" autofocus>关闭</button><div id="dialogBody"></div></dialog>
+<noscript><p class="banner">请启用JavaScript。报告需通过本站 /api/talent-data 获取项目数据；无静态人员样本替代。</p></noscript>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct = (n, d) => d ? (100 * n / d).toFixed(1) + '%' : '—';
+const fmtLevel = n => n === null || n === undefined ? '缺失' : 'L' + n;
+const GROUPS = {certified:{label:'有认证等级字段',tag:'green',tone:'#147453'},recorded:{label:'仅有技能快照',tag:'blue',tone:'#235de5'},missing:{label:'当前快照无记录',tag:'purple',tone:'#7250b7'}};
+let DATA = null, page = 1, returnFocus = null;
+const scoped = () => DATA.people.filter(p => $('deptFilter').value === 'all' || p.departmentPathIds.includes($('deptFilter').value));
+const matchingSkills = p => p.skills.filter(s => $('skillFilter').value === 'all' || s.code === $('skillFilter').value);
+function filtered() {
+ const q = $('search').value.trim().toLocaleLowerCase();
+ return scoped().filter(p => ($('groupFilter').value === 'all' || p.coverage === $('groupFilter').value)
+  && ($('skillFilter').value === 'all' || p.skills.some(s => s.code === $('skillFilter').value))
+  && (!q || [p.id,p.employeeNo,p.departmentPath,p.position,p.grade,...p.skills.map(s => s.name)].join(' ').toLocaleLowerCase().includes(q)));
+}
+function skillCoverage(people) {
+ return DATA.skills.map(s => ({...s, people:people.filter(p => p.skills.some(v => v.code === s.code)).length,
+  certifiedPeople:people.filter(p => p.skills.some(v => v.code === s.code && v.certifiedLevel !== null)).length}))
+  .filter(s => s.people).sort((a,b) => b.people-a.people || a.code.localeCompare(b.code));
+}
+function render() {
+ const people = scoped(), n = people.length, counts = Object.fromEntries(Object.keys(GROUPS).map(g => [g,people.filter(p => p.coverage === g).length]));
+ const recorded = n-counts.missing, assessed = people.filter(p => p.hasAssessment).length;
+ $('scopeCaption').textContent = `当前组织 ${n.toLocaleString()} 人 · 技能 ${DATA.meta.skillAsOf || '无快照'}`;
+ const stats = [['在职模拟人口',n,'人','正式在职 + 试用期，含无技能记录人员'],['当前技能快照覆盖',recorded,'人',`覆盖 ${pct(recorded,n)} · 无记录 ${counts.missing} 人`],['有认证等级字段',counts.certified,'人',`占人口 ${pct(counts.certified,n)} · 不代表已独立验证`],['有技能评估源记录',assessed,'人',`截至人口基准日 · 占人口 ${pct(assessed,n)}`]];
+ $('kpis').innerHTML = stats.map(([l,v,u,h]) => `<article class="kpi"><p class="label">${l}</p><p class="number">${v.toLocaleString()}<span>${u}</span></p><small>${h}</small></article>`).join('');
+ $('distribution').innerHTML = Object.entries(GROUPS).map(([g,c]) => `<div class="dist"><button data-group="${g}">${c.label}</button><div class="track" role="img" aria-label="${c.label} ${counts[g]}人，占${pct(counts[g],n)}"><i style="width:${n?counts[g]/n*100:0}%;background:${c.tone}"></i></div><span class="value">${counts[g]}人<br>${pct(counts[g],n)}</span></div>`).join('');
+ $('populationSummary').textContent = `全项目员工主表 ${DATA.population.total.toLocaleString()} 人 = 在职 ${DATA.population.active.toLocaleString()} 人 + 已离职 ${DATA.population.terminated.toLocaleString()} 人${DATA.population.excludedOther ? ' + 其他排除 '+DATA.population.excludedOther+' 人' : ''}；本报告不纳入离职记录。当前组织无记录不是“没有能力”。`;
+ const topSkills = skillCoverage(people).slice(0,8);
+ $('skillChart').innerHTML = topSkills.length ? topSkills.map(s => `<div class="dist"><button data-skill="${esc(s.code)}">${esc(s.name)}</button><div class="track" role="img" aria-label="${esc(s.name)}有记录${s.people}人，其中认证字段${s.certifiedPeople}人"><i style="width:${n?s.people/n*100:0}%"></i><i class="certified" style="width:${n?s.certifiedPeople/n*100:0}%"></i></div><span class="value">${s.people} / ${s.certifiedPeople}人<br>${pct(s.people,n)}</span></div>`).join('') : '<p class="empty">当前组织没有当前技能快照记录。</p>';
+ const cards = [
+  ['技能资料覆盖',`${recorded}/${n}人有当前快照记录，${counts.missing}人无记录。`,'覆盖差可能来自采集范围、岗位技能映射或日期差，而非人员能力差。','优先核对无记录名单及授权来源，不强制采集无关材料。','分母含所有在职人员；无记录不作为负面评价。','#235de5'],
+  ['认证字段与证据',`${counts.certified}人至少有一项认证等级字段；${counts.recorded}人仅有其他快照字段。`,'字段可能来自项目表现、自评或上级评定；并非一致的独立认证。','按certify_basis与评估记录抽样核对，补实际产物与复核依据。','不将有字段等同合格、可上岗或准备度，不对人排序。','#147453'],
+  ['评估与任务锚',`${assessed}人在基准日前有技能评估源记录；技能与评估日期可能不一致。`,'评语、方法和岗位场景需复核；模拟文本可能出现跨技能模板复用。','用岗位职责、任务结果和等效材料校准评估方法与判定锚。','源评语不等于本页证实的经历，不补造背景、挑战与行动。','#955400'],
+  ['跨期变化与AI使用','能力变化、AI采用率及AI导致提升：不适用。','源表虽含两期快照，但未验证任务、评估与同口径人口可比；无员工AI使用观测。','确有业务需要时，先定义可比测量和合法采集，再讨论跨期描述。','不制造提升/下降分组，不以技能名称或项目参与代理AI使用。','#7250b7']
+ ];
+ $('insightCards').innerHTML = cards.map(([title,fact,explain,advice,boundary,tone],i) => `<article class="insight" style="--tone:${tone}"><div class="topline"><span class="idx">INSIGHT 0${i+1}</span><span class="tag">描述性 / 待核验</span></div><h3>${title}</h3><dl><dt>数据事实</dt><dd>${esc(fact)}</dd><dt>待验证解释</dt><dd>${explain}</dd><dt>行动建议</dt><dd>${advice}</dd><dt>适用边界</dt><dd>${boundary}</dd></dl></article>`).join('');
+ renderTable(); renderJobOptions();
+}
+function renderTable() {
+ const people = filtered(), size = Math.min(60,Number($('pageSize').value)), pages = Math.max(1,Math.ceil(people.length/size));
+ page = Math.min(page,pages); const start = (page-1)*size, current = people.slice(start,start+size);
+ $('rowCount').textContent = `筛选 ${people.length} / 组织 ${scoped().length} 人 · 本页 ${current.length} 人`;
+ $('pageCaption').textContent = `第 ${page} / ${pages} 页${people.length?' · '+(start+1)+'–'+(start+current.length)+' 人':''}`;
+ $('prevBtn').disabled = page <= 1; $('nextBtn').disabled = page >= pages;
+ $('printScope').textContent = `报告人口基准 ${DATA.meta.asOf} / 技能 ${DATA.meta.skillAsOf || '无'}；组织：${$('deptFilter').selectedOptions[0].textContent}。概览分母 ${scoped().length} 人；明细筛选 ${people.length} 人；搜索：${$('search').value.trim()||'无'}；覆盖：${$('groupFilter').selectedOptions[0].textContent}；技能：${$('skillFilter').selectedOptions[0].textContent}；打印当前第${page}页 ${current.length} 人，CSV导出筛选全量。`;
+ $('rows').innerHTML = current.length ? current.map(p => {
+  const skills = matchingSkills(p), shown = skills.slice(0,4), g = GROUPS[p.coverage];
+  const lines = key => shown.length ? shown.map(s => `<div class="skill-line">${esc(fmtLevel(s[key]))}</div>`).join('') : '不适用';
+  return `<tr><td><button class="person-btn" data-person="${esc(p.id)}">${esc(p.id)}</button><small>${esc(p.employeeNo)}</small><small>${esc(p.departmentPath)}</small></td><td>${esc(p.position)}<small>${esc(p.grade)} · ${esc(p.status)}</small></td><td>${shown.length?shown.map(s=>`<div class="skill-line">${esc(s.name)}</div>`).join(''):'当前快照无技能记录'}${skills.length>4?`<small>另 ${skills.length-4} 项，详情 / CSV完整展示</small>`:''}</td><td>${lines('selfLevel')}</td><td>${lines('managerLevel')}</td><td>${lines('certifiedLevel')}</td><td><span class="tag ${g.tag}">${g.label}</span><small>${p.skillCount}项技能 · ${p.certifiedSkillCount}项有认证字段</small><button class="source-btn" data-person="${esc(p.id)}">查看全部等级 / 评估 / 来源</button></td></tr>`;
+ }).join('') : '<tr><td colspan="7" class="empty">没有匹配人员。请调整筛选；空结果不是零能力。</td></tr>';
+}
+function renderJobOptions() {
+ const ids = new Set(scoped().map(p=>p.positionId)); const jobs = DATA.jobProfiles.filter(j=>ids.has(j.id)); const selected = $('jobFilter').value;
+ $('jobFilter').innerHTML = jobs.map(j=>`<option value="${esc(j.id)}">${esc(j.name)} · ${esc(j.id)}</option>`).join('');
+ if(jobs.some(j=>j.id===selected)) $('jobFilter').value=selected;
+ renderJob();
+}
+function renderJob() {
+ const j = DATA.jobProfiles.find(j=>j.id===$('jobFilter').value);
+ if(!j) { $('jobTitle').textContent='当前组织无岗位记录'; $('jobBody').innerHTML='<p class="empty">不补造职责或招聘草稿。</p>'; return; }
+ $('jobTitle').textContent=j.name;
+ const jd = j.jd, incumbents = scoped().filter(p=>p.positionId===j.id).length;
+ $('jobBody').innerHTML=`<div class="job-section"><h3>一、源岗位信息与职责</h3><div class="info-grid"><div><small>组织路径</small><b>${esc(j.departmentPath)}</b></div><div><small>岗位ID / 标准职级</small><b>${esc(j.id)} / ${esc(j.grade)}</b></div><div><small>当前组织该岗位在职</small><b>${incumbents}人 · 不等于编制缺口</b></div></div><p class="footnote">ORG07.position_duty 原文：${esc(j.duty||'缺失')}</p>${jd?`<p class="footnote">生效JD：${esc(jd.id)} / v${esc(jd.version)} / ${esc(jd.effectiveDate)}；目的：${esc(jd.purpose)}</p><ul>${Array.isArray(jd.duties)?jd.duties.map(d=>`<li>${esc(d.duty)} <small>源权重 ${esc(d.weight_pct)}%</small></li>`).join(''):''}</ul>`:'<p class="banner">无基准日生效JD；不补造岗位要求。</p>'}</div><div class="job-section"><h3>二、源要求 × 判定锚</h3>${jd&&jd.requirements.length?`<div class="table-scroll" tabindex="0"><table class="matrix"><thead><tr><th>要求 / 来源ID</th><th>源内容</th><th>源判定方式 / 阈值</th><th>等效条件 / 核查边界</th></tr></thead><tbody>${jd.requirements.map(q=>`<tr><td>${esc(q.type)}<small>${esc(q.id)} · ${q.mustHave?'源必备':'源非必备'}</small></td><td>${esc(q.content)}</td><td>${esc(q.method)}<small>${esc(q.threshold)}</small></td><td>${esc(q.substitute||'源未记录等效条件；需业务校准')}<small>源阈值不是本页批准的测评标准。</small></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">缺生效资格记录；判定锚不适用。</p>'}</div><div class="job-section"><h3>三、职责锚的核查建议（非源事实）</h3><div class="callout">围绕上方每项职责，请业务负责人明确：输入与授权 → 任务难度与限制 → 可观察交付物 → 质量/时效验收 → 等效证据与反证渠道。合格需可核查结果且符合约定边界；不足是证据未满足任务锚，不等于人格、意愿或永久能力不足。</div><dl><dt>事实</dt><dd>${jd?'源JD技能要求：'+esc(jd.skills||'缺失')+'；绩效标准：'+esc(jd.performanceStandard||'缺失'):'仅有岗位维表职责。'}</dd><dt>待验证解释</dt><dd>职责、技能字典与评估方法未做已批准的一一映射；当前覆盖无法直接回答该岗位是否缺人或缺能力。</dd><dt>建议</dt><dd>抽样一项实际职责，核对任务产物、版本、独立复核及权限，不以一个技能等级或通用评语替代岗位判断。</dd><dt>边界</dt><dd>不输出招聘JD或人岗匹配分，不复用未核验阈值作晋升、录用或淘汰标准。</dd></dl></div>`;
+}
+function showDialog(html) { returnFocus=document.activeElement; $('dialogBody').innerHTML=html; $('detailDialog').showModal(); }
+function personDetail(id) {
+ const p=DATA.people.find(p=>p.id===id); if(!p)return;
+ showDialog(`<h2 id="dialogTitle">${esc(p.id)} · 模拟技能记录档案</h2><p>${esc(p.departmentPath)} / ${esc(p.position)} / ${esc(p.grade)}。仅展示源字段，不捏造个人经历。</p><dl><dt>背景 / Situation</dt><dd>源主数据：${esc(p.status)}；入职日期 ${esc(p.hireDate)}；人口基准 ${esc(DATA.meta.asOf)}。</dd><dt>挑战 / Task</dt><dd>可查岗位职责，不具备本人的具体任务难度、资源与授权观测，不适用。</dd><dt>行动 / Action</dt><dd>源表没有本人任务行动与附件；不适用，不以评语补造行动。</dd><dt>结果 / Result</dt><dd>下面分别显示技能快照等级与最近评估源记录。它们不是经独立核验的实际交付结果。</dd><dt>成长 / Growth</dt><dd>${esc(DATA.meta.change.reason)}</dd></dl><h3>全部技能快照（${esc(DATA.meta.skillAsOf||'无')}）</h3>${p.skills.length?`<div class="table-scroll" tabindex="0"><table class="matrix"><thead><tr><th>技能 / 快照ID</th><th>自评 / 上级 / 认证</th><th>等级锚 / 依据</th><th>评估源记录（最近一次）</th></tr></thead><tbody>${p.skills.map(s=>{
+  const dim=DATA.skills.find(v=>v.code===s.code), a=s.assessment;
+  return `<tr><td>${esc(s.name)}<small>${esc(s.code)}</small><small>${esc(s.recordId)}</small><small>${esc(s.date)}</small></td><td>${fmtLevel(s.selfLevel)} / ${fmtLevel(s.managerLevel)} / ${fmtLevel(s.certifiedLevel)}</td><td>${esc(s.basis||'依据缺失')}<small>来源类型：${esc(s.source||'缺失')}</small>${dim?`<details><summary>L1–L5维表锚</summary>${dim.levelAnchors.map((anchor,i)=>`<p>L${i+1}：${esc(anchor||'缺失')}</p>`).join('')}</details>`:''}</td><td>${a?`<b>${esc(a.id)}</b><small>${esc(a.date)} / ${esc(a.scenario)} / ${esc(a.method)}</small>评估等级 ${fmtLevel(a.level)}；分数 ${esc(a.score??'缺失')}；${esc(a.conclusion)}<small>源评语：${esc(a.comment||'缺失')}</small><small>源建议：${esc(a.advice||'缺失')}（待核查，非已批准行动）</small>`:'未找到该技能在基准日前的评估源记录；不适用。'}</td></tr>`;
+ }).join('')}</tbody></table></div>`:'<p class="record">当前快照无技能记录；保留在职人口，不按零能力计分。</p>'}<h3>出处与异议</h3><p>人员：PPL01.emp_id；快照：POP19.emp_skill_id；等级定义：POP18.skill_code；评估：POP20.skill_assess_id。以上ID可定位项目CSV源行，无任务附件可供独立复核。仅有评估而未进入当前技能快照的记录不自动补入技能矩阵。真实业务需核查任务可比性、时序、评估人回避及反证渠道；本页不保存异议或个人材料。</p>`);
+}
+function csvCell(value) {
+ let text=String(value??'缺失'); if (/^\s*[=+\-@\t\r]/.test(text)) text="'"+text;
+ return '"'+text.replace(/"/g,'""')+'"';
+}
+function exportCSV() {
+ if(!DATA)return; const people=filtered();
+ const headers=['公司','数据性质','人口基准','技能快照日期','员工ID','模拟工号','在职状态','部门路径','岗位ID','岗位名称','职级','资料覆盖','技能代码','技能名称','自评等级','上级评定等级','认证等级字段','等级依据','来源类型','技能快照ID','评估ID','评估日期','评估方式','评估等级','评估分数','源评语','源建议','能力变化','AI使用观测'];
+ const records=people.flatMap(p=>{ const skills=matchingSkills(p); return (skills.length?skills:[null]).map(s=>{
+  const a=s?.assessment; return [DATA.meta.company,'项目模拟',DATA.meta.asOf,s?.date??DATA.meta.skillAsOf,p.id,p.employeeNo,p.status,p.departmentPath,p.positionId,p.position,p.grade,GROUPS[p.coverage].label,s?.code,s?.name,s?fmtLevel(s.selfLevel):'不适用',s?fmtLevel(s.managerLevel):'不适用',s?fmtLevel(s.certifiedLevel):'不适用',s?.basis,s?.source,s?.recordId,a?.id,a?.date,a?.method,a?fmtLevel(a.level):'不适用',a?.score,a?.comment,a?.advice,'不适用：未校准跨期可比','不适用：无观测'];
+ });});
+ const csv=[headers,...records].map(row=>row.map(csvCell).join(',')).join('\r\n');
+ const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})); const a=document.createElement('a'); a.href=url; a.download=`AI人力资源工作台_某互联网科技公司_模拟人才_${DATA.meta.asOf}_筛选全量.csv`; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+ $('liveStatus').textContent=`已导出当前筛选全量 ${people.length} 人 / ${records.length} 人员×技能行；未受分页限制。无技能人员保留一行。`;
+}
+async function loadData() {
+ $('loadState').hidden=false; $('retryBtn').hidden=true; $('loadMessage').textContent='正在请求 /api/talent-data …';
+ try {
+  const response=await fetch('/api/talent-data',{headers:{Accept:'application/json'},cache:'no-store'});
+  if(!response.ok)throw new Error(`HTTP ${response.status}`);
+  const data=await response.json();
+  if(data.schemaVersion!=='1.0'||!data.meta||!data.population||!Array.isArray(data.people)||!Array.isArray(data.skills)||!Array.isArray(data.departments)||!Array.isArray(data.jobProfiles))throw new Error('API字段结构不匹配，需buildTalentData()返回对象');
+  DATA=data; page=1;
+  $('deptFilter').innerHTML='<option value="all">全部在职模拟人口</option>'+DATA.departments.map(d=>`<option value="${esc(d.id)}">${esc(d.path)} · ${d.count}人</option>`).join('');
+  $('skillFilter').innerHTML='<option value="all">全部技能</option>'+DATA.skills.map(s=>`<option value="${esc(s.code)}">${esc(s.name)}</option>`).join('');
+  $('populationTag').textContent='人口基准：'+DATA.meta.asOf;
+  $('windowTag').textContent='技能：'+(DATA.meta.skillAsOf||'无快照')+'（单期）';
+  $('buildTag').textContent='快照构建（UTC）：'+DATA.meta.generatedAt;
+  $('methodPopulation').textContent=`${DATA.meta.populationRule}。主表${DATA.population.total}人，在职${DATA.population.active}人（${Object.entries(DATA.population.activeStatuses).map(([s,n])=>s+n+'人').join('、')}），已离职${DATA.population.terminated}人。人口基准${DATA.meta.asOf}；技能采用全表最近快照${DATA.meta.skillAsOf||'无'}，现有快照日期${DATA.meta.availableSkillDates.join('、')||'无'}。不将人口基准日冒称为能力观察日期。`;
+  $('methodBoundary').textContent=DATA.meta.levelRule+'。'+DATA.meta.evidenceBoundary;
+  $('dataWarnings').innerHTML='<ul>'+DATA.meta.warnings.map(w=>`<li>${esc(w)}</li>`).join('')+'</ul>';
+  $('sources').innerHTML=DATA.meta.sources.map(s=>`<p><code>${esc(s.path)}</code> · ${s.rows.toLocaleString()}源行</p>`).join('')+`<p>${esc(DATA.meta.referenceSource)}</p><p>源文件路径用于定位项目工作区CSV；发布站展示由这些文件构建的只读JSON快照，不承诺公开原始CSV。API快照构建时间（UTC）：${esc(DATA.meta.generatedAt)}；不等于实时刷新或观察日期。</p>`;
+  $('loadState').hidden=true; $('report').hidden=false; $('exportBtn').disabled=false; $('printBtn').disabled=false; render();
+ } catch(error) {
+  DATA=null; $('report').hidden=true; $('exportBtn').disabled=true; $('printBtn').disabled=true;
+  $('loadMessage').textContent=`报告数据未加载：${error.message}。请确认本站已挂载 /api/talent-data；本页不会用固定样本或缺省数字替代。`;
+  $('retryBtn').hidden=false;
+ }
+}
+$('deptFilter').addEventListener('change',()=>{page=1;render();});
+for(const id of ['groupFilter','skillFilter','pageSize'])$(id).addEventListener('change',()=>{page=1;renderTable();});
+$('search').addEventListener('input',()=>{page=1;renderTable();});
+$('resetBtn').addEventListener('click',()=>{for(const id of ['deptFilter','groupFilter','skillFilter'])$(id).value='all'; $('search').value=''; page=1;render();$('liveStatus').textContent='全部筛选已重置。';});
+$('prevBtn').addEventListener('click',()=>{page--;renderTable();}); $('nextBtn').addEventListener('click',()=>{page++;renderTable();});
+$('jobFilter').addEventListener('change',renderJob); $('exportBtn').addEventListener('click',exportCSV); $('retryBtn').addEventListener('click',loadData);
+document.addEventListener('click',event=>{const b=event.target.closest('[data-person],[data-group],[data-skill]'); if(!b||!DATA)return; if(b.dataset.person)personDetail(b.dataset.person); else {if(b.dataset.group)$('groupFilter').value=b.dataset.group; if(b.dataset.skill)$('skillFilter').value=b.dataset.skill; page=1;renderTable();$('people').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}});
+$('closeDialog').addEventListener('click',()=>$('detailDialog').close()); $('detailDialog').addEventListener('close',()=>returnFocus?.focus());
+$('printBtn').addEventListener('click',()=>{document.querySelectorAll('#method details').forEach(d=>d.open=true);window.print();});
+loadData();
+</script>
+<script src="lib/scroll-hint.js?v=20261110-hint"></script>
+</body>
+</html>

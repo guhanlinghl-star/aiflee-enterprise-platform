@@ -1,0 +1,80 @@
+{
+ "id": "AUTO_TR_06",
+ "name": "借款",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "TR-06",
+   "name": "借款",
+   "layer": "business",
+   "states": [
+    "active",
+    "repaid"
+   ],
+   "fields": [
+    "loan_id",
+    "lender",
+    "principal",
+    "rate",
+    "maturity"
+   ],
+   "transitions": [
+    {
+     "from": "active",
+     "to": "repaid"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "TR-06",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建借款",
+   "consumes": [
+    "loan_id",
+    "lender",
+    "principal"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "TR-06",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "借款状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "借款 状态必须在目录声明内：active/repaid",
+   "check": "status IN ('active','repaid')"
+  }
+ ]
+}

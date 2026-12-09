@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1a2e"><link rel="manifest" href="/m/manifest.webmanifest">
+<title>aiflee · 打卡</title><link rel="stylesheet" href="/m/style.css"></head><body>
+<div class="hd"><h1>考勤打卡</h1><p>手机 / 邮箱 / 自动（需同意）</p></div>
+<div class="wrap">
+  <div class="card"><div class="row"><div><div class="sub">今日状态</div><div id="state"></div></div></div>
+    <div id="punches" style="margin-top:10px"></div></div>
+  <div class="card"><div class="sub">立即打卡（会申请定位）</div>
+    <div class="row" style="margin-top:10px"><button class="btn ok" id="in" style="margin:0">上班打卡</button><button class="btn bad" id="out" style="margin:0">下班打卡</button></div></div>
+  <div class="card"><div class="sub">自动打卡（仅围栏内生效，可随时关闭）</div>
+    <div id="auto" class="sub" style="margin-top:6px"></div>
+    <button class="btn ghost" id="autoBtn">切换自动打卡</button></div>
+</div>
+<div class="toast" id="toast"></div>
+<nav class="tabs"><a href="/m"><b>⌂</b>待办</a><a href="/m/attendance" class="on"><b>◷</b>打卡</a><a href="/m/leave"><b>▤</b>请假</a><a href="/m/approve"><b>✓</b>审批</a><a href="/m/me"><b>☺</b>我的</a></nav>
+<script type="module" src="/m/attendance.js"></script></body></html>

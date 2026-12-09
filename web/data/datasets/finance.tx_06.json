@@ -1,0 +1,90 @@
+{
+  "dataset": "finance.tx_06",
+  "objectType": "TX-06",
+  "ownerDomain": "finance",
+  "systemOfRecord": "platform",
+  "grain": "one row per record",
+  "primaryKey": [
+    "id"
+  ],
+  "schemaVersion": "1.0.0",
+  "access": {
+    "roles": [
+      "finance",
+      "admin",
+      "auditor"
+    ]
+  },
+  "sla": {
+    "freshnessMinutes": 60,
+    "qualityRules": []
+  },
+  "source": {
+    "system": "platform",
+    "tables": [
+      "m_tx_06"
+    ],
+    "mode": "api"
+  },
+  "fields": [
+    {
+      "name": "id",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "period",
+      "type": "date",
+      "nullable": true,
+      "pii": "none"
+    },
+    {
+      "name": "employee",
+      "type": "string",
+      "nullable": true,
+      "pii": "none"
+    },
+    {
+      "name": "base",
+      "type": "string",
+      "nullable": true,
+      "pii": "none"
+    },
+    {
+      "name": "employer",
+      "type": "string",
+      "nullable": true,
+      "pii": "none"
+    },
+    {
+      "name": "employee_part",
+      "type": "string",
+      "nullable": true,
+      "pii": "none"
+    }
+  ],
+  "quality": [],
+  "lineage": {
+    "upstream": [],
+    "downstream": []
+  },
+  "storage": {
+    "tier": "hot",
+    "retentionDays": 7300,
+    "retentionYears": 20,
+    "partitionBy": [
+      "id"
+    ],
+    "format": "iceberg",
+    "engine": [
+      "postgres"
+    ],
+    "objectLock": false,
+    "rebuildable": false,
+    "disposal": "never",
+    "legalHold": true,
+    "archiveMedia": "ssd",
+    "restoreSla": "4h"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "dataset": "asset.asset",
+  "objectType": "Asset",
+  "ownerDomain": "admin",
+  "systemOfRecord": "admin",
+  "grain": "one row per asset",
+  "primaryKey": [
+    "asset_id"
+  ],
+  "schemaVersion": "1.0.0",
+  "source": {
+    "system": "EAM",
+    "tables": [
+      "asset"
+    ],
+    "mode": "batch"
+  },
+  "fields": [
+    {
+      "name": "asset_id",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "category",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "location",
+      "type": "string",
+      "nullable": true,
+      "pii": "none"
+    }
+  ],
+  "quality": [
+    {
+      "rule": "unique",
+      "fields": [
+        "asset_id"
+      ]
+    },
+    {
+      "rule": "not_null",
+      "fields": [
+        "asset_id",
+        "name",
+        "status"
+      ]
+    }
+  ],
+  "sla": {
+    "freshnessMinutes": 1440
+  },
+  "access": {
+    "roles": [
+      "admin",
+      "manager"
+    ]
+  },
+  "lineage": {
+    "upstream": [
+      "asset"
+    ],
+    "downstream": [
+      "dwd_asset"
+    ]
+  },
+  "storage": {
+    "tier": "warm",
+    "retentionDays": 3650,
+    "partitionBy": [
+      "year"
+    ],
+    "format": "iceberg",
+    "engine": [
+      "starrocks",
+      "spark"
+    ],
+    "objectLock": false,
+    "rebuildable": true,
+    "retentionYears": 20,
+    "disposal": "never",
+    "legalHold": true,
+    "archiveMedia": "object-standard",
+    "restoreSla": "分钟级"
+  }
+}

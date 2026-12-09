@@ -1,0 +1,87 @@
+{
+ "id": "AUTO_GL_19",
+ "name": "币种",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "GL-19",
+   "name": "币种",
+   "layer": "business",
+   "states": [
+    "draft",
+    "active",
+    "archived"
+   ],
+   "fields": [
+    "currency_code",
+    "name",
+    "decimals"
+   ],
+   "transitions": [
+    {
+     "from": "draft",
+     "to": "active"
+    },
+    {
+     "from": "draft",
+     "to": "archived"
+    },
+    {
+     "from": "active",
+     "to": "archived"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "GL-19",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建币种",
+   "consumes": [
+    "currency_code",
+    "name",
+    "decimals"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "GL-19",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "币种状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "币种 状态必须在目录声明内：draft/active/archived",
+   "check": "status IN ('draft','active','archived')"
+  }
+ ]
+}

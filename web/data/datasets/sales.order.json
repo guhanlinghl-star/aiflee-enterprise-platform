@@ -1,0 +1,116 @@
+{
+  "dataset": "sales.order",
+  "objectType": "SalesOrder",
+  "ownerDomain": "sales",
+  "systemOfRecord": "sales",
+  "grain": "one row per order",
+  "primaryKey": [
+    "order_id"
+  ],
+  "schemaVersion": "1.0.0",
+  "source": {
+    "system": "ERP",
+    "tables": [
+      "BIZ13_fact_order"
+    ],
+    "mode": "cdc"
+  },
+  "fields": [
+    {
+      "name": "order_id",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "order_no",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "customer",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "amount",
+      "type": "number",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "order_time",
+      "type": "date",
+      "nullable": false,
+      "pii": "none"
+    }
+  ],
+  "quality": [
+    {
+      "rule": "unique",
+      "fields": [
+        "order_id"
+      ]
+    },
+    {
+      "rule": "not_null",
+      "fields": [
+        "order_id",
+        "order_no",
+        "amount"
+      ]
+    },
+    {
+      "rule": "range",
+      "fields": [
+        "amount"
+      ],
+      "min": 0
+    }
+  ],
+  "sla": {
+    "freshnessMinutes": 15
+  },
+  "access": {
+    "roles": [
+      "employee",
+      "manager",
+      "finance"
+    ]
+  },
+  "lineage": {
+    "upstream": [
+      "BIZ13"
+    ],
+    "downstream": [
+      "dwd_order"
+    ]
+  },
+  "storage": {
+    "tier": "warm",
+    "retentionDays": 2555,
+    "partitionBy": [
+      "month"
+    ],
+    "format": "iceberg",
+    "engine": [
+      "starrocks",
+      "spark"
+    ],
+    "objectLock": false,
+    "rebuildable": true,
+    "retentionYears": 20,
+    "disposal": "never",
+    "legalHold": true,
+    "archiveMedia": "object-standard",
+    "restoreSla": "分钟级"
+  }
+}

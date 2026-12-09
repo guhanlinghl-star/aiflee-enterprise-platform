@@ -1,0 +1,87 @@
+{
+ "id": "AUTO_IC_03",
+ "name": "职责分离矩阵",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "platform"
+ ],
+ "objects": [
+  {
+   "id": "IC-03",
+   "name": "职责分离矩阵",
+   "layer": "business",
+   "states": [
+    "draft",
+    "active",
+    "retired"
+   ],
+   "fields": [
+    "action",
+    "role",
+    "conflict_with"
+   ],
+   "transitions": [
+    {
+     "from": "draft",
+     "to": "active"
+    },
+    {
+     "from": "draft",
+     "to": "retired"
+    },
+    {
+     "from": "active",
+     "to": "retired"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "IC-03",
+   "verb": "create",
+   "actor": "platform",
+   "title": "新建职责分离矩阵",
+   "consumes": [
+    "action",
+    "role",
+    "conflict_with"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "event_sourced",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "IC-03",
+   "verb": "transition",
+   "actor": "platform",
+   "title": "职责分离矩阵状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "event_sourced",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "职责分离矩阵 状态必须在目录声明内：draft/active/retired",
+   "check": "status IN ('draft','active','retired')"
+  }
+ ]
+}

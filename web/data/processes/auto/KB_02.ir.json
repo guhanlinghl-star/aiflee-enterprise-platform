@@ -1,0 +1,80 @@
+{
+ "id": "AUTO_KB_02",
+ "name": "分块",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "knowledge"
+ ],
+ "objects": [
+  {
+   "id": "KB-02",
+   "name": "分块",
+   "layer": "business",
+   "states": [
+    "indexed",
+    "archived"
+   ],
+   "fields": [
+    "chunk_id",
+    "document_id",
+    "seq",
+    "text",
+    "tokens"
+   ],
+   "transitions": [
+    {
+     "from": "indexed",
+     "to": "archived"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "KB-02",
+   "verb": "create",
+   "actor": "knowledge",
+   "title": "新建分块",
+   "consumes": [
+    "chunk_id",
+    "document_id",
+    "seq"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "KB-02",
+   "verb": "transition",
+   "actor": "knowledge",
+   "title": "分块状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "分块 状态必须在目录声明内：indexed/archived",
+   "check": "status IN ('indexed','archived')"
+  }
+ ]
+}

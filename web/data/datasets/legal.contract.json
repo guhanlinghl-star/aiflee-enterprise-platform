@@ -1,0 +1,115 @@
+{
+  "dataset": "legal.contract",
+  "objectType": "Contract",
+  "ownerDomain": "legal",
+  "systemOfRecord": "legal",
+  "grain": "one row per contract",
+  "primaryKey": [
+    "contract_id"
+  ],
+  "schemaVersion": "1.0.0",
+  "source": {
+    "system": "CLM",
+    "tables": [
+      "contract"
+    ],
+    "mode": "api"
+  },
+  "fields": [
+    {
+      "name": "contract_id",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "contract_no",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "party",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "amount",
+      "type": "number",
+      "nullable": true,
+      "pii": "none"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "effective_date",
+      "type": "date",
+      "nullable": true,
+      "pii": "none"
+    }
+  ],
+  "quality": [
+    {
+      "rule": "unique",
+      "fields": [
+        "contract_id"
+      ]
+    },
+    {
+      "rule": "not_null",
+      "fields": [
+        "contract_id",
+        "contract_no",
+        "party"
+      ]
+    },
+    {
+      "rule": "range",
+      "fields": [
+        "amount"
+      ],
+      "min": 0
+    }
+  ],
+  "sla": {
+    "freshnessMinutes": 1440
+  },
+  "access": {
+    "roles": [
+      "legal",
+      "manager",
+      "finance"
+    ]
+  },
+  "lineage": {
+    "upstream": [
+      "contract"
+    ],
+    "downstream": [
+      "dwd_contract"
+    ]
+  },
+  "storage": {
+    "tier": "cold",
+    "retentionDays": 3650,
+    "partitionBy": [
+      "year"
+    ],
+    "format": "iceberg",
+    "engine": [
+      "spark"
+    ],
+    "objectLock": true,
+    "rebuildable": true,
+    "retentionYears": 20,
+    "disposal": "never",
+    "legalHold": true,
+    "archiveMedia": "local-hdd",
+    "restoreSla": "小时级"
+  }
+}

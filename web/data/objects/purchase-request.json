@@ -1,0 +1,91 @@
+{
+  "objectType": "PurchaseRequest",
+  "name": "采购申请",
+  "ownerDomain": "procurement",
+  "systemOfRecord": "procurement",
+  "schemaVersion": "1.0.0",
+  "lifecycle": [
+    "draft",
+    "submitted",
+    "approved",
+    "rejected",
+    "ordered",
+    "closed"
+  ],
+  "fields": [
+    {
+      "name": "request_id",
+      "label": "申请 ID",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "request_no",
+      "label": "申请单号",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "supplier",
+      "label": "供应商",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "item",
+      "label": "采购内容",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "amount",
+      "label": "金额",
+      "type": "number",
+      "required": true
+    },
+    {
+      "name": "budget_code",
+      "label": "预算科目",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "status",
+      "label": "状态",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "relations": [
+    {
+      "name": "supplier",
+      "target": "Supplier",
+      "cardinality": "many-to-one"
+    },
+    {
+      "name": "employee",
+      "target": "Employee",
+      "cardinality": "many-to-one"
+    },
+    {
+      "name": "approval",
+      "target": "ApprovalInstance",
+      "cardinality": "one-to-one"
+    },
+    {
+      "name": "purchaseOrder",
+      "target": "PurchaseOrder",
+      "cardinality": "one-to-one"
+    }
+  ],
+  "access": {
+    "read": [
+      "employee",
+      "manager",
+      "finance"
+    ],
+    "write": [
+      "procurement"
+    ]
+  }
+}

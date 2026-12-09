@@ -1,0 +1,139 @@
+{
+ "id": "AUTO_SC_05",
+ "name": "采购申请",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "supply"
+ ],
+ "objects": [
+  {
+   "id": "SC-05",
+   "name": "采购申请",
+   "layer": "business",
+   "states": [
+    "draft",
+    "submitted",
+    "approved",
+    "rejected",
+    "ordered",
+    "closed"
+   ],
+   "fields": [
+    "request_id",
+    "item",
+    "amount",
+    "budget_code"
+   ],
+   "transitions": [
+    {
+     "from": "draft",
+     "to": "submitted"
+    },
+    {
+     "from": "draft",
+     "to": "approved"
+    },
+    {
+     "from": "draft",
+     "to": "rejected"
+    },
+    {
+     "from": "draft",
+     "to": "ordered"
+    },
+    {
+     "from": "draft",
+     "to": "closed"
+    },
+    {
+     "from": "submitted",
+     "to": "approved"
+    },
+    {
+     "from": "submitted",
+     "to": "rejected"
+    },
+    {
+     "from": "submitted",
+     "to": "ordered"
+    },
+    {
+     "from": "submitted",
+     "to": "closed"
+    },
+    {
+     "from": "approved",
+     "to": "rejected"
+    },
+    {
+     "from": "approved",
+     "to": "ordered"
+    },
+    {
+     "from": "approved",
+     "to": "closed"
+    },
+    {
+     "from": "rejected",
+     "to": "ordered"
+    },
+    {
+     "from": "rejected",
+     "to": "closed"
+    },
+    {
+     "from": "ordered",
+     "to": "closed"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "SC-05",
+   "verb": "create",
+   "actor": "supply",
+   "title": "新建采购申请",
+   "consumes": [
+    "request_id",
+    "item",
+    "amount"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "SC-05",
+   "verb": "transition",
+   "actor": "supply",
+   "title": "采购申请状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "采购申请 状态必须在目录声明内：draft/submitted/approved/rejected/ordered/closed",
+   "check": "status IN ('draft','submitted','approved','rejected','ordered','closed')"
+  }
+ ]
+}

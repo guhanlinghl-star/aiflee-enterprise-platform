@@ -1,0 +1,101 @@
+{
+ "id": "AUTO_GL_15",
+ "name": "期间",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "GL-15",
+   "name": "期间",
+   "layer": "business",
+   "states": [
+    "open",
+    "closing",
+    "closed",
+    "reopened"
+   ],
+   "fields": [
+    "period",
+    "status",
+    "closed_by",
+    "closed_at"
+   ],
+   "transitions": [
+    {
+     "from": "open",
+     "to": "closing"
+    },
+    {
+     "from": "open",
+     "to": "closed"
+    },
+    {
+     "from": "open",
+     "to": "reopened"
+    },
+    {
+     "from": "closing",
+     "to": "closed"
+    },
+    {
+     "from": "closing",
+     "to": "reopened"
+    },
+    {
+     "from": "closed",
+     "to": "reopened"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "GL-15",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建期间",
+   "consumes": [
+    "period",
+    "status",
+    "closed_by"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "GL-15",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "期间状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "期间 状态必须在目录声明内：open/closing/closed/reopened",
+   "check": "status IN ('open','closing','closed','reopened')"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "id": "AUTO_CO_05",
+ "name": "成本分摊",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "CO-05",
+   "name": "成本分摊",
+   "layer": "business",
+   "states": [
+    "draft",
+    "posted"
+   ],
+   "fields": [
+    "period",
+    "rule_id",
+    "amount",
+    "allocations_json"
+   ],
+   "transitions": [
+    {
+     "from": "draft",
+     "to": "posted"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "CO-05",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建成本分摊",
+   "consumes": [
+    "period",
+    "rule_id",
+    "amount"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "CO-05",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "成本分摊状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "成本分摊 状态必须在目录声明内：draft/posted",
+   "check": "status IN ('draft','posted')"
+  }
+ ]
+}

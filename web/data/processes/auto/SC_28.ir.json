@@ -1,0 +1,79 @@
+{
+ "id": "AUTO_SC_28",
+ "name": "信用额度",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "supply"
+ ],
+ "objects": [
+  {
+   "id": "SC-28",
+   "name": "信用额度",
+   "layer": "business",
+   "states": [
+    "active",
+    "frozen"
+   ],
+   "fields": [
+    "customer",
+    "limit",
+    "used",
+    "hold"
+   ],
+   "transitions": [
+    {
+     "from": "active",
+     "to": "frozen"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "SC-28",
+   "verb": "create",
+   "actor": "supply",
+   "title": "新建信用额度",
+   "consumes": [
+    "customer",
+    "limit",
+    "used"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "SC-28",
+   "verb": "transition",
+   "actor": "supply",
+   "title": "信用额度状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "信用额度 状态必须在目录声明内：active/frozen",
+   "check": "status IN ('active','frozen')"
+  }
+ ]
+}

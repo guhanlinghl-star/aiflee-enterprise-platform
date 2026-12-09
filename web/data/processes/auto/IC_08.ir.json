@@ -1,0 +1,79 @@
+{
+ "id": "AUTO_IC_08",
+ "name": "凭证附件",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "platform"
+ ],
+ "objects": [
+  {
+   "id": "IC-08",
+   "name": "凭证附件",
+   "layer": "business",
+   "states": [
+    "uploaded",
+    "linked"
+   ],
+   "fields": [
+    "attachment_id",
+    "voucher_id",
+    "sha256",
+    "mime"
+   ],
+   "transitions": [
+    {
+     "from": "uploaded",
+     "to": "linked"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "IC-08",
+   "verb": "create",
+   "actor": "platform",
+   "title": "新建凭证附件",
+   "consumes": [
+    "attachment_id",
+    "voucher_id",
+    "sha256"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "IC-08",
+   "verb": "transition",
+   "actor": "platform",
+   "title": "凭证附件状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "凭证附件 状态必须在目录声明内：uploaded/linked",
+   "check": "status IN ('uploaded','linked')"
+  }
+ ]
+}

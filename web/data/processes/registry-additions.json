@@ -1,0 +1,1997 @@
+[
+ {
+  "object": "ADS-01",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:ADS",
+  "gate": "both"
+ },
+ {
+  "object": "ADS-01",
+  "action": "approve",
+  "level": "state_snapshot",
+  "source": "ir:ADS",
+  "gate": "human"
+ },
+ {
+  "object": "ADS-01",
+  "action": "publish",
+  "level": "event_sourced",
+  "source": "ir:ADS",
+  "gate": "human"
+ },
+ {
+  "object": "HR-10",
+  "action": "submit",
+  "level": "state_snapshot",
+  "source": "ir:LEAVE",
+  "gate": "human"
+ },
+ {
+  "object": "HR-10",
+  "action": "decide",
+  "level": "event_sourced",
+  "source": "ir:LEAVE",
+  "gate": "human"
+ },
+ {
+  "object": "HR-10",
+  "action": "decide_hrbp",
+  "level": "event_sourced",
+  "source": "ir:LEAVE",
+  "gate": "human"
+ },
+ {
+  "object": "SC-05",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:P2P",
+  "gate": "human"
+ },
+ {
+  "object": "SC-05",
+  "action": "approve",
+  "level": "state_snapshot",
+  "source": "ir:P2P",
+  "gate": "human"
+ },
+ {
+  "object": "SC-07",
+  "action": "issue",
+  "level": "event_sourced",
+  "source": "ir:P2P",
+  "gate": "both"
+ },
+ {
+  "object": "SC-07",
+  "action": "receive",
+  "level": "event_sourced",
+  "source": "ir:P2P",
+  "gate": "human"
+ },
+ {
+  "object": "AP-03",
+  "action": "match",
+  "level": "state_snapshot",
+  "source": "ir:P2P",
+  "gate": "both"
+ },
+ {
+  "object": "AP-03",
+  "action": "pay",
+  "level": "event_sourced",
+  "source": "ir:P2P",
+  "gate": "both"
+ },
+ {
+  "object": "AP-01",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AP_01",
+  "gate": "human"
+ },
+ {
+  "object": "AP-01",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AP_01",
+  "gate": "human"
+ },
+ {
+  "object": "AP-02",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AP_02",
+  "gate": "human"
+ },
+ {
+  "object": "AP-02",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AP_02",
+  "gate": "human"
+ },
+ {
+  "object": "AP-03",
+  "action": "create",
+  "level": "event_sourced",
+  "source": "ir:AUTO_AP_03",
+  "gate": "human"
+ },
+ {
+  "object": "AP-03",
+  "action": "transition",
+  "level": "event_sourced",
+  "source": "ir:AUTO_AP_03",
+  "gate": "human"
+ },
+ {
+  "object": "AP-04",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AP_04",
+  "gate": "human"
+ },
+ {
+  "object": "AP-04",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AP_04",
+  "gate": "human"
+ },
+ {
+  "object": "AP-05",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AP_05",
+  "gate": "human"
+ },
+ {
+  "object": "AP-05",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AP_05",
+  "gate": "human"
+ },
+ {
+  "object": "AP-06",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AP_06",
+  "gate": "human"
+ },
+ {
+  "object": "AP-06",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AP_06",
+  "gate": "human"
+ },
+ {
+  "object": "AP-07",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AP_07",
+  "gate": "human"
+ },
+ {
+  "object": "AP-07",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AP_07",
+  "gate": "human"
+ },
+ {
+  "object": "AP-08",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AP_08",
+  "gate": "human"
+ },
+ {
+  "object": "AP-08",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AP_08",
+  "gate": "human"
+ },
+ {
+  "object": "AP-09",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AP_09",
+  "gate": "human"
+ },
+ {
+  "object": "AR-01",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AR_01",
+  "gate": "human"
+ },
+ {
+  "object": "AR-01",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AR_01",
+  "gate": "human"
+ },
+ {
+  "object": "AR-02",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AR_02",
+  "gate": "human"
+ },
+ {
+  "object": "AR-02",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AR_02",
+  "gate": "human"
+ },
+ {
+  "object": "AR-03",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AR_03",
+  "gate": "human"
+ },
+ {
+  "object": "AR-03",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AR_03",
+  "gate": "human"
+ },
+ {
+  "object": "AR-04",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AR_04",
+  "gate": "human"
+ },
+ {
+  "object": "AR-04",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AR_04",
+  "gate": "human"
+ },
+ {
+  "object": "AR-05",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AR_05",
+  "gate": "human"
+ },
+ {
+  "object": "AR-05",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AR_05",
+  "gate": "human"
+ },
+ {
+  "object": "AR-06",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AR_06",
+  "gate": "human"
+ },
+ {
+  "object": "AR-07",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AR_07",
+  "gate": "human"
+ },
+ {
+  "object": "AR-07",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AR_07",
+  "gate": "human"
+ },
+ {
+  "object": "AR-08",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AR_08",
+  "gate": "human"
+ },
+ {
+  "object": "AR-08",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AR_08",
+  "gate": "human"
+ },
+ {
+  "object": "AR-09",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AR_09",
+  "gate": "human"
+ },
+ {
+  "object": "AR-09",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AR_09",
+  "gate": "human"
+ },
+ {
+  "object": "AR-10",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AR_10",
+  "gate": "human"
+ },
+ {
+  "object": "AR-10",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AR_10",
+  "gate": "human"
+ },
+ {
+  "object": "AR-11",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AR_11",
+  "gate": "human"
+ },
+ {
+  "object": "AR-11",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AR_11",
+  "gate": "human"
+ },
+ {
+  "object": "AR-12",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AR_12",
+  "gate": "human"
+ },
+ {
+  "object": "AR-12",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_AR_12",
+  "gate": "human"
+ },
+ {
+  "object": "CO-01",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_CO_01",
+  "gate": "human"
+ },
+ {
+  "object": "CO-01",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_CO_01",
+  "gate": "human"
+ },
+ {
+  "object": "CO-02",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_CO_02",
+  "gate": "human"
+ },
+ {
+  "object": "CO-02",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_CO_02",
+  "gate": "human"
+ },
+ {
+  "object": "CO-03",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_CO_03",
+  "gate": "human"
+ },
+ {
+  "object": "CO-03",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_CO_03",
+  "gate": "human"
+ },
+ {
+  "object": "CO-04",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_CO_04",
+  "gate": "human"
+ },
+ {
+  "object": "CO-04",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_CO_04",
+  "gate": "human"
+ },
+ {
+  "object": "CO-05",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_CO_05",
+  "gate": "human"
+ },
+ {
+  "object": "CO-05",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_CO_05",
+  "gate": "human"
+ },
+ {
+  "object": "CO-06",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_CO_06",
+  "gate": "human"
+ },
+ {
+  "object": "CO-06",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_CO_06",
+  "gate": "human"
+ },
+ {
+  "object": "CO-07",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_CO_07",
+  "gate": "human"
+ },
+ {
+  "object": "CO-07",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_CO_07",
+  "gate": "human"
+ },
+ {
+  "object": "CO-08",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_CO_08",
+  "gate": "human"
+ },
+ {
+  "object": "CO-08",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_CO_08",
+  "gate": "human"
+ },
+ {
+  "object": "CO-09",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_CO_09",
+  "gate": "human"
+ },
+ {
+  "object": "CO-09",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_CO_09",
+  "gate": "human"
+ },
+ {
+  "object": "CO-10",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_CO_10",
+  "gate": "human"
+ },
+ {
+  "object": "CO-10",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_CO_10",
+  "gate": "human"
+ },
+ {
+  "object": "FA-01",
+  "action": "create",
+  "level": "event_sourced",
+  "source": "ir:AUTO_FA_01",
+  "gate": "human"
+ },
+ {
+  "object": "FA-01",
+  "action": "transition",
+  "level": "event_sourced",
+  "source": "ir:AUTO_FA_01",
+  "gate": "human"
+ },
+ {
+  "object": "FA-02",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_FA_02",
+  "gate": "human"
+ },
+ {
+  "object": "FA-02",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_FA_02",
+  "gate": "human"
+ },
+ {
+  "object": "FA-03",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_FA_03",
+  "gate": "human"
+ },
+ {
+  "object": "FA-03",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_FA_03",
+  "gate": "human"
+ },
+ {
+  "object": "FA-04",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_FA_04",
+  "gate": "human"
+ },
+ {
+  "object": "FA-04",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_FA_04",
+  "gate": "human"
+ },
+ {
+  "object": "FA-05",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_FA_05",
+  "gate": "human"
+ },
+ {
+  "object": "FA-05",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_FA_05",
+  "gate": "human"
+ },
+ {
+  "object": "FA-06",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_FA_06",
+  "gate": "human"
+ },
+ {
+  "object": "FA-06",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_FA_06",
+  "gate": "human"
+ },
+ {
+  "object": "FA-07",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_FA_07",
+  "gate": "human"
+ },
+ {
+  "object": "FA-07",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_FA_07",
+  "gate": "human"
+ },
+ {
+  "object": "FA-08",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_FA_08",
+  "gate": "human"
+ },
+ {
+  "object": "FA-08",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_FA_08",
+  "gate": "human"
+ },
+ {
+  "object": "GL-01",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_GL_01",
+  "gate": "human"
+ },
+ {
+  "object": "GL-01",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_GL_01",
+  "gate": "human"
+ },
+ {
+  "object": "GL-02",
+  "action": "create",
+  "level": "event_sourced",
+  "source": "ir:AUTO_GL_02",
+  "gate": "human"
+ },
+ {
+  "object": "GL-02",
+  "action": "transition",
+  "level": "event_sourced",
+  "source": "ir:AUTO_GL_02",
+  "gate": "human"
+ },
+ {
+  "object": "GL-03",
+  "action": "create",
+  "level": "event_sourced",
+  "source": "ir:AUTO_GL_03",
+  "gate": "human"
+ },
+ {
+  "object": "GL-03",
+  "action": "transition",
+  "level": "event_sourced",
+  "source": "ir:AUTO_GL_03",
+  "gate": "human"
+ },
+ {
+  "object": "GL-04",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_GL_04",
+  "gate": "human"
+ },
+ {
+  "object": "GL-04",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_GL_04",
+  "gate": "human"
+ },
+ {
+  "object": "GL-05",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_GL_05",
+  "gate": "human"
+ },
+ {
+  "object": "GL-05",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_GL_05",
+  "gate": "human"
+ },
+ {
+  "object": "GL-06",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_GL_06",
+  "gate": "human"
+ },
+ {
+  "object": "GL-06",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_GL_06",
+  "gate": "human"
+ },
+ {
+  "object": "GL-07",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_GL_07",
+  "gate": "human"
+ },
+ {
+  "object": "GL-08",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_GL_08",
+  "gate": "human"
+ },
+ {
+  "object": "GL-09",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_GL_09",
+  "gate": "human"
+ },
+ {
+  "object": "GL-10",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_GL_10",
+  "gate": "human"
+ },
+ {
+  "object": "GL-11",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_GL_11",
+  "gate": "human"
+ },
+ {
+  "object": "GL-12",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_GL_12",
+  "gate": "human"
+ },
+ {
+  "object": "GL-13",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_GL_13",
+  "gate": "human"
+ },
+ {
+  "object": "GL-14",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_GL_14",
+  "gate": "human"
+ },
+ {
+  "object": "GL-14",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_GL_14",
+  "gate": "human"
+ },
+ {
+  "object": "GL-15",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_GL_15",
+  "gate": "human"
+ },
+ {
+  "object": "GL-15",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_GL_15",
+  "gate": "human"
+ },
+ {
+  "object": "GL-16",
+  "action": "create",
+  "level": "event_sourced",
+  "source": "ir:AUTO_GL_16",
+  "gate": "human"
+ },
+ {
+  "object": "GL-16",
+  "action": "transition",
+  "level": "event_sourced",
+  "source": "ir:AUTO_GL_16",
+  "gate": "human"
+ },
+ {
+  "object": "GL-17",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_GL_17",
+  "gate": "human"
+ },
+ {
+  "object": "GL-17",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_GL_17",
+  "gate": "human"
+ },
+ {
+  "object": "GL-18",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_GL_18",
+  "gate": "human"
+ },
+ {
+  "object": "GL-18",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_GL_18",
+  "gate": "human"
+ },
+ {
+  "object": "GL-19",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_GL_19",
+  "gate": "human"
+ },
+ {
+  "object": "GL-19",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_GL_19",
+  "gate": "human"
+ },
+ {
+  "object": "GL-20",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_GL_20",
+  "gate": "human"
+ },
+ {
+  "object": "HR-01",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_HR_01",
+  "gate": "human"
+ },
+ {
+  "object": "HR-01",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_HR_01",
+  "gate": "human"
+ },
+ {
+  "object": "HR-02",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_HR_02",
+  "gate": "human"
+ },
+ {
+  "object": "HR-02",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_HR_02",
+  "gate": "human"
+ },
+ {
+  "object": "HR-03",
+  "action": "create",
+  "level": "event_sourced",
+  "source": "ir:AUTO_HR_03",
+  "gate": "human"
+ },
+ {
+  "object": "HR-03",
+  "action": "transition",
+  "level": "event_sourced",
+  "source": "ir:AUTO_HR_03",
+  "gate": "human"
+ },
+ {
+  "object": "HR-04",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_HR_04",
+  "gate": "human"
+ },
+ {
+  "object": "HR-04",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_HR_04",
+  "gate": "human"
+ },
+ {
+  "object": "HR-05",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_HR_05",
+  "gate": "human"
+ },
+ {
+  "object": "HR-05",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_HR_05",
+  "gate": "human"
+ },
+ {
+  "object": "HR-06",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_HR_06",
+  "gate": "human"
+ },
+ {
+  "object": "HR-06",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_HR_06",
+  "gate": "human"
+ },
+ {
+  "object": "HR-07",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_HR_07",
+  "gate": "human"
+ },
+ {
+  "object": "HR-07",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_HR_07",
+  "gate": "human"
+ },
+ {
+  "object": "HR-08",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_HR_08",
+  "gate": "human"
+ },
+ {
+  "object": "HR-08",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_HR_08",
+  "gate": "human"
+ },
+ {
+  "object": "HR-09",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_HR_09",
+  "gate": "human"
+ },
+ {
+  "object": "HR-09",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_HR_09",
+  "gate": "human"
+ },
+ {
+  "object": "HR-10",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_HR_10",
+  "gate": "human"
+ },
+ {
+  "object": "HR-10",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_HR_10",
+  "gate": "human"
+ },
+ {
+  "object": "HR-11",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_HR_11",
+  "gate": "human"
+ },
+ {
+  "object": "HR-11",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_HR_11",
+  "gate": "human"
+ },
+ {
+  "object": "HR-12",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_HR_12",
+  "gate": "human"
+ },
+ {
+  "object": "HR-12",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_HR_12",
+  "gate": "human"
+ },
+ {
+  "object": "HR-13",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_HR_13",
+  "gate": "human"
+ },
+ {
+  "object": "HR-13",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_HR_13",
+  "gate": "human"
+ },
+ {
+  "object": "HR-14",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_HR_14",
+  "gate": "human"
+ },
+ {
+  "object": "HR-14",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_HR_14",
+  "gate": "human"
+ },
+ {
+  "object": "HR-15",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_HR_15",
+  "gate": "human"
+ },
+ {
+  "object": "HR-15",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_HR_15",
+  "gate": "human"
+ },
+ {
+  "object": "IC-01",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_IC_01",
+  "gate": "human"
+ },
+ {
+  "object": "IC-01",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_IC_01",
+  "gate": "human"
+ },
+ {
+  "object": "IC-02",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_IC_02",
+  "gate": "human"
+ },
+ {
+  "object": "IC-02",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_IC_02",
+  "gate": "human"
+ },
+ {
+  "object": "IC-03",
+  "action": "create",
+  "level": "event_sourced",
+  "source": "ir:AUTO_IC_03",
+  "gate": "human"
+ },
+ {
+  "object": "IC-03",
+  "action": "transition",
+  "level": "event_sourced",
+  "source": "ir:AUTO_IC_03",
+  "gate": "human"
+ },
+ {
+  "object": "IC-04",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_IC_04",
+  "gate": "human"
+ },
+ {
+  "object": "IC-04",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_IC_04",
+  "gate": "human"
+ },
+ {
+  "object": "IC-05",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_IC_05",
+  "gate": "human"
+ },
+ {
+  "object": "IC-05",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_IC_05",
+  "gate": "human"
+ },
+ {
+  "object": "IC-06",
+  "action": "create",
+  "level": "event_sourced",
+  "source": "ir:AUTO_IC_06",
+  "gate": "human"
+ },
+ {
+  "object": "IC-06",
+  "action": "transition",
+  "level": "event_sourced",
+  "source": "ir:AUTO_IC_06",
+  "gate": "human"
+ },
+ {
+  "object": "IC-07",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_IC_07",
+  "gate": "human"
+ },
+ {
+  "object": "IC-07",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_IC_07",
+  "gate": "human"
+ },
+ {
+  "object": "IC-08",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_IC_08",
+  "gate": "human"
+ },
+ {
+  "object": "IC-08",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_IC_08",
+  "gate": "human"
+ },
+ {
+  "object": "KB-01",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_KB_01",
+  "gate": "human"
+ },
+ {
+  "object": "KB-01",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_KB_01",
+  "gate": "human"
+ },
+ {
+  "object": "KB-02",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_KB_02",
+  "gate": "human"
+ },
+ {
+  "object": "KB-02",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_KB_02",
+  "gate": "human"
+ },
+ {
+  "object": "KB-03",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_KB_03",
+  "gate": "human"
+ },
+ {
+  "object": "KB-03",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_KB_03",
+  "gate": "human"
+ },
+ {
+  "object": "KB-04",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_KB_04",
+  "gate": "human"
+ },
+ {
+  "object": "KB-04",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_KB_04",
+  "gate": "human"
+ },
+ {
+  "object": "KB-05",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_KB_05",
+  "gate": "human"
+ },
+ {
+  "object": "KB-05",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_KB_05",
+  "gate": "human"
+ },
+ {
+  "object": "KB-06",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_KB_06",
+  "gate": "human"
+ },
+ {
+  "object": "KB-06",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_KB_06",
+  "gate": "human"
+ },
+ {
+  "object": "KB-07",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_KB_07",
+  "gate": "human"
+ },
+ {
+  "object": "KB-07",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_KB_07",
+  "gate": "human"
+ },
+ {
+  "object": "KB-08",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_KB_08",
+  "gate": "human"
+ },
+ {
+  "object": "KB-08",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_KB_08",
+  "gate": "human"
+ },
+ {
+  "object": "KB-09",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_KB_09",
+  "gate": "human"
+ },
+ {
+  "object": "KB-09",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_KB_09",
+  "gate": "human"
+ },
+ {
+  "object": "KB-10",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_KB_10",
+  "gate": "human"
+ },
+ {
+  "object": "KB-10",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_KB_10",
+  "gate": "human"
+ },
+ {
+  "object": "KB-11",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_KB_11",
+  "gate": "human"
+ },
+ {
+  "object": "KB-11",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_KB_11",
+  "gate": "human"
+ },
+ {
+  "object": "KB-12",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_KB_12",
+  "gate": "human"
+ },
+ {
+  "object": "KB-12",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_KB_12",
+  "gate": "human"
+ },
+ {
+  "object": "PR-01",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_PR_01",
+  "gate": "human"
+ },
+ {
+  "object": "PR-01",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_PR_01",
+  "gate": "human"
+ },
+ {
+  "object": "PR-02",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_PR_02",
+  "gate": "human"
+ },
+ {
+  "object": "PR-02",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_PR_02",
+  "gate": "human"
+ },
+ {
+  "object": "PR-03",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_PR_03",
+  "gate": "human"
+ },
+ {
+  "object": "PR-03",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_PR_03",
+  "gate": "human"
+ },
+ {
+  "object": "PR-04",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_PR_04",
+  "gate": "human"
+ },
+ {
+  "object": "PR-04",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_PR_04",
+  "gate": "human"
+ },
+ {
+  "object": "SC-01",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_01",
+  "gate": "human"
+ },
+ {
+  "object": "SC-01",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_01",
+  "gate": "human"
+ },
+ {
+  "object": "SC-02",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_02",
+  "gate": "human"
+ },
+ {
+  "object": "SC-02",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_02",
+  "gate": "human"
+ },
+ {
+  "object": "SC-03",
+  "action": "create",
+  "level": "event_sourced",
+  "source": "ir:AUTO_SC_03",
+  "gate": "human"
+ },
+ {
+  "object": "SC-03",
+  "action": "transition",
+  "level": "event_sourced",
+  "source": "ir:AUTO_SC_03",
+  "gate": "human"
+ },
+ {
+  "object": "SC-04",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_04",
+  "gate": "human"
+ },
+ {
+  "object": "SC-04",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_04",
+  "gate": "human"
+ },
+ {
+  "object": "SC-05",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_05",
+  "gate": "human"
+ },
+ {
+  "object": "SC-05",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_05",
+  "gate": "human"
+ },
+ {
+  "object": "SC-06",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_06",
+  "gate": "human"
+ },
+ {
+  "object": "SC-06",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_06",
+  "gate": "human"
+ },
+ {
+  "object": "SC-07",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_07",
+  "gate": "human"
+ },
+ {
+  "object": "SC-07",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_07",
+  "gate": "human"
+ },
+ {
+  "object": "SC-08",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_08",
+  "gate": "human"
+ },
+ {
+  "object": "SC-08",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_08",
+  "gate": "human"
+ },
+ {
+  "object": "SC-09",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_09",
+  "gate": "human"
+ },
+ {
+  "object": "SC-09",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_09",
+  "gate": "human"
+ },
+ {
+  "object": "SC-10",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_10",
+  "gate": "human"
+ },
+ {
+  "object": "SC-10",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_10",
+  "gate": "human"
+ },
+ {
+  "object": "SC-11",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_11",
+  "gate": "human"
+ },
+ {
+  "object": "SC-12",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_12",
+  "gate": "human"
+ },
+ {
+  "object": "SC-12",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_12",
+  "gate": "human"
+ },
+ {
+  "object": "SC-13",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_13",
+  "gate": "human"
+ },
+ {
+  "object": "SC-13",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_13",
+  "gate": "human"
+ },
+ {
+  "object": "SC-14",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_14",
+  "gate": "human"
+ },
+ {
+  "object": "SC-14",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_14",
+  "gate": "human"
+ },
+ {
+  "object": "SC-15",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_15",
+  "gate": "human"
+ },
+ {
+  "object": "SC-15",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_15",
+  "gate": "human"
+ },
+ {
+  "object": "SC-16",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_16",
+  "gate": "human"
+ },
+ {
+  "object": "SC-16",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_16",
+  "gate": "human"
+ },
+ {
+  "object": "SC-17",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_17",
+  "gate": "human"
+ },
+ {
+  "object": "SC-17",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_17",
+  "gate": "human"
+ },
+ {
+  "object": "SC-18",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_18",
+  "gate": "human"
+ },
+ {
+  "object": "SC-18",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_18",
+  "gate": "human"
+ },
+ {
+  "object": "SC-19",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_19",
+  "gate": "human"
+ },
+ {
+  "object": "SC-19",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_19",
+  "gate": "human"
+ },
+ {
+  "object": "SC-20",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_20",
+  "gate": "human"
+ },
+ {
+  "object": "SC-20",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_20",
+  "gate": "human"
+ },
+ {
+  "object": "SC-21",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_21",
+  "gate": "human"
+ },
+ {
+  "object": "SC-21",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_21",
+  "gate": "human"
+ },
+ {
+  "object": "SC-22",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_22",
+  "gate": "human"
+ },
+ {
+  "object": "SC-22",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_22",
+  "gate": "human"
+ },
+ {
+  "object": "SC-23",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_23",
+  "gate": "human"
+ },
+ {
+  "object": "SC-23",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_23",
+  "gate": "human"
+ },
+ {
+  "object": "SC-24",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_24",
+  "gate": "human"
+ },
+ {
+  "object": "SC-24",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_24",
+  "gate": "human"
+ },
+ {
+  "object": "SC-25",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_25",
+  "gate": "human"
+ },
+ {
+  "object": "SC-25",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_25",
+  "gate": "human"
+ },
+ {
+  "object": "SC-26",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_26",
+  "gate": "human"
+ },
+ {
+  "object": "SC-26",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_26",
+  "gate": "human"
+ },
+ {
+  "object": "SC-27",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_27",
+  "gate": "human"
+ },
+ {
+  "object": "SC-27",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_27",
+  "gate": "human"
+ },
+ {
+  "object": "SC-28",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_28",
+  "gate": "human"
+ },
+ {
+  "object": "SC-28",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_28",
+  "gate": "human"
+ },
+ {
+  "object": "SC-29",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_29",
+  "gate": "human"
+ },
+ {
+  "object": "SC-29",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_29",
+  "gate": "human"
+ },
+ {
+  "object": "SC-30",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_30",
+  "gate": "human"
+ },
+ {
+  "object": "SC-30",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_SC_30",
+  "gate": "human"
+ },
+ {
+  "object": "TR-01",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_TR_01",
+  "gate": "human"
+ },
+ {
+  "object": "TR-01",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_TR_01",
+  "gate": "human"
+ },
+ {
+  "object": "TR-02",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_TR_02",
+  "gate": "human"
+ },
+ {
+  "object": "TR-02",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_TR_02",
+  "gate": "human"
+ },
+ {
+  "object": "TR-03",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_TR_03",
+  "gate": "human"
+ },
+ {
+  "object": "TR-03",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_TR_03",
+  "gate": "human"
+ },
+ {
+  "object": "TR-04",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_TR_04",
+  "gate": "human"
+ },
+ {
+  "object": "TR-04",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_TR_04",
+  "gate": "human"
+ },
+ {
+  "object": "TR-05",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_TR_05",
+  "gate": "human"
+ },
+ {
+  "object": "TR-05",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_TR_05",
+  "gate": "human"
+ },
+ {
+  "object": "TR-06",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_TR_06",
+  "gate": "human"
+ },
+ {
+  "object": "TR-06",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_TR_06",
+  "gate": "human"
+ },
+ {
+  "object": "TX-01",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_TX_01",
+  "gate": "human"
+ },
+ {
+  "object": "TX-01",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_TX_01",
+  "gate": "human"
+ },
+ {
+  "object": "TX-02",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_TX_02",
+  "gate": "human"
+ },
+ {
+  "object": "TX-02",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_TX_02",
+  "gate": "human"
+ },
+ {
+  "object": "TX-03",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_TX_03",
+  "gate": "human"
+ },
+ {
+  "object": "TX-03",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_TX_03",
+  "gate": "human"
+ },
+ {
+  "object": "TX-04",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_TX_04",
+  "gate": "human"
+ },
+ {
+  "object": "TX-04",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_TX_04",
+  "gate": "human"
+ },
+ {
+  "object": "TX-05",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_TX_05",
+  "gate": "human"
+ },
+ {
+  "object": "TX-05",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_TX_05",
+  "gate": "human"
+ },
+ {
+  "object": "TX-06",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_TX_06",
+  "gate": "human"
+ },
+ {
+  "object": "TX-06",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_TX_06",
+  "gate": "human"
+ },
+ {
+  "object": "TX-07",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_TX_07",
+  "gate": "human"
+ },
+ {
+  "object": "TX-07",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_TX_07",
+  "gate": "human"
+ },
+ {
+  "object": "TX-08",
+  "action": "create",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_TX_08",
+  "gate": "human"
+ },
+ {
+  "object": "TX-08",
+  "action": "transition",
+  "level": "state_snapshot",
+  "source": "ir:AUTO_TX_08",
+  "gate": "human"
+ }
+]

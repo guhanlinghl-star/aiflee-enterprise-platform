@@ -1,0 +1,89 @@
+{
+ "id": "AUTO_AR_01",
+ "name": "客户主数据",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "AR-01",
+   "name": "客户主数据",
+   "layer": "business",
+   "states": [
+    "active",
+    "suspended",
+    "blacklist"
+   ],
+   "fields": [
+    "customer_id",
+    "name",
+    "tax_no",
+    "credit_limit",
+    "currency"
+   ],
+   "transitions": [
+    {
+     "from": "active",
+     "to": "suspended"
+    },
+    {
+     "from": "active",
+     "to": "blacklist"
+    },
+    {
+     "from": "suspended",
+     "to": "blacklist"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "AR-01",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建客户主数据",
+   "consumes": [
+    "customer_id",
+    "name",
+    "tax_no"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "AR-01",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "客户主数据状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "客户主数据 状态必须在目录声明内：active/suspended/blacklist",
+   "check": "status IN ('active','suspended','blacklist')"
+  }
+ ]
+}

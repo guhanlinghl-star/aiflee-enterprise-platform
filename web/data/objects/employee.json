@@ -1,0 +1,77 @@
+{
+  "objectType": "Employee",
+  "name": "员工",
+  "ownerDomain": "hr",
+  "systemOfRecord": "hr",
+  "schemaVersion": "1.0.0",
+  "lifecycle": [
+    "active",
+    "probation",
+    "left"
+  ],
+  "fields": [
+    {
+      "name": "employee_id",
+      "label": "员工 ID",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "name",
+      "label": "姓名",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "org_id",
+      "label": "组织",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "manager_id",
+      "label": "直属经理",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "status",
+      "label": "状态",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "hire_date",
+      "label": "入职日期",
+      "type": "date",
+      "required": true
+    }
+  ],
+  "relations": [
+    {
+      "name": "org",
+      "target": "OrgUnit",
+      "cardinality": "many-to-one"
+    },
+    {
+      "name": "manager",
+      "target": "Employee",
+      "cardinality": "many-to-one"
+    },
+    {
+      "name": "leaves",
+      "target": "LeaveRequest",
+      "cardinality": "one-to-many"
+    }
+  ],
+  "access": {
+    "read": [
+      "employee",
+      "manager",
+      "hr"
+    ],
+    "write": [
+      "hr"
+    ]
+  }
+}

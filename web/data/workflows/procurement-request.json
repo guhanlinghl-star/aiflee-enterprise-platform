@@ -1,0 +1,36 @@
+{
+  "workflowKey": "procurement.request",
+  "version": "1.0.0",
+  "status": "published",
+  "title": "采购申请审批",
+  "description": "采购申请；5 万元以上增加财务审批；驳回直接结束",
+  "objectType": "PurchaseRequest",
+  "form": {
+    "key": "procurement.request",
+    "fields": [
+      {"name": "request_no", "label": "申请单号", "type": "text", "required": true},
+      {"name": "supplier", "label": "供应商", "type": "text", "required": true},
+      {"name": "item", "label": "采购内容", "type": "text", "required": true},
+      {"name": "amount", "label": "金额（元）", "type": "number", "required": true},
+      {"name": "budget_code", "label": "预算科目", "type": "text", "required": true},
+      {"name": "reason", "label": "说明", "type": "text", "required": false}
+    ]
+  },
+  "actors": {"manager": "E002", "finance": "E010"},
+  "nodes": [
+    {"id": "start", "type": "start", "name": "发起采购"},
+    {"id": "manager", "type": "approval", "name": "部门经理审批", "assignee": {"type": "manager"}, "timeoutSec": 172800},
+    {"id": "amountCheck", "type": "condition", "name": "金额是否 ≥ 5 万"},
+    {"id": "finance", "type": "approval", "name": "财务审批", "assignee": {"type": "finance"}, "timeoutSec": 172800},
+    {"id": "end", "type": "end", "name": "结束"}
+  ],
+  "edges": [
+    {"id": "e1", "from": "start", "to": "manager"},
+    {"id": "e2", "from": "manager", "to": "end", "condition": "reject"},
+    {"id": "e3", "from": "manager", "to": "amountCheck", "condition": "approve"},
+    {"id": "e4", "from": "amountCheck", "to": "finance", "condition": "amount >= 50000"},
+    {"id": "e5", "from": "amountCheck", "to": "end", "condition": "amount < 50000"},
+    {"id": "e6", "from": "finance", "to": "end", "condition": "approve"},
+    {"id": "e7", "from": "finance", "to": "end", "condition": "reject"}
+  ]
+}

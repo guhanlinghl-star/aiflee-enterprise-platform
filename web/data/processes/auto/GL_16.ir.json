@@ -1,0 +1,80 @@
+{
+ "id": "AUTO_GL_16",
+ "name": "关账日志",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "GL-16",
+   "name": "关账日志",
+   "layer": "business",
+   "states": [
+    "recorded",
+    "archived"
+   ],
+   "fields": [
+    "period",
+    "action",
+    "actor",
+    "at",
+    "evidence"
+   ],
+   "transitions": [
+    {
+     "from": "recorded",
+     "to": "archived"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "GL-16",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建关账日志",
+   "consumes": [
+    "period",
+    "action",
+    "actor"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "event_sourced",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "GL-16",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "关账日志状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "event_sourced",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "关账日志 状态必须在目录声明内：recorded/archived",
+   "check": "status IN ('recorded','archived')"
+  }
+ ]
+}

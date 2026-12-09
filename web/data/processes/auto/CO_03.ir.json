@@ -1,0 +1,78 @@
+{
+ "id": "AUTO_CO_03",
+ "name": "预算占用/释放",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "CO-03",
+   "name": "预算占用/释放",
+   "layer": "business",
+   "states": [
+    "consumed",
+    "released"
+   ],
+   "fields": [
+    "budget_code",
+    "amount",
+    "source_id"
+   ],
+   "transitions": [
+    {
+     "from": "consumed",
+     "to": "released"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "CO-03",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建预算占用/释放",
+   "consumes": [
+    "budget_code",
+    "amount",
+    "source_id"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "CO-03",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "预算占用/释放状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "预算占用/释放 状态必须在目录声明内：consumed/released",
+   "check": "status IN ('consumed','released')"
+  }
+ ]
+}

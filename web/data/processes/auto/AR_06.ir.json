@@ -1,0 +1,53 @@
+{
+ "id": "AUTO_AR_06",
+ "name": "账龄",
+ "generated": true,
+ "kind": "view",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "AR-06",
+   "name": "账龄",
+   "layer": "business",
+   "states": [
+    "view"
+   ],
+   "fields": [
+    "customer",
+    "bucket",
+    "amount"
+   ],
+   "transitions": []
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "AR-06",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建账龄",
+   "consumes": [
+    "customer",
+    "bucket",
+    "amount"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "账龄 状态必须在目录声明内：view",
+   "check": "status IN ('view')"
+  }
+ ]
+}

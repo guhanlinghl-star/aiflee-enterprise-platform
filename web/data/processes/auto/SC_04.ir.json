@@ -1,0 +1,89 @@
+{
+ "id": "AUTO_SC_04",
+ "name": "供应商绩效",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "supply"
+ ],
+ "objects": [
+  {
+   "id": "SC-04",
+   "name": "供应商绩效",
+   "layer": "business",
+   "states": [
+    "calculated",
+    "confirmed",
+    "archived"
+   ],
+   "fields": [
+    "supplier_id",
+    "period",
+    "otd",
+    "quality",
+    "score"
+   ],
+   "transitions": [
+    {
+     "from": "calculated",
+     "to": "confirmed"
+    },
+    {
+     "from": "calculated",
+     "to": "archived"
+    },
+    {
+     "from": "confirmed",
+     "to": "archived"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "SC-04",
+   "verb": "create",
+   "actor": "supply",
+   "title": "新建供应商绩效",
+   "consumes": [
+    "supplier_id",
+    "period",
+    "otd"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "SC-04",
+   "verb": "transition",
+   "actor": "supply",
+   "title": "供应商绩效状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "供应商绩效 状态必须在目录声明内：calculated/confirmed/archived",
+   "check": "status IN ('calculated','confirmed','archived')"
+  }
+ ]
+}

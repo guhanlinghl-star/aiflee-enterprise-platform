@@ -1,0 +1,78 @@
+{
+ "id": "AUTO_SC_30",
+ "name": "供应商协同",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "supply"
+ ],
+ "objects": [
+  {
+   "id": "SC-30",
+   "name": "供应商协同",
+   "layer": "business",
+   "states": [
+    "invited",
+    "active"
+   ],
+   "fields": [
+    "supplier_id",
+    "portal_user",
+    "capabilities"
+   ],
+   "transitions": [
+    {
+     "from": "invited",
+     "to": "active"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "SC-30",
+   "verb": "create",
+   "actor": "supply",
+   "title": "新建供应商协同",
+   "consumes": [
+    "supplier_id",
+    "portal_user",
+    "capabilities"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "SC-30",
+   "verb": "transition",
+   "actor": "supply",
+   "title": "供应商协同状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "供应商协同 状态必须在目录声明内：invited/active",
+   "check": "status IN ('invited','active')"
+  }
+ ]
+}

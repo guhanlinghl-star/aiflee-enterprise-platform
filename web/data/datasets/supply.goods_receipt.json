@@ -1,0 +1,91 @@
+{
+  "ownerDomain": "supply",
+  "systemOfRecord": "supply",
+  "grain": "one row per document",
+  "schemaVersion": "1.0.0",
+  "access": {
+    "roles": [
+      "finance",
+      "admin",
+      "auditor"
+    ]
+  },
+  "sla": {
+    "freshnessMinutes": 60,
+    "qualityRules": []
+  },
+  "dataset": "supply.goods_receipt",
+  "objectType": "GoodsReceipt",
+  "primaryKey": [
+    "receipt_id"
+  ],
+  "source": {
+    "system": "WMS",
+    "tables": [
+      "goods_receipt"
+    ],
+    "mode": "api"
+  },
+  "fields": [
+    {
+      "name": "receipt_id",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "po_id",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "received_at",
+      "type": "date",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "qty",
+      "type": "number",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "amount",
+      "type": "number",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "accepted",
+      "type": "boolean",
+      "nullable": false,
+      "pii": "none"
+    }
+  ],
+  "storage": {
+    "tier": "warm",
+    "retentionDays": 7300,
+    "retentionYears": 20,
+    "partitionBy": [
+      "received_at"
+    ],
+    "format": "iceberg",
+    "engine": [
+      "postgres",
+      "starrocks"
+    ],
+    "objectLock": false,
+    "rebuildable": false,
+    "disposal": "never",
+    "legalHold": true,
+    "archiveMedia": "object",
+    "restoreSla": "8h"
+  },
+  "quality": [],
+  "lineage": {
+    "upstream": [],
+    "downstream": []
+  }
+}

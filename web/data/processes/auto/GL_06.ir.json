@@ -1,0 +1,78 @@
+{
+ "id": "AUTO_GL_06",
+ "name": "辅助核算值",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "GL-06",
+   "name": "辅助核算值",
+   "layer": "business",
+   "states": [
+    "active",
+    "archived"
+   ],
+   "fields": [
+    "dim_code",
+    "value_code",
+    "name"
+   ],
+   "transitions": [
+    {
+     "from": "active",
+     "to": "archived"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "GL-06",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建辅助核算值",
+   "consumes": [
+    "dim_code",
+    "value_code",
+    "name"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "GL-06",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "辅助核算值状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "辅助核算值 状态必须在目录声明内：active/archived",
+   "check": "status IN ('active','archived')"
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "id": "AUTO_IC_04",
+ "name": "审计日志",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "platform"
+ ],
+ "objects": [
+  {
+   "id": "IC-04",
+   "name": "审计日志",
+   "layer": "business",
+   "states": [
+    "recorded",
+    "archived"
+   ],
+   "fields": [
+    "seq",
+    "actor",
+    "action",
+    "object",
+    "hash",
+    "prev_hash",
+    "object_type",
+    "object_id"
+   ],
+   "transitions": [
+    {
+     "from": "recorded",
+     "to": "archived"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "IC-04",
+   "verb": "create",
+   "actor": "platform",
+   "title": "新建审计日志",
+   "consumes": [
+    "seq",
+    "actor",
+    "action"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "IC-04",
+   "verb": "transition",
+   "actor": "platform",
+   "title": "审计日志状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "审计日志 状态必须在目录声明内：recorded/archived",
+   "check": "status IN ('recorded','archived')"
+  }
+ ]
+}

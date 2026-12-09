@@ -1,0 +1,114 @@
+{
+  "dataset": "product.requirement",
+  "objectType": "Requirement",
+  "ownerDomain": "product",
+  "systemOfRecord": "product",
+  "grain": "one row per requirement",
+  "primaryKey": [
+    "requirement_id"
+  ],
+  "schemaVersion": "1.0.0",
+  "source": {
+    "system": "PDM",
+    "tables": [
+      "PDT14_fact_product_requirement"
+    ],
+    "mode": "batch"
+  },
+  "fields": [
+    {
+      "name": "requirement_id",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "priority",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "created_at",
+      "type": "datetime",
+      "nullable": false,
+      "pii": "none"
+    }
+  ],
+  "quality": [
+    {
+      "rule": "unique",
+      "fields": [
+        "requirement_id"
+      ]
+    },
+    {
+      "rule": "not_null",
+      "fields": [
+        "requirement_id",
+        "title",
+        "status"
+      ]
+    },
+    {
+      "rule": "enum",
+      "fields": [
+        "priority"
+      ],
+      "values": [
+        "P0",
+        "P1",
+        "P2",
+        "P3"
+      ]
+    }
+  ],
+  "sla": {
+    "freshnessMinutes": 60
+  },
+  "access": {
+    "roles": [
+      "employee",
+      "manager"
+    ]
+  },
+  "lineage": {
+    "upstream": [
+      "PDT14"
+    ],
+    "downstream": [
+      "dwd_requirement"
+    ]
+  },
+  "storage": {
+    "tier": "warm",
+    "retentionDays": 1825,
+    "partitionBy": [
+      "month"
+    ],
+    "format": "iceberg",
+    "engine": [
+      "starrocks",
+      "spark"
+    ],
+    "objectLock": false,
+    "rebuildable": true,
+    "retentionYears": 20,
+    "disposal": "never",
+    "legalHold": true,
+    "archiveMedia": "object-standard",
+    "restoreSla": "分钟级"
+  }
+}

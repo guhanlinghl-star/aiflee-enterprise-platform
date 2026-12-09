@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "goal": "检验路由与逐主张校验两项质量机制是否在本机评测集上带来可检出提升",
+  "arms": {
+    "A": "legacy：AIFLEE_LEGACY_ROUTER=1（收窄路由，模拟改前）",
+    "B": "current：路由精化 + 逐主张校验"
+  },
+  "frozen": ["db snapshot web/data/platform.db", "question set eval/questions.jsonl", "scoring rule: exact answer status + supported claim rate >= 1"],
+  "primary_metric": "逐题全对率",
+  "stats": "exact McNemar (two-sided) + 10k paired bootstrap 95% CI",
+  "not_claimed": ["不代表真实客户分布", "非第三方盲测", "不改基座权重"]
+}

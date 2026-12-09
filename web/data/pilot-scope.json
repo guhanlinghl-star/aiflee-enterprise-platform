@@ -1,0 +1,43 @@
+{
+  "schema": "wb.pilot-scope.v1",
+  "version": "2026-12-05",
+  "note": "试点范围与对账口径的唯一事实来源。任何对账结论必须引用本文件的 scopeId 与口径 ID。",
+  "scopeId": "PILOT-2026-Q4-A",
+  "legalEntity": { "code": "LE-001", "name": "示例集团（单法人）", "currency": "CNY", "books": "BOOK-A" },
+  "period": { "start": "2026-11-01", "end": "2026-11-30", "mode": "single_closed_month_plus_live_window" },
+  "currentBooks": { "system": "客户现有 ERP", "authority": true, "note": "法定账簿仍在客户系统；aiflee 不回写凭证、不发起支付、不申报税务" },
+  "sources": [
+    { "id": "HR", "name": "人力资源系统", "channel": "file_json", "mode": "read_only", "of_record": "HR", "owner": "客户 HR 负责人" },
+    { "id": "ERP", "name": "ERP（采购/订单）", "channel": "file_json", "mode": "read_only", "of_record": "ERP", "owner": "客户财务负责人" }
+  ],
+  "inScope": ["员工主数据", "采购申请", "采购订单", "采购收货", "销售订单", "发票", "应收项", "凭证（影子）"],
+  "outOfScope": ["跨法人合并", "跨币种重估", "库存成本重算", "税务申报", "资金支付"],
+  "reconciliations": [
+    {
+      "id": "R-EMP-01", "object": "employee", "source": "HR",
+      "sourceReport": "HR 月度在职人员花名册（导出）",
+      "snapshotAt": "2026-11-30T23:59:59+08:00",
+      "dimensions": ["在职人数"],
+      "rule": "count_equal",
+      "tolerance": 0,
+      "signer": "客户 HR 负责人",
+      "evidence": "HR 导出文件 sha256 + 导出时间"
+    },
+    {
+      "id": "R-PO-01", "object": "purchase_order", "source": "ERP",
+      "sourceReport": "ERP 采购订单月度汇总",
+      "snapshotAt": "2026-11-30T23:59:59+08:00",
+      "dimensions": ["订单数", "订单金额合计"],
+      "rule": "count_and_amount_equal",
+      "tolerance": 0.01,
+      "signer": "客户财务负责人",
+      "evidence": "ERP 报表导出 + 金额合计截图"
+    }
+  ],
+  "failureSemantics": {
+    "onMismatch": "block_and_report",
+    "onMissingSource": "block",
+    "onPartialFetch": "block",
+    "note": "任一项对账不通过即阻断，不允许过滤交易后宣称整账对平"
+  }
+}

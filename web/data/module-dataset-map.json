@@ -1,0 +1,22 @@
+{
+ "note": "模块 ID → 数据契约。未列出的模块属“新系统自产”，无历史源库契约。",
+ "map": {
+  "FA-01": "asset.asset",
+  "AR-02": "finance.invoice",
+  "HR-03": "hr.employee",
+  "HR-11": "hr.leave_request",
+  "KB-01": "knowledge.document",
+  "FA-06": "legal.contract",
+  "SC-05": "procurement.purchase_request",
+  "SC-01": "product.requirement",
+  "SC-22": "project.project",
+  "SC-25": "sales.order",
+  "HR-14": "strategy.okr",
+  "SC-07": "supply.purchase_order",
+  "AP-01": "supply.supplier",
+  "IC-01": "workflow.instance",
+  "GL-02": "gl.voucher",
+  "GL-03": "gl.voucher_line",
+  "SC-08": "supply.goods_receipt"
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "id": "AUTO_SC_01",
+ "name": "物料主数据",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "supply"
+ ],
+ "objects": [
+  {
+   "id": "SC-01",
+   "name": "物料主数据",
+   "layer": "business",
+   "states": [
+    "active",
+    "obsolete"
+   ],
+   "fields": [
+    "item_code",
+    "name",
+    "spec",
+    "unit",
+    "category"
+   ],
+   "transitions": [
+    {
+     "from": "active",
+     "to": "obsolete"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "SC-01",
+   "verb": "create",
+   "actor": "supply",
+   "title": "新建物料主数据",
+   "consumes": [
+    "item_code",
+    "name",
+    "spec"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "SC-01",
+   "verb": "transition",
+   "actor": "supply",
+   "title": "物料主数据状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "物料主数据 状态必须在目录声明内：active/obsolete",
+   "check": "status IN ('active','obsolete')"
+  }
+ ]
+}

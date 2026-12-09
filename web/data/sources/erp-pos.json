@@ -1,0 +1,12 @@
+{
+  "meta": { "system": "ERP", "report": "采购订单月度汇总", "exportedAt": "2026-11-30T21:00:00+08:00" },
+  "declared": { "count": 6, "amount_total": 186000 },
+  "rows": [
+    { "po_no": "PO0001", "supplier_id": "SUP001", "amount": 12000 },
+    { "po_no": "PO0002", "supplier_id": "SUP002", "amount": 24000 },
+    { "po_no": "PO0003", "supplier_id": "SUP003", "amount": 36000 },
+    { "po_no": "PO0004", "supplier_id": "SUP004", "amount": 48000 },
+    { "po_no": "PO0005", "supplier_id": "SUP005", "amount": 60000 },
+    { "po_no": "PO0006", "supplier_id": "SUP006", "amount": 6000 }
+  ]
+}

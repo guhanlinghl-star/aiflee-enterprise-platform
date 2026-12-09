@@ -1,0 +1,53 @@
+{
+ "id": "AUTO_AP_09",
+ "name": "应付账龄",
+ "generated": true,
+ "kind": "view",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "AP-09",
+   "name": "应付账龄",
+   "layer": "business",
+   "states": [
+    "view"
+   ],
+   "fields": [
+    "supplier",
+    "bucket",
+    "amount"
+   ],
+   "transitions": []
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "AP-09",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建应付账龄",
+   "consumes": [
+    "supplier",
+    "bucket",
+    "amount"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "应付账龄 状态必须在目录声明内：view",
+   "check": "status IN ('view')"
+  }
+ ]
+}

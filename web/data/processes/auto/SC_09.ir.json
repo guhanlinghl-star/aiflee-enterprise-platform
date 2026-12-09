@@ -1,0 +1,102 @@
+{
+ "id": "AUTO_SC_09",
+ "name": "质检单",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "supply"
+ ],
+ "objects": [
+  {
+   "id": "SC-09",
+   "name": "质检单",
+   "layer": "business",
+   "states": [
+    "pending",
+    "passed",
+    "failed",
+    "concession"
+   ],
+   "fields": [
+    "qc_id",
+    "receipt_id",
+    "sample",
+    "result",
+    "defects"
+   ],
+   "transitions": [
+    {
+     "from": "pending",
+     "to": "passed"
+    },
+    {
+     "from": "pending",
+     "to": "failed"
+    },
+    {
+     "from": "pending",
+     "to": "concession"
+    },
+    {
+     "from": "passed",
+     "to": "failed"
+    },
+    {
+     "from": "passed",
+     "to": "concession"
+    },
+    {
+     "from": "failed",
+     "to": "concession"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "SC-09",
+   "verb": "create",
+   "actor": "supply",
+   "title": "新建质检单",
+   "consumes": [
+    "qc_id",
+    "receipt_id",
+    "sample"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "SC-09",
+   "verb": "transition",
+   "actor": "supply",
+   "title": "质检单状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "质检单 状态必须在目录声明内：pending/passed/failed/concession",
+   "check": "status IN ('pending','passed','failed','concession')"
+  }
+ ]
+}

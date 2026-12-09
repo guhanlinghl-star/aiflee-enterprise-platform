@@ -1,0 +1,142 @@
+{"id": "GL-01", "name": "会计科目", "domain": "finance", "states": ["active", "archived"], "fields": ["code", "name", "type", "parent_code", "normal_side", "report_line"], "source": "新系统"}
+{"id": "GL-02", "name": "凭证", "domain": "finance", "states": ["draft", "posted", "reversed"], "fields": ["voucher_no", "period", "date", "source_type", "source_id", "memo"], "source": "新系统"}
+{"id": "GL-03", "name": "分录", "domain": "finance", "states": ["posted", "archived"], "fields": ["voucher_id", "account_code", "direction", "amount_cents"], "source": "新系统"}
+{"id": "GL-04", "name": "凭证模板", "domain": "finance", "states": ["draft", "active", "retired"], "fields": ["template_code", "lines_json", "auto_reverse"], "source": "新系统"}
+{"id": "GL-05", "name": "辅助核算维度", "domain": "finance", "states": ["draft", "active", "archived"], "fields": ["dim_code", "name", "values_json"], "source": "新系统"}
+{"id": "GL-06", "name": "辅助核算值", "domain": "finance", "states": ["active", "archived"], "fields": ["dim_code", "value_code", "name"], "source": "新系统"}
+{"id": "GL-07", "name": "总账", "domain": "finance", "states": ["view"], "fields": ["account_code", "period", "opening", "debit", "credit", "closing"], "source": "派生"}
+{"id": "GL-08", "name": "明细账", "domain": "finance", "states": ["view"], "fields": ["account_code", "date", "voucher_no", "amount", "balance"], "source": "派生"}
+{"id": "GL-09", "name": "试算平衡", "domain": "finance", "states": ["view"], "fields": ["period", "total_debit", "total_credit", "balanced"], "source": "派生"}
+{"id": "GL-10", "name": "科目余额表", "domain": "finance", "states": ["view"], "fields": ["account_code", "period", "opening", "period_debit", "period_credit", "closing"], "source": "派生"}
+{"id": "GL-11", "name": "资产负债表", "domain": "finance", "states": ["view"], "fields": ["period", "line", "amount"], "source": "派生"}
+{"id": "GL-12", "name": "利润表", "domain": "finance", "states": ["view"], "fields": ["period", "line", "amount"], "source": "派生"}
+{"id": "GL-13", "name": "现金流量表", "domain": "finance", "states": ["view"], "fields": ["period", "line", "amount"], "source": "派生"}
+{"id": "GL-14", "name": "报表模板", "domain": "finance", "states": ["active", "retired"], "fields": ["template_code", "name", "layout_json"], "source": "新系统"}
+{"id": "GL-15", "name": "期间", "domain": "finance", "states": ["open", "closing", "closed", "reopened"], "fields": ["period", "status", "closed_by", "closed_at"], "source": "新系统"}
+{"id": "GL-16", "name": "关账日志", "domain": "finance", "states": ["recorded", "archived"], "fields": ["period", "action", "actor", "at", "evidence"], "source": "新系统"}
+{"id": "GL-17", "name": "年结", "domain": "finance", "states": ["draft", "posted"], "fields": ["year", "retained_earnings", "carry_forward"], "source": "新系统"}
+{"id": "GL-18", "name": "汇率", "domain": "finance", "states": ["draft", "active", "archived"], "fields": ["currency", "period", "rate_type", "rate"], "source": "新系统"}
+{"id": "GL-19", "name": "币种", "domain": "finance", "states": ["draft", "active", "archived"], "fields": ["currency_code", "name", "decimals"], "source": "新系统"}
+{"id": "GL-20", "name": "外币折算", "domain": "finance", "states": ["view"], "fields": ["voucher_id", "currency", "rate", "local_amount"], "source": "新系统"}
+{"id": "AR-01", "name": "客户主数据", "domain": "finance", "states": ["active", "suspended", "blacklist"], "fields": ["customer_id", "name", "tax_no", "credit_limit", "currency"], "source": "CRM"}
+{"id": "AR-02", "name": "销售发票", "domain": "finance", "states": ["draft", "issued", "red", "paid"], "fields": ["invoice_no", "buyer", "invoice_date", "amount", "tax"], "source": "ERP"}
+{"id": "AR-03", "name": "应收项", "domain": "finance", "states": ["open", "partial", "settled", "written_off"], "fields": ["invoice_id", "customer", "amount", "received", "due_date"], "source": "新系统"}
+{"id": "AR-04", "name": "收款单", "domain": "finance", "states": ["received", "bounced"], "fields": ["receipt_no", "customer", "amount", "method", "at"], "source": "银行"}
+{"id": "AR-05", "name": "核销", "domain": "finance", "states": ["applied", "reversed"], "fields": ["receipt_id", "ar_item_id", "amount"], "source": "新系统"}
+{"id": "AR-06", "name": "账龄", "domain": "finance", "states": ["view"], "fields": ["customer", "bucket", "amount"], "source": "派生"}
+{"id": "AR-07", "name": "坏账准备", "domain": "finance", "states": ["calculated", "approved"], "fields": ["period", "method", "amount", "evidence"], "source": "新系统"}
+{"id": "AR-08", "name": "坏账核销", "domain": "finance", "states": ["approved", "posted"], "fields": ["ar_item_id", "amount", "reason", "approver"], "source": "新系统"}
+{"id": "AR-09", "name": "预收款", "domain": "finance", "states": ["received", "applied", "refunded"], "fields": ["customer", "amount", "at"], "source": "新系统"}
+{"id": "AR-10", "name": "递延收入", "domain": "finance", "states": ["recognized", "deferred"], "fields": ["contract_id", "total", "recognized", "remaining"], "source": "新系统"}
+{"id": "AR-11", "name": "对账单", "domain": "finance", "states": ["draft", "sent", "confirmed", "disputed"], "fields": ["customer", "period", "amount", "confirmed_at"], "source": "新系统"}
+{"id": "AR-12", "name": "催收计划", "domain": "finance", "states": ["planned", "sent", "closed"], "fields": ["customer", "level", "at", "outcome"], "source": "新系统"}
+{"id": "AP-01", "name": "供应商主数据", "domain": "finance", "states": ["active", "suspended", "blacklist"], "fields": ["supplier_id", "name", "tax_no", "payment_terms", "bank"], "source": "SRM"}
+{"id": "AP-02", "name": "采购发票", "domain": "finance", "states": ["draft", "matched", "approved", "posted"], "fields": ["invoice_no", "supplier", "amount", "tax", "po_id"], "source": "ERP"}
+{"id": "AP-03", "name": "应付项", "domain": "finance", "states": ["open", "partial", "settled"], "fields": ["invoice_id", "supplier", "amount", "paid", "due_date"], "source": "新系统"}
+{"id": "AP-04", "name": "付款申请", "domain": "finance", "states": ["draft", "submitted", "approved", "paid", "rejected"], "fields": ["request_no", "supplier", "amount", "applicant"], "source": "新系统"}
+{"id": "AP-05", "name": "付款单", "domain": "finance", "states": ["paid", "failed"], "fields": ["payment_no", "supplier", "amount", "bank_account"], "source": "银行"}
+{"id": "AP-06", "name": "三单匹配", "domain": "finance", "states": ["pending", "matched", "exception"], "fields": ["po_id", "gr_id", "invoice_id", "diff_amount"], "source": "新系统"}
+{"id": "AP-07", "name": "预付账款", "domain": "finance", "states": ["paid", "applied", "refunded"], "fields": ["supplier", "amount", "at"], "source": "新系统"}
+{"id": "AP-08", "name": "暂估入库", "domain": "finance", "states": ["estimated", "reversed", "posted"], "fields": ["gr_id", "amount", "period"], "source": "新系统"}
+{"id": "AP-09", "name": "应付账龄", "domain": "finance", "states": ["view"], "fields": ["supplier", "bucket", "amount"], "source": "派生"}
+{"id": "FA-01", "name": "资产卡片", "domain": "finance", "states": ["in_stock", "assigned", "retired", "disposed"], "fields": ["asset_id", "name", "category", "original_net", "book_value"], "source": "EAM"}
+{"id": "FA-02", "name": "资产类别", "domain": "finance", "states": ["draft", "active", "retired"], "fields": ["category", "depreciation_method", "useful_life"], "source": "新系统"}
+{"id": "FA-03", "name": "折旧", "domain": "finance", "states": ["calculated", "posted"], "fields": ["asset_id", "period", "amount", "book_after"], "source": "新系统"}
+{"id": "FA-04", "name": "领用/归还", "domain": "finance", "states": ["assigned", "returned", "transferred"], "fields": ["asset_id", "employee", "at", "status"], "source": "新系统"}
+{"id": "FA-05", "name": "资产减值", "domain": "finance", "states": ["tested", "posted"], "fields": ["asset_id", "period", "recoverable", "impairment"], "source": "新系统"}
+{"id": "FA-06", "name": "资产处置", "domain": "finance", "states": ["approved", "posted"], "fields": ["asset_id", "method", "proceeds", "gain_loss"], "source": "新系统"}
+{"id": "FA-07", "name": "资产盘点", "domain": "finance", "states": ["planned", "counting", "done"], "fields": ["period", "location", "counted", "diff"], "source": "新系统"}
+{"id": "FA-08", "name": "在建工程", "domain": "finance", "states": ["in_progress", "transferred"], "fields": ["cip_id", "name", "budget", "accumulated"], "source": "新系统"}
+{"id": "CO-01", "name": "费用报销", "domain": "finance", "states": ["draft", "submitted", "approved", "posted", "rejected"], "fields": ["expense_id", "employee", "category", "amount"], "source": "OA"}
+{"id": "CO-02", "name": "预算", "domain": "finance", "states": ["open", "closed"], "fields": ["budget_code", "year", "amount", "used"], "source": "新系统"}
+{"id": "CO-03", "name": "预算占用/释放", "domain": "finance", "states": ["consumed", "released"], "fields": ["budget_code", "amount", "source_id"], "source": "新系统"}
+{"id": "CO-04", "name": "成本中心", "domain": "finance", "states": ["draft", "active", "retired"], "fields": ["cc_code", "name", "org_id", "owner"], "source": "新系统"}
+{"id": "CO-05", "name": "成本分摊", "domain": "finance", "states": ["draft", "posted"], "fields": ["period", "rule_id", "amount", "allocations_json"], "source": "新系统"}
+{"id": "CO-06", "name": "分摊规则", "domain": "finance", "states": ["active", "retired"], "fields": ["rule_code", "basis", "driver", "targets_json"], "source": "新系统"}
+{"id": "CO-07", "name": "标准成本", "domain": "finance", "states": ["active", "revised"], "fields": ["item", "version", "material", "labor", "overhead"], "source": "新系统"}
+{"id": "CO-08", "name": "成本差异", "domain": "finance", "states": ["calculated", "confirmed", "archived"], "fields": ["item", "period", "standard", "actual", "variance"], "source": "新系统"}
+{"id": "CO-09", "name": "产品成本", "domain": "finance", "states": ["calculated", "confirmed", "archived"], "fields": ["item", "period", "material", "labor", "overhead", "total"], "source": "新系统"}
+{"id": "CO-10", "name": "内部结算", "domain": "finance", "states": ["draft", "posted"], "fields": ["period", "from_cc", "to_cc", "amount", "basis"], "source": "新系统"}
+{"id": "TR-01", "name": "银行账户", "domain": "finance", "states": ["active", "closed"], "fields": ["account_id", "bank", "account_no", "currency", "gl_code"], "source": "银行"}
+{"id": "TR-02", "name": "银行流水", "domain": "finance", "states": ["imported", "matched", "unmatched"], "fields": ["txn_id", "account_id", "at", "amount", "direction", "ref"], "source": "银行"}
+{"id": "TR-03", "name": "银行对账", "domain": "finance", "states": ["open", "balanced", "exception"], "fields": ["account_id", "period", "book_balance", "bank_balance", "diff"], "source": "新系统"}
+{"id": "TR-04", "name": "资金计划", "domain": "finance", "states": ["draft", "approved", "executed"], "fields": ["period", "type", "amount", "actual"], "source": "新系统"}
+{"id": "TR-05", "name": "票据", "domain": "finance", "states": ["received", "endorsed", "discounted", "matured"], "fields": ["bill_no", "type", "amount", "due_date"], "source": "票据系统"}
+{"id": "TR-06", "name": "借款", "domain": "finance", "states": ["active", "repaid"], "fields": ["loan_id", "lender", "principal", "rate", "maturity"], "source": "新系统"}
+{"id": "TX-01", "name": "税种", "domain": "finance", "states": ["draft", "active", "retired"], "fields": ["tax_code", "name", "rate", "scope"], "source": "新系统"}
+{"id": "TX-02", "name": "销项税", "domain": "finance", "states": ["calculated", "declared"], "fields": ["period", "tax_code", "base", "amount"], "source": "新系统"}
+{"id": "TX-03", "name": "进项税", "domain": "finance", "states": ["calculated", "declared", "transferred_out"], "fields": ["period", "tax_code", "base", "amount"], "source": "新系统"}
+{"id": "TX-04", "name": "增值税申报", "domain": "finance", "states": ["draft", "filed", "paid"], "fields": ["period", "output", "input", "payable"], "source": "电子税务局"}
+{"id": "TX-05", "name": "个税代扣", "domain": "finance", "states": ["calculated", "declared", "paid"], "fields": ["period", "employee", "taxable", "tax"], "source": "税务"}
+{"id": "TX-06", "name": "社保公积金", "domain": "finance", "states": ["calculated", "declared", "paid"], "fields": ["period", "employee", "base", "employer", "employee_part"], "source": "社保"}
+{"id": "TX-07", "name": "企业所得税", "domain": "finance", "states": ["calculated", "declared", "paid"], "fields": ["period", "taxable", "rate", "tax"], "source": "税务"}
+{"id": "TX-08", "name": "印花税/附加", "domain": "finance", "states": ["calculated", "declared"], "fields": ["period", "type", "base", "amount"], "source": "税务"}
+{"id": "PR-01", "name": "薪酬批次", "domain": "finance", "states": ["draft", "calculated", "approved", "paid"], "fields": ["run_id", "period", "total_gross", "total_net"], "source": "HR"}
+{"id": "PR-02", "name": "薪酬明细", "domain": "finance", "states": ["calculated", "approved", "paid", "archived"], "fields": ["run_id", "employee", "gross", "si", "tax", "net"], "source": "HR"}
+{"id": "PR-03", "name": "奖金", "domain": "finance", "states": ["calculated", "approved", "paid"], "fields": ["period", "employee", "amount", "type"], "source": "HR"}
+{"id": "PR-04", "name": "个税汇算", "domain": "finance", "states": ["calculated", "declared"], "fields": ["year", "employee", "refund", "payable"], "source": "税务"}
+{"id": "IC-01", "name": "审批流", "domain": "platform", "states": ["pending", "completed", "rejected", "cancelled"], "fields": ["instance_id", "key", "version", "current_node"], "source": "Flowable"}
+{"id": "IC-02", "name": "审批任务", "domain": "platform", "states": ["pending", "done", "delegated", "escalated"], "fields": ["task_id", "instance_id", "assignee", "action", "at"], "source": "Flowable"}
+{"id": "IC-03", "name": "职责分离矩阵", "domain": "platform", "states": ["draft", "active", "retired"], "fields": ["action", "role", "conflict_with"], "source": "新系统"}
+{"id": "IC-04", "name": "审计日志", "domain": "platform", "states": ["recorded", "archived"], "fields": ["seq", "actor", "action", "object", "hash", "prev_hash", "object_type", "object_id", "at"], "source": "新系统"}
+{"id": "IC-05", "name": "锚点", "domain": "platform", "states": ["anchored", "archived"], "fields": ["at", "head_hash", "signature", "entries"], "source": "新系统"}
+{"id": "IC-06", "name": "权限策略", "domain": "platform", "states": ["active", "retired"], "fields": ["policy_id", "role", "resource", "field", "effect"], "source": "OpenFGA"}
+{"id": "IC-07", "name": "数据分级", "domain": "platform", "states": ["draft", "active", "retired"], "fields": ["dataset", "level", "pii", "retention_years"], "source": "新系统"}
+{"id": "IC-08", "name": "凭证附件", "domain": "platform", "states": ["uploaded", "linked"], "fields": ["attachment_id", "voucher_id", "sha256", "mime"], "source": "DMS"}
+{"id": "SC-01", "name": "物料主数据", "domain": "supply", "states": ["active", "obsolete"], "fields": ["item_code", "name", "spec", "unit", "category"], "source": "ERP"}
+{"id": "SC-02", "name": "物料类别", "domain": "supply", "states": ["draft", "active", "retired"], "fields": ["category_code", "name", "parent"], "source": "ERP"}
+{"id": "SC-03", "name": "供应商准入", "domain": "supply", "states": ["applied", "reviewed", "approved", "rejected"], "fields": ["supplier_id", "docs_json", "reviewer", "at"], "source": "SRM"}
+{"id": "SC-04", "name": "供应商绩效", "domain": "supply", "states": ["calculated", "confirmed", "archived"], "fields": ["supplier_id", "period", "otd", "quality", "score"], "source": "SRM"}
+{"id": "SC-05", "name": "采购申请", "domain": "supply", "states": ["draft", "submitted", "approved", "rejected", "ordered", "closed"], "fields": ["request_id", "item", "amount", "budget_code"], "source": "新系统"}
+{"id": "SC-06", "name": "询价比价", "domain": "supply", "states": ["open", "closed", "cancelled"], "fields": ["rfq_id", "items_json", "quotes_json", "winner"], "source": "SRM"}
+{"id": "SC-07", "name": "采购订单", "domain": "supply", "states": ["open", "received", "closed", "cancelled"], "fields": ["po_id", "request_id", "supplier", "amount", "supplier_id"], "source": "新系统"}
+{"id": "SC-08", "name": "收货单", "domain": "supply", "states": ["received", "rejected", "returned"], "fields": ["receipt_id", "po_id", "qty", "amount", "at"], "source": "WMS"}
+{"id": "SC-09", "name": "质检单", "domain": "supply", "states": ["pending", "passed", "failed", "concession"], "fields": ["qc_id", "receipt_id", "sample", "result", "defects"], "source": "QMS"}
+{"id": "SC-10", "name": "退货折让", "domain": "supply", "states": ["requested", "approved", "posted"], "fields": ["return_id", "po_id", "qty", "amount", "reason"], "source": "新系统"}
+{"id": "SC-11", "name": "库存余额", "domain": "supply", "states": ["view"], "fields": ["item", "warehouse", "qty", "avg_cost"], "source": "WMS"}
+{"id": "SC-12", "name": "库存流水", "domain": "supply", "states": ["recorded", "archived"], "fields": ["txn_id", "item", "warehouse", "direction", "qty", "cost"], "source": "WMS"}
+{"id": "SC-13", "name": "仓库", "domain": "supply", "states": ["draft", "active", "retired"], "fields": ["warehouse_id", "name", "location", "type"], "source": "WMS"}
+{"id": "SC-14", "name": "库位", "domain": "supply", "states": ["draft", "active", "retired"], "fields": ["bin_id", "warehouse_id", "code", "capacity"], "source": "WMS"}
+{"id": "SC-15", "name": "批次/序列号", "domain": "supply", "states": ["active", "consumed", "expired"], "fields": ["batch_no", "item", "qty", "mfg_date", "exp_date"], "source": "WMS"}
+{"id": "SC-16", "name": "调拨", "domain": "supply", "states": ["draft", "shipped", "received"], "fields": ["transfer_id", "from_wh", "to_wh", "qty"], "source": "WMS"}
+{"id": "SC-17", "name": "盘点", "domain": "supply", "states": ["planned", "counting", "done"], "fields": ["count_id", "warehouse", "book_qty", "actual_qty"], "source": "WMS"}
+{"id": "SC-18", "name": "安全库存", "domain": "supply", "states": ["draft", "active", "retired"], "fields": ["item", "warehouse", "min_qty", "max_qty"], "source": "新系统"}
+{"id": "SC-19", "name": "库存预警", "domain": "supply", "states": ["open", "acknowledged", "closed"], "fields": ["item", "warehouse", "type", "level", "at"], "source": "新系统"}
+{"id": "SC-20", "name": "需求预测", "domain": "supply", "states": ["draft", "approved"], "fields": ["item", "period", "qty", "method", "confidence"], "source": "APS"}
+{"id": "SC-21", "name": "MRP运算", "domain": "supply", "states": ["planned", "released"], "fields": ["run_id", "period", "demands_json", "supplies_json"], "source": "APS"}
+{"id": "SC-22", "name": "生产工单", "domain": "supply", "states": ["planned", "released", "in_progress", "completed", "closed"], "fields": ["wo_id", "item", "qty", "start", "end", "status"], "source": "MES"}
+{"id": "SC-23", "name": "领料", "domain": "supply", "states": ["issued", "returned"], "fields": ["issue_id", "wo_id", "item", "qty", "cost"], "source": "MES"}
+{"id": "SC-24", "name": "委外加工", "domain": "supply", "states": ["issued", "received", "settled"], "fields": ["os_id", "supplier", "item", "qty", "cost"], "source": "新系统"}
+{"id": "SC-25", "name": "销售订单", "domain": "supply", "states": ["draft", "confirmed", "shipped", "invoiced", "paid", "cancelled"], "fields": ["order_id", "customer", "amount", "at"], "source": "OMS"}
+{"id": "SC-26", "name": "发货单", "domain": "supply", "states": ["picked", "shipped", "delivered", "returned"], "fields": ["ship_id", "order_id", "carrier", "tracking", "at"], "source": "TMS"}
+{"id": "SC-27", "name": "销售退货", "domain": "supply", "states": ["requested", "approved", "received", "credited"], "fields": ["return_id", "order_id", "qty", "amount"], "source": "新系统"}
+{"id": "SC-28", "name": "信用额度", "domain": "supply", "states": ["active", "frozen"], "fields": ["customer", "limit", "used", "hold"], "source": "CRM"}
+{"id": "SC-29", "name": "价格策略", "domain": "supply", "states": ["active", "retired"], "fields": ["policy_id", "customer", "item", "price", "valid_from"], "source": "新系统"}
+{"id": "SC-30", "name": "供应商协同", "domain": "supply", "states": ["invited", "active"], "fields": ["supplier_id", "portal_user", "capabilities"], "source": "SRM"}
+{"id": "HR-01", "name": "组织", "domain": "hr", "states": ["active", "archived"], "fields": ["org_id", "name", "parent_id", "type"], "source": "HR"}
+{"id": "HR-02", "name": "岗位", "domain": "hr", "states": ["active", "archived"], "fields": ["position_id", "name", "org_id", "grade"], "source": "HR"}
+{"id": "HR-03", "name": "员工", "domain": "hr", "states": ["probation", "active", "left"], "fields": ["employee_id", "name", "org_id", "manager_id", "role", "status"], "source": "HR"}
+{"id": "HR-04", "name": "招聘需求", "domain": "hr", "states": ["open", "filled", "closed"], "fields": ["req_id", "title", "org_id", "headcount"], "source": "HR"}
+{"id": "HR-05", "name": "候选人", "domain": "hr", "states": ["applied", "screened", "interview", "offer", "hired", "rejected"], "fields": ["candidate_id", "req_id", "stage", "score"], "source": "ATS"}
+{"id": "HR-06", "name": "Offer", "domain": "hr", "states": ["issued", "accepted", "declined"], "fields": ["offer_id", "candidate", "start_date", "salary"], "source": "ATS"}
+{"id": "HR-07", "name": "入职", "domain": "hr", "states": ["in_progress", "probation", "confirmed", "cancelled"], "fields": ["case_id", "employee_id", "tasks_json"], "source": "HR"}
+{"id": "HR-08", "name": "离职", "domain": "hr", "states": ["requested", "approved", "handover", "done"], "fields": ["case_id", "employee_id", "last_day", "handover"], "source": "HR"}
+{"id": "HR-09", "name": "考勤", "domain": "hr", "states": ["recorded", "exception"], "fields": ["employee_id", "date", "shift", "in", "out", "hours"], "source": "考勤机"}
+{"id": "HR-10", "name": "假勤额度", "domain": "hr", "states": ["active", "closed", "archived"], "fields": ["employee", "type", "year", "entitled", "used"], "source": "HR"}
+{"id": "HR-11", "name": "请假", "domain": "hr", "states": ["submitted", "approved", "rejected", "cancelled"], "fields": ["leave_id", "employee", "type", "days"], "source": "HR"}
+{"id": "HR-12", "name": "绩效目标", "domain": "hr", "states": ["draft", "submitted", "self_reviewed", "manager_reviewed", "calibrated"], "fields": ["goal_id", "employee", "cycle", "weight"], "source": "HR"}
+{"id": "HR-13", "name": "绩效评审", "domain": "hr", "states": ["self", "manager", "calibration"], "fields": ["goal_id", "stage", "score", "reviewer"], "source": "HR"}
+{"id": "HR-14", "name": "OKR", "domain": "hr", "states": ["active", "scored"], "fields": ["objective_id", "title", "kr_count", "progress"], "source": "OKR"}
+{"id": "HR-15", "name": "培训", "domain": "hr", "states": ["planned", "ongoing", "completed"], "fields": ["course_id", "name", "hours", "participants"], "source": "LMS"}
+{"id": "KB-01", "name": "文档", "domain": "knowledge", "states": ["active", "archived"], "fields": ["document_id", "title", "mime", "owner", "acl", "sha256"], "source": "DMS"}
+{"id": "KB-02", "name": "分块", "domain": "knowledge", "states": ["indexed", "archived"], "fields": ["chunk_id", "document_id", "seq", "text", "tokens"], "source": "派生"}
+{"id": "KB-03", "name": "向量", "domain": "knowledge", "states": ["indexed", "archived"], "fields": ["chunk_id", "embedding", "model"], "source": "派生"}
+{"id": "KB-04", "name": "检索评测", "domain": "knowledge", "states": ["draft", "active", "retired"], "fields": ["case_id", "query", "expect", "recall"], "source": "新系统"}
+{"id": "KB-05", "name": "数据契约", "domain": "platform", "states": ["active", "deprecated"], "fields": ["dataset", "owner", "sla", "fields_json"], "source": "新系统"}
+{"id": "KB-06", "name": "数据地图", "domain": "platform", "states": ["active", "archived"], "fields": ["entity", "source_system", "table", "dataset", "level"], "source": "新系统"}
+{"id": "KB-07", "name": "血缘", "domain": "platform", "states": ["recorded", "archived"], "fields": ["from", "to", "type", "run_id"], "source": "OpenLineage"}
+{"id": "KB-08", "name": "ETL 任务", "domain": "platform", "states": ["scheduled", "running", "ok", "failed"], "fields": ["task_id", "dataset", "cron", "last_run", "rows"], "source": "新系统"}
+{"id": "KB-09", "name": "连接器", "domain": "platform", "states": ["active", "disabled"], "fields": ["connector_id", "system", "auth_ref", "objects_json"], "source": "新系统"}
+{"id": "KB-10", "name": "动作", "domain": "platform", "states": ["succeeded", "failed"], "fields": ["action", "object_type", "object_id", "actor", "state"], "source": "新系统"}
+{"id": "KB-11", "name": "事件", "domain": "platform", "states": ["recorded", "archived"], "fields": ["event_id", "type", "payload", "at"], "source": "新系统"}
+{"id": "KB-12", "name": "主数据", "domain": "platform", "states": ["active", "merged"], "fields": ["mdm_id", "type", "canonical", "aliases"], "source": "MDM"}

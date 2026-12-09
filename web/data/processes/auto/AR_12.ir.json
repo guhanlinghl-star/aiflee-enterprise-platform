@@ -1,0 +1,88 @@
+{
+ "id": "AUTO_AR_12",
+ "name": "催收计划",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "AR-12",
+   "name": "催收计划",
+   "layer": "business",
+   "states": [
+    "planned",
+    "sent",
+    "closed"
+   ],
+   "fields": [
+    "customer",
+    "level",
+    "at",
+    "outcome"
+   ],
+   "transitions": [
+    {
+     "from": "planned",
+     "to": "sent"
+    },
+    {
+     "from": "planned",
+     "to": "closed"
+    },
+    {
+     "from": "sent",
+     "to": "closed"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "AR-12",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建催收计划",
+   "consumes": [
+    "customer",
+    "level",
+    "at"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "AR-12",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "催收计划状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "催收计划 状态必须在目录声明内：planned/sent/closed",
+   "check": "status IN ('planned','sent','closed')"
+  }
+ ]
+}

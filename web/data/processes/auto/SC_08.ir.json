@@ -1,0 +1,89 @@
+{
+ "id": "AUTO_SC_08",
+ "name": "收货单",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "supply"
+ ],
+ "objects": [
+  {
+   "id": "SC-08",
+   "name": "收货单",
+   "layer": "business",
+   "states": [
+    "received",
+    "rejected",
+    "returned"
+   ],
+   "fields": [
+    "receipt_id",
+    "po_id",
+    "qty",
+    "amount",
+    "at"
+   ],
+   "transitions": [
+    {
+     "from": "received",
+     "to": "rejected"
+    },
+    {
+     "from": "received",
+     "to": "returned"
+    },
+    {
+     "from": "rejected",
+     "to": "returned"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "SC-08",
+   "verb": "create",
+   "actor": "supply",
+   "title": "新建收货单",
+   "consumes": [
+    "receipt_id",
+    "po_id",
+    "qty"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "SC-08",
+   "verb": "transition",
+   "actor": "supply",
+   "title": "收货单状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "收货单 状态必须在目录声明内：received/rejected/returned",
+   "check": "status IN ('received','rejected','returned')"
+  }
+ ]
+}

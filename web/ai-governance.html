@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 治理与数据基建 · aiflee.top</title><link rel="stylesheet" href="/enterprise.css">
+<style>
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+.k{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}.k b{font-size:22px;display:block}.k span{font-size:11px;color:#7b8494}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #f1f3f6}th{color:#6b7280;background:#fafbfc}
+.chip{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#eef2f7;color:#5b6472;margin-right:6px}
+.chip.ok{background:#e8f8ef;color:#0f7a45}.chip.warn{background:#fff4e5;color:#a35d00}.chip.bad{background:#fdecef;color:#b4233c}
+label{display:block;font-size:12px;color:#6b7280;margin-top:10px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font:13px inherit}
+.btn{border:0;border-radius:10px;padding:10px 14px;font:600 13px/1 inherit;background:#0a84ff;color:#fff;margin-top:10px;cursor:pointer}
+</style></head><body>
+<header class="nav"><a class="brand" href="/enterprise"><span class="dot"></span>aiflee<em>.top</em></a>
+<nav class="nav-links"><a href="/enterprise">企业门户</a><a href="/company">示例公司</a><a href="/ai-governance" class="on">AI 治理</a><a href="/ontology">本体</a></nav>
+<div class="nav-right"><span class="pill">数据不出域 · 无策略即拒</span></div></header>
+<main class="wrap">
+<section class="hero" style="padding:24px 26px"><div class="eyebrow">AI 数据管控 · 额度 · 二次确认</div>
+<h1 style="font-size:clamp(22px,2.6vw,32px);margin:8px 0">上传给 AI 的每一行，都要过闸门。</h1>
+<p style="max-width:70ch">分类 → 脱敏 → 策略 → 额度 → 调用 → 留痕 → 聚合分析（k≥5）。</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="grid2">
+  <section class="panel"><h2 style="font-size:14px;margin:0 0 8px">当前策略</h2><div id="policy"></div></section>
+  <section class="panel"><h2 style="font-size:14px;margin:0 0 8px">我的额度</h2><div id="quota"></div></section>
+</div>
+<div class="grid2">
+  <section class="panel"><h2 style="font-size:14px;margin:0 0 8px">数据分类与脱敏分布</h2><div id="class"></div></section>
+  <section class="panel"><h2 style="font-size:14px;margin:0 0 8px">敏感上传尝试（仅类型与次数）</h2><div id="sens"></div></section>
+</div>
+<section class="panel" style="margin-top:12px"><h2 style="font-size:14px;margin:0 0 8px">试一次受控调用</h2>
+  <label>Prompt（试试含手机号/薪资，会被拦或脱敏）</label><textarea id="prompt" rows="3">员工 13800000000 月薪 32000，帮我算一下人力成本</textarea>
+  <button class="btn" id="go">经过网关调用</button>
+  <pre id="out" style="font-size:12px;background:#0b1424;color:#d6e2f5;padding:12px;border-radius:10px;margin-top:10px;overflow:auto"></pre>
+</section>
+</main><script src="/ai-governance.js"></script></body></html>

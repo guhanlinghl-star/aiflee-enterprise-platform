@@ -1,0 +1,79 @@
+{
+ "id": "AUTO_HR_02",
+ "name": "岗位",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "hr"
+ ],
+ "objects": [
+  {
+   "id": "HR-02",
+   "name": "岗位",
+   "layer": "business",
+   "states": [
+    "active",
+    "archived"
+   ],
+   "fields": [
+    "position_id",
+    "name",
+    "org_id",
+    "grade"
+   ],
+   "transitions": [
+    {
+     "from": "active",
+     "to": "archived"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "HR-02",
+   "verb": "create",
+   "actor": "hr",
+   "title": "新建岗位",
+   "consumes": [
+    "position_id",
+    "name",
+    "org_id"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "HR-02",
+   "verb": "transition",
+   "actor": "hr",
+   "title": "岗位状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "岗位 状态必须在目录声明内：active/archived",
+   "check": "status IN ('active','archived')"
+  }
+ ]
+}

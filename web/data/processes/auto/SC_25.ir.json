@@ -1,0 +1,139 @@
+{
+ "id": "AUTO_SC_25",
+ "name": "销售订单",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "supply"
+ ],
+ "objects": [
+  {
+   "id": "SC-25",
+   "name": "销售订单",
+   "layer": "business",
+   "states": [
+    "draft",
+    "confirmed",
+    "shipped",
+    "invoiced",
+    "paid",
+    "cancelled"
+   ],
+   "fields": [
+    "order_id",
+    "customer",
+    "amount",
+    "at"
+   ],
+   "transitions": [
+    {
+     "from": "draft",
+     "to": "confirmed"
+    },
+    {
+     "from": "draft",
+     "to": "shipped"
+    },
+    {
+     "from": "draft",
+     "to": "invoiced"
+    },
+    {
+     "from": "draft",
+     "to": "paid"
+    },
+    {
+     "from": "draft",
+     "to": "cancelled"
+    },
+    {
+     "from": "confirmed",
+     "to": "shipped"
+    },
+    {
+     "from": "confirmed",
+     "to": "invoiced"
+    },
+    {
+     "from": "confirmed",
+     "to": "paid"
+    },
+    {
+     "from": "confirmed",
+     "to": "cancelled"
+    },
+    {
+     "from": "shipped",
+     "to": "invoiced"
+    },
+    {
+     "from": "shipped",
+     "to": "paid"
+    },
+    {
+     "from": "shipped",
+     "to": "cancelled"
+    },
+    {
+     "from": "invoiced",
+     "to": "paid"
+    },
+    {
+     "from": "invoiced",
+     "to": "cancelled"
+    },
+    {
+     "from": "paid",
+     "to": "cancelled"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "SC-25",
+   "verb": "create",
+   "actor": "supply",
+   "title": "新建销售订单",
+   "consumes": [
+    "order_id",
+    "customer",
+    "amount"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "SC-25",
+   "verb": "transition",
+   "actor": "supply",
+   "title": "销售订单状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "销售订单 状态必须在目录声明内：draft/confirmed/shipped/invoiced/paid/cancelled",
+   "check": "status IN ('draft','confirmed','shipped','invoiced','paid','cancelled')"
+  }
+ ]
+}

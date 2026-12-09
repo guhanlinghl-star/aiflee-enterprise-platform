@@ -1,0 +1,78 @@
+{
+ "id": "AUTO_KB_03",
+ "name": "向量",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "knowledge"
+ ],
+ "objects": [
+  {
+   "id": "KB-03",
+   "name": "向量",
+   "layer": "business",
+   "states": [
+    "indexed",
+    "archived"
+   ],
+   "fields": [
+    "chunk_id",
+    "embedding",
+    "model"
+   ],
+   "transitions": [
+    {
+     "from": "indexed",
+     "to": "archived"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "KB-03",
+   "verb": "create",
+   "actor": "knowledge",
+   "title": "新建向量",
+   "consumes": [
+    "chunk_id",
+    "embedding",
+    "model"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "KB-03",
+   "verb": "transition",
+   "actor": "knowledge",
+   "title": "向量状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "向量 状态必须在目录声明内：indexed/archived",
+   "check": "status IN ('indexed','archived')"
+  }
+ ]
+}

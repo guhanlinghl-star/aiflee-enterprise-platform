@@ -1,0 +1,118 @@
+{
+ "id": "AUTO_CO_01",
+ "name": "费用报销",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "CO-01",
+   "name": "费用报销",
+   "layer": "business",
+   "states": [
+    "draft",
+    "submitted",
+    "approved",
+    "posted",
+    "rejected"
+   ],
+   "fields": [
+    "expense_id",
+    "employee",
+    "category",
+    "amount"
+   ],
+   "transitions": [
+    {
+     "from": "draft",
+     "to": "submitted"
+    },
+    {
+     "from": "draft",
+     "to": "approved"
+    },
+    {
+     "from": "draft",
+     "to": "posted"
+    },
+    {
+     "from": "draft",
+     "to": "rejected"
+    },
+    {
+     "from": "submitted",
+     "to": "approved"
+    },
+    {
+     "from": "submitted",
+     "to": "posted"
+    },
+    {
+     "from": "submitted",
+     "to": "rejected"
+    },
+    {
+     "from": "approved",
+     "to": "posted"
+    },
+    {
+     "from": "approved",
+     "to": "rejected"
+    },
+    {
+     "from": "posted",
+     "to": "rejected"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "CO-01",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建费用报销",
+   "consumes": [
+    "expense_id",
+    "employee",
+    "category"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "CO-01",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "费用报销状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "费用报销 状态必须在目录声明内：draft/submitted/approved/posted/rejected",
+   "check": "status IN ('draft','submitted','approved','posted','rejected')"
+  }
+ ]
+}

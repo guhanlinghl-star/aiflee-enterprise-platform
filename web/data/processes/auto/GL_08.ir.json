@@ -1,0 +1,55 @@
+{
+ "id": "AUTO_GL_08",
+ "name": "明细账",
+ "generated": true,
+ "kind": "view",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "GL-08",
+   "name": "明细账",
+   "layer": "business",
+   "states": [
+    "view"
+   ],
+   "fields": [
+    "account_code",
+    "date",
+    "voucher_no",
+    "amount",
+    "balance"
+   ],
+   "transitions": []
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "GL-08",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建明细账",
+   "consumes": [
+    "account_code",
+    "date",
+    "voucher_no"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "明细账 状态必须在目录声明内：view",
+   "check": "status IN ('view')"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>存储分层 · aiflee.top</title>
+<link rel="stylesheet" href="/enterprise.css">
+<style>
+.st-hero{background:linear-gradient(135deg,#0b1424,#14233d);color:#fff;border-radius:28px;padding:36px 40px;position:relative;overflow:hidden}
+.st-hero:after{content:"";position:absolute;right:-80px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(10,132,255,.3),transparent 65%)}
+.st-hero h1{font-size:clamp(30px,4vw,50px);letter-spacing:-.04em;margin:10px 0 8px}
+.st-hero p{color:#c7d2e3;max-width:780px;margin:0}
+.st-hero .mod-metrics{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.mod-metrics div{min-width:120px;padding:10px 12px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.05)}
+.mod-metrics b{display:block;font-size:22px}.mod-metrics span{font-size:11px;color:#93a4bd}
+.tier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.tier{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;position:relative;overflow:hidden}
+.tier:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
+.tier h2{font-size:18px;margin:8px 0 4px}
+.tier .sub{font-size:11px;color:#6b7280;margin-bottom:10px}
+.tier .num{font-size:30px;letter-spacing:-.03em}
+.tier table{width:100%;border-collapse:collapse;font-size:11px;margin-top:10px}
+.tier th,.tier td{text-align:left;padding:5px 6px;border-bottom:1px solid #f0f2f5}
+.tier th{color:#6b7280;background:#fafbfc}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;font-size:11px;color:#6b7280}
+.legend span{padding:4px 8px;border-radius:6px;background:#f8fafc;border:1px solid #e5e7eb}
+@media(max-width:900px){.tier-grid{grid-template-columns:1fr}.st-hero{padding:26px 20px}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/enterprise"><span class="dot"></span>aiflee<em>.top</em></a>
+  <nav class="nav-links"><a href="/enterprise">企业门户</a><a href="/datasets">数据契约</a><a href="/storage" class="on">存储分层</a></nav>
+  <div class="nav-right"><span class="pill">演示数据</span><a class="quiet" href="/api/logout">退出</a></div>
+</header>
+<main class="wrap">
+  <a class="back" href="/enterprise" style="font-size:12px;color:#6b7280;display:inline-block;margin-bottom:14px">← 返回企业门户</a>
+  <section class="st-hero">
+    <div class="eyebrow">存储分层</div>
+    <h1>热、温、冷，<br>各有各的引擎。</h1>
+    <p>分层按「访问频率 × 延迟要求 × 恢复要求 × 合规期限」四维判定，不是按数据有多老。热层 Postgres/StarRocks，温层 Iceberg，冷层归档 + Object Lock；湖表与向量都是派生层。</p>
+    <div class="mod-metrics">
+      <div><b id="st-total">—</b><span>数据集</span></div>
+      <div><b id="st-hot">—</b><span>热</span></div>
+      <div><b id="st-warm">—</b><span>温</span></div>
+      <div><b id="st-cold">—</b><span>冷</span></div>
+    </div>
+  </section>
+  <div class="tier-grid" id="tier-grid"></div>
+  <div class="legend" id="legend"></div>
+</main>
+<script src="/storage.js"></script>
+</body>
+</html>

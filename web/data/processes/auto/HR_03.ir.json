@@ -1,0 +1,90 @@
+{
+ "id": "AUTO_HR_03",
+ "name": "员工",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "hr"
+ ],
+ "objects": [
+  {
+   "id": "HR-03",
+   "name": "员工",
+   "layer": "business",
+   "states": [
+    "probation",
+    "active",
+    "left"
+   ],
+   "fields": [
+    "employee_id",
+    "name",
+    "org_id",
+    "manager_id",
+    "role",
+    "status"
+   ],
+   "transitions": [
+    {
+     "from": "probation",
+     "to": "active"
+    },
+    {
+     "from": "probation",
+     "to": "left"
+    },
+    {
+     "from": "active",
+     "to": "left"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "HR-03",
+   "verb": "create",
+   "actor": "hr",
+   "title": "新建员工",
+   "consumes": [
+    "employee_id",
+    "name",
+    "org_id"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "event_sourced",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "HR-03",
+   "verb": "transition",
+   "actor": "hr",
+   "title": "员工状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "event_sourced",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "员工 状态必须在目录声明内：probation/active/left",
+   "check": "status IN ('probation','active','left')"
+  }
+ ]
+}

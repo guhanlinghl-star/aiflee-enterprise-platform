@@ -1,0 +1,79 @@
+{
+ "id": "AUTO_AR_08",
+ "name": "坏账核销",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "AR-08",
+   "name": "坏账核销",
+   "layer": "business",
+   "states": [
+    "approved",
+    "posted"
+   ],
+   "fields": [
+    "ar_item_id",
+    "amount",
+    "reason",
+    "approver"
+   ],
+   "transitions": [
+    {
+     "from": "approved",
+     "to": "posted"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "AR-08",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建坏账核销",
+   "consumes": [
+    "ar_item_id",
+    "amount",
+    "reason"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "AR-08",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "坏账核销状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "坏账核销 状态必须在目录声明内：approved/posted",
+   "check": "status IN ('approved','posted')"
+  }
+ ]
+}

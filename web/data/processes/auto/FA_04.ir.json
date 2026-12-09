@@ -1,0 +1,88 @@
+{
+ "id": "AUTO_FA_04",
+ "name": "领用/归还",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "FA-04",
+   "name": "领用/归还",
+   "layer": "business",
+   "states": [
+    "assigned",
+    "returned",
+    "transferred"
+   ],
+   "fields": [
+    "asset_id",
+    "employee",
+    "at",
+    "status"
+   ],
+   "transitions": [
+    {
+     "from": "assigned",
+     "to": "returned"
+    },
+    {
+     "from": "assigned",
+     "to": "transferred"
+    },
+    {
+     "from": "returned",
+     "to": "transferred"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "FA-04",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建领用/归还",
+   "consumes": [
+    "asset_id",
+    "employee",
+    "at"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "FA-04",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "领用/归还状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "领用/归还 状态必须在目录声明内：assigned/returned/transferred",
+   "check": "status IN ('assigned','returned','transferred')"
+  }
+ ]
+}

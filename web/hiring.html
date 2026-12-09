@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>招聘漏斗 · AI 动态岗位 · aiflee.top</title><link rel="stylesheet" href="/enterprise.css">
+<style>
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.panel h2{font-size:13px;margin:0 0 10px;color:#5b6472;letter-spacing:.06em;text-transform:uppercase}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:6px 8px;border-bottom:1px solid #f1f3f6;text-align:left}th{color:#6b7280;background:#fafbfc}
+.bar{height:8px;background:#eef2f7;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:#0a84ff}
+.big{font-size:24px;font-weight:700}
+.chip{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#eef2f7;color:#5b6472;margin-right:6px}
+</style></head><body>
+<header class="nav"><a class="brand" href="/enterprise"><span class="dot"></span>aiflee<em>.top</em></a>
+<nav class="nav-links"><a href="/company">示例公司</a><a href="/strategy">战略沙盘</a><a href="/talent">人才</a><a href="/hiring" class="on">招聘与 AI 岗位</a></nav>
+<div class="nav-right"><span class="pill">校招 · 内推 · 动态岗位</span></div></header>
+<main class="wrap">
+<section class="hero" style="padding:24px 26px"><div class="eyebrow">招聘漏斗 · 校招 · 内推 · AI 动态岗位</div>
+<h1 style="font-size:clamp(22px,2.6vw,32px);margin:8px 0">岗位不再是编制，而是任务组合。</h1>
+<p style="max-width:72ch">任务变化 → 能力需求变化 → 岗位随之生成与收编；招聘漏斗与内推、校招分开度量。</p></section>
+<div class="grid3" id="top"></div>
+<div class="grid3">
+  <section class="panel"><h2>招聘漏斗</h2><table><thead><tr><th>阶段</th><th>人数</th><th>转化</th></tr></thead><tbody id="funnel"></tbody></table><div id="accept" style="font-size:12px;color:#6b7280;margin-top:8px"></div></section>
+  <section class="panel"><h2>校招专场</h2><table><thead><tr><th>学校</th><th>城市</th><th>投递</th><th>Offer</th></tr></thead><tbody id="campus"></tbody></table><div id="campusSum" style="font-size:12px;color:#6b7280;margin-top:8px"></div></section>
+  <section class="panel"><h2>内推（信任招聘）</h2><div id="refKpi"></div><div id="refBar"></div></section>
+</div>
+<section class="panel" style="margin-top:12px"><h2>AI 岗位随任务演化（12 个月）</h2><div id="roles"></div></section>
+<section class="panel" style="margin-top:12px"><h2>岗位供给（头部）</h2><table><thead><tr><th>岗位</th><th>族</th><th>级别</th><th>编制</th><th>状态</th><th>组织</th></tr></thead><tbody id="positions"></tbody></table></section>
+</main><script src="/hiring.js"></script></body></html>

@@ -1,0 +1,80 @@
+{
+ "id": "AUTO_SC_29",
+ "name": "价格策略",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "supply"
+ ],
+ "objects": [
+  {
+   "id": "SC-29",
+   "name": "价格策略",
+   "layer": "business",
+   "states": [
+    "active",
+    "retired"
+   ],
+   "fields": [
+    "policy_id",
+    "customer",
+    "item",
+    "price",
+    "valid_from"
+   ],
+   "transitions": [
+    {
+     "from": "active",
+     "to": "retired"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "SC-29",
+   "verb": "create",
+   "actor": "supply",
+   "title": "新建价格策略",
+   "consumes": [
+    "policy_id",
+    "customer",
+    "item"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "SC-29",
+   "verb": "transition",
+   "actor": "supply",
+   "title": "价格策略状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "价格策略 状态必须在目录声明内：active/retired",
+   "check": "status IN ('active','retired')"
+  }
+ ]
+}

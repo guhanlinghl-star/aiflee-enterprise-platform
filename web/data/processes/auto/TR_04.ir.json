@@ -1,0 +1,88 @@
+{
+ "id": "AUTO_TR_04",
+ "name": "资金计划",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "TR-04",
+   "name": "资金计划",
+   "layer": "business",
+   "states": [
+    "draft",
+    "approved",
+    "executed"
+   ],
+   "fields": [
+    "period",
+    "type",
+    "amount",
+    "actual"
+   ],
+   "transitions": [
+    {
+     "from": "draft",
+     "to": "approved"
+    },
+    {
+     "from": "draft",
+     "to": "executed"
+    },
+    {
+     "from": "approved",
+     "to": "executed"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "TR-04",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建资金计划",
+   "consumes": [
+    "period",
+    "type",
+    "amount"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "TR-04",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "资金计划状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "资金计划 状态必须在目录声明内：draft/approved/executed",
+   "check": "status IN ('draft','approved','executed')"
+  }
+ ]
+}

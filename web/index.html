@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 工作台 · Harness</title>
+<meta name="description" content="前端可换，执行唯一，过程可审计。基于 DSH 内核的异步模型编排层。">
+<style>
+:root{
+  --bg:#0a0c10; --surface:#121620; --line:#1e2431; --line2:#2b3346;
+  --ink:#e8edf5; --ink2:#9aa6bb; --ink3:#5f6b80;
+  --accent:#4d9cf5; --accent2:#3ddc97; --warn:#e8b64c; --bad:#e8654c;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
+  --sans:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding:0 28px}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(10,12,16,.88);backdrop-filter:blur(10px);z-index:9}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{font-family:var(--mono);font-size:14px;letter-spacing:.06em;color:var(--ink)}
+.brand span{color:var(--accent)}
+nav a{color:var(--ink3);text-decoration:none;font-size:13px;margin-left:22px;transition:color .15s}
+nav a:hover{color:var(--ink)}
+.hero{padding:120px 0 90px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--accent2);text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.16;font-weight:500;margin:22px 0 26px;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:18px;color:var(--ink2);max-width:640px;margin:0}
+.stats{display:flex;gap:44px;margin-top:52px;flex-wrap:wrap}
+.stat b{display:block;font-family:var(--mono);font-size:26px;font-weight:400;color:var(--ink)}
+.stat i{font-style:normal;font-size:12px;color:var(--ink3);letter-spacing:.05em}
+section{padding:80px 0;border-bottom:1px solid var(--line)}
+h2{font-size:26px;font-weight:500;margin:0 0 12px}
+.sub{color:var(--ink2);margin:0 0 44px;font-size:15px;max-width:620px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card h3{margin:0 0 8px;font-size:15px;font-weight:500;color:var(--ink)}
+.card p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.7}
+.tag{font-family:var(--mono);font-size:11px;color:var(--ink3);letter-spacing:.08em;margin-bottom:14px;display:block}
+.layers{display:flex;flex-direction:column;gap:10px}
+.layer{display:grid;grid-template-columns:180px 1fr;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 22px;gap:18px}
+.layer .name{font-size:14px;color:var(--ink)}
+.layer .name small{display:block;font-size:11px;color:var(--ink3);font-family:var(--mono);margin-top:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:12px;color:var(--ink2);border:1px solid var(--line2);border-radius:6px;padding:4px 10px;background:#0d1117}
+.layer.core{border-color:#24405f}
+.layer.core .chip{border-color:#2b4a6d;color:#9dc6f5}
+.flow{display:flex;gap:0;overflow-x:auto;padding-bottom:8px}
+.step{flex:1 0 132px;position:relative;padding:0 14px 0 0}
+.step::after{content:"";position:absolute;right:6px;top:15px;width:8px;height:1px;background:var(--line2)}
+.step:last-child::after{display:none}
+.step b{display:block;font-family:var(--mono);font-size:11px;color:var(--accent);margin-bottom:6px}
+.step strong{display:block;font-size:14px;font-weight:500;color:var(--ink);margin-bottom:4px}
+.step span{font-size:12.5px;color:var(--ink3);line-height:1.55;display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11px;letter-spacing:.1em;color:var(--ink3);text-transform:uppercase;font-weight:400;padding:0 0 12px;font-family:var(--mono)}
+td{padding:14px 0;border-top:1px solid var(--line);color:var(--ink2);vertical-align:top}
+td:first-child{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ok{color:var(--accent2)}
+.dim{color:var(--ink3)}
+.footer{padding:56px 0 88px;color:var(--ink3);font-size:13px}
+.footer a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line2)}
+.footer a:hover{color:var(--accent)}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent2);margin-right:8px;vertical-align:middle}
+@media(max-width:760px){
+  .grid3{grid-template-columns:1fr}
+  .layer{grid-template-columns:1fr;gap:10px}
+  .stats{gap:28px}
+  nav{display:none}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">aiflee<span>.top</span></div>
+  <nav><a href="#arch">架构</a><a href="#sched">调度</a><a href="#batch">批处理</a><a href="#models">档位</a></nav>
+</div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <span class="eyebrow">async model harness</span>
+    <h1>前端可以换，<br>执行只有一处，<br>过程全部<em>留痕</em>。</h1>
+    <p class="lede">把对话端和执行端拆开。WorkBuddy、DSH 桌面、命令行都可以当入口，真正的执行只走 DSH 内核；每一次模型的选取、失败和升级，都写进只追加的日志里。</p>
+    <div class="stats">
+      <div class="stat"><b>7</b><i>RPC 方法</i></div>
+      <div class="stat"><b>4</b><i>失败类别</i></div>
+      <div class="stat"><b>0</b><i>自动降级</i></div>
+      <div class="stat"><b>1</b><i>真相来源</i></div>
+    </div>
+  </div>
+
+  <section>
+    <span class="tag">constraints</span>
+    <h2>三条不肯让步的约束</h2>
+    <p class="sub">这三条一旦松动，整套东西就退化成"看起来在跑"。</p>
+    <div class="grid3">
+      <div class="card"><h3>降级必须人工确认</h3><p>判定结果只有重试、问人、阻断三种。代码里没有"自动换低档"这一支，所以它不可能悄悄发生。</p></div>
+      <div class="card"><h3>验收命令说了算</h3><p>会话显示完成不算完成。只有验收命令退出码为 0 才算通过，没有验收就标为未验证，不升格为通过。</p></div>
+      <div class="card"><h3>外壳不读会话目录</h3><p>控制面只通过接口说话，不直接翻内核的会话文件。内核换版本时，外壳不用跟着改。</p></div>
+    </div>
+  </section>
+
+  <section id="arch">
+    <span class="tag">architecture</span>
+    <h2>五层，每层只做一件事</h2>
+    <p class="sub">从上到下，能替换的都在上面，不能替换的都在下面。</p>
+    <div class="layers">
+      <div class="layer"><div class="name">前端层<small>replaceable</small></div><div class="chips"><span class="chip">WorkBuddy 会话</span><span class="chip">DSH 桌面</span><span class="chip">CLI / 脚本</span></div></div>
+      <div class="layer"><div class="name">接入层<small>submit &amp; reconcile</small></div><div class="chips"><span class="chip">dsh_session.py · 七方法</span><span class="chip">wb-cli 入口</span></div></div>
+      <div class="layer core"><div class="name">执行内核<small>single executor</small></div><div class="chips"><span class="chip">RPC 127.0.0.1:17890</span><span class="chip">会话按 cwd 分组</span></div></div>
+      <div class="layer"><div class="name">控制面<small>wb-harness</small></div><div class="chips"><span class="chip">route</span><span class="chip">identity</span><span class="chip">annotate</span><span class="chip">memory</span><span class="chip">runlog</span></div></div>
+      <div class="layer"><div class="name">落盘<small>append-only</small></div><div class="chips"><span class="chip">ledger/events.jsonl</span><span class="chip">logs/harness/</span><span class="chip">receipts/</span></div></div>
+    </div>
+  </section>
+
+  <section id="sched">
+    <span class="tag">scheduling</span>
+    <h2>调度七段，闸门在派发之前</h2>
+    <p class="sub">先卡预算和并发，再选档，最后才领写域锁。顺序反了就会出现"跑起来才发现不该跑"。</p>
+    <div class="flow">
+      <div class="step"><b>01</b><strong>入队</strong><span>四件套齐才收</span></div>
+      <div class="step"><b>02</b><strong>配额闸</strong><span>预算 · 并发 · 档位</span></div>
+      <div class="step"><b>03</b><strong>选档</strong><span>健康探测 · 熔断</span></div>
+      <div class="step"><b>04</b><strong>领租约</strong><span>写域互斥</span></div>
+      <div class="step"><b>05</b><strong>派发</strong><span>DSH 会话执行</span></div>
+      <div class="step"><b>06</b><strong>判终态</strong><span>验收命令说了算</span></div>
+      <div class="step"><b>07</b><strong>回执</strong><span>标注真实模型</span></div>
+    </div>
+  </section>
+
+  <section id="batch">
+    <span class="tag">batching</span>
+    <h2>三个"同"才合并</h2>
+    <p class="sub">合并的只是派发动作，不是验收结论。任何一条失败，只有那一条走升级。</p>
+    <div class="grid3">
+      <div class="card"><h3>同角色</h3><p>规划、执行、审核三种上下文不能混。混一次，后面全是污染。</p></div>
+      <div class="card"><h3>同写域</h3><p>同一批必须能在一个会话里串行落地，否则合并等于制造冲突。</p></div>
+      <div class="card"><h3>同档位</h3><p>混档位会让回执里的模型标注失真，等于把审计线索切断。</p></div>
+    </div>
+  </section>
+
+  <section id="models">
+    <span class="tag">routing</span>
+    <h2>档位与备选</h2>
+    <p class="sub">主档不可用时，只走到"请你决定"，不自己往下掉。</p>
+    <table>
+      <thead><tr><th>角色</th><th>主档</th><th>备选一</th><th>备选二</th></tr></thead>
+      <tbody>
+        <tr><td>plan</td><td class="ok">GPT-6.1-Sol</td><td>GLM-5.3</td><td class="dim">待定</td></tr>
+        <tr><td>exec</td><td class="ok">DeepSeek V4.1 Flash</td><td>DeepSeek V4.1 Flash（Qoder / WorkBuddy）</td><td>DeepSeek 官方</td></tr>
+        <tr><td>review</td><td class="ok">Opus-5.5</td><td>Kimi-K3-Pro</td><td class="dim">待定</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="footer">
+    <p><span class="dot"></span>桥接在线 · 内核 pid 1920 · 档位健康度由日志回放得出</p>
+    <p>设计依据：ARC-019 内核化定稿 · ARC-020 回执与主动触达 · ARC-021 调度与批处理</p>
+  </div>
+</div>
+</body>
+</html>

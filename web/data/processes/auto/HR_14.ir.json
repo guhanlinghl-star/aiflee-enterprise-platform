@@ -1,0 +1,79 @@
+{
+ "id": "AUTO_HR_14",
+ "name": "OKR",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "hr"
+ ],
+ "objects": [
+  {
+   "id": "HR-14",
+   "name": "OKR",
+   "layer": "business",
+   "states": [
+    "active",
+    "scored"
+   ],
+   "fields": [
+    "objective_id",
+    "title",
+    "kr_count",
+    "progress"
+   ],
+   "transitions": [
+    {
+     "from": "active",
+     "to": "scored"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "HR-14",
+   "verb": "create",
+   "actor": "hr",
+   "title": "新建OKR",
+   "consumes": [
+    "objective_id",
+    "title",
+    "kr_count"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "HR-14",
+   "verb": "transition",
+   "actor": "hr",
+   "title": "OKR状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "OKR 状态必须在目录声明内：active/scored",
+   "check": "status IN ('active','scored')"
+  }
+ ]
+}

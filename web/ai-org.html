@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 原生组织 · 数字员工 · 替代方案</title><link rel="stylesheet" href="/enterprise.css">
+<style>
+.wrap2{max-width:1240px;margin:0 auto;padding:0 18px 40px}
+.layers{display:grid;gap:10px;margin-top:14px}
+.layer{border-radius:14px;padding:14px 18px;background:linear-gradient(90deg,#0e1c30,#152740);color:#dbe6f5;border:1px solid #24406a}
+.layer h3{margin:0;font-size:15px}.layer p{margin:4px 0 0;font-size:12px;color:#9fb2cc}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #f1f3f6}th{color:#6b7280;background:#fafbfc}
+.bar{height:8px;background:#eef2f7;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:#0a84ff}
+.chip{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#eef2f7;color:#5b6472;margin-right:4px}
+.chip.ok{background:#e8f8ef;color:#0f7a45}.chip.warn{background:#fff4e5;color:#a35d00}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:600 13px/1 inherit;background:#0a84ff;color:#fff;cursor:pointer}
+pre{font-size:11px;background:#0b1424;color:#cfe1f7;padding:12px;border-radius:10px;overflow:auto;max-height:260px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+</style></head><body>
+<header class="nav"><a class="brand" href="/enterprise"><span class="dot"></span>aiflee<em>.top</em></a>
+<nav class="nav-links"><a href="/company">示例公司</a><a href="/strategy">战略沙盘</a><a href="/talent">人才</a><a href="/ai-org" class="on">AI 组织</a></nav>
+<div class="nav-right"><span class="pill">28 类数字员工 · 276 实例</span></div></header>
+<div class="wrap2">
+<section class="hero" style="padding:24px 26px"><div class="eyebrow">AI 原生组织 · 数字员工 · 人员替代</div>
+<h1 style="font-size:clamp(22px,2.6vw,32px);margin:8px 0">把"岗位"拆成"动作"，再交给 Agent。</h1>
+<p style="max-width:72ch">四层组织：意图层（人）→ 编排层（Agent）→ 执行层（Agent+人）→ 保障层（人+Agent）。责任永远落在具名的人。</p></section>
+<div class="layers" id="layers"></div>
+<div class="grid2">
+  <section class="panel"><h2 style="font-size:13px;margin:0 0 8px">数字员工目录（按职能）</h2><table><thead><tr><th>职能</th><th>数字员工</th><th>自治</th><th>用途</th></tr></thead><tbody id="agents"></tbody></table></section>
+  <section class="panel"><h2 style="font-size:13px;margin:0 0 8px">人员替代方案</h2><div id="planTop"></div><table><thead><tr><th>岗位族</th><th>人数</th><th>自动化</th><th>释放 FTE</th><th>新增角色</th></tr></thead><tbody id="plan"></tbody></table>
+    <div style="font-size:11px;color:#6b7280;margin-top:8px" id="planSum"></div></section>
+</div>
+<section class="panel"><h2 style="font-size:13px;margin:0 0 8px">闭环演示：读日报 → 提风险 → 出月报草稿</h2>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="period" value="2026-11" style="border:1px solid var(--line);border-radius:8px;padding:8px;width:110px"><button class="btn" id="runRisks">① 读日报提风险</button><button class="btn" id="runMonthly">② 生成月报草稿</button></div>
+  <pre id="loop">尚未运行</pre>
+</section>
+</div><script src="/ai-org.js"></script></body></html>

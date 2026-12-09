@@ -1,0 +1,80 @@
+{
+ "id": "AUTO_CO_10",
+ "name": "内部结算",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "CO-10",
+   "name": "内部结算",
+   "layer": "business",
+   "states": [
+    "draft",
+    "posted"
+   ],
+   "fields": [
+    "period",
+    "from_cc",
+    "to_cc",
+    "amount",
+    "basis"
+   ],
+   "transitions": [
+    {
+     "from": "draft",
+     "to": "posted"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "CO-10",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建内部结算",
+   "consumes": [
+    "period",
+    "from_cc",
+    "to_cc"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "CO-10",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "内部结算状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "内部结算 状态必须在目录声明内：draft/posted",
+   "check": "status IN ('draft','posted')"
+  }
+ ]
+}

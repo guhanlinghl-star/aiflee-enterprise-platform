@@ -1,0 +1,13 @@
+/* scroll-hint.js 的样式：提示条浮在容器右下角，滑动后淡出 */
+.sh-wrap{position:relative}
+.sh-chip{
+  position:absolute;right:10px;bottom:10px;z-index:5;
+  font-size:11px;line-height:1;letter-spacing:.02em;
+  padding:6px 10px;border-radius:999px;
+  background:rgba(15,23,42,.78);color:#fff;
+  box-shadow:0 4px 14px rgba(15,23,42,.18);
+  pointer-events:none;opacity:1;transition:opacity .28s ease;
+  backdrop-filter:blur(6px);
+}
+.sh-wrap.sh-used .sh-chip{opacity:0}
+@media print{.sh-chip{display:none!important}}

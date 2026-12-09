@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>财务报表 · aiflee.top</title><link rel="stylesheet" href="/enterprise.css">
+<style>
+.s-hero{background:linear-gradient(135deg,#101a2b,#1b2b46);color:#fff;border-radius:26px;padding:32px 36px}
+.s-hero h1{font-size:clamp(26px,3.4vw,42px);letter-spacing:-.04em;margin:8px 0}
+.s-hero p{color:#c7d2e3;max-width:780px;margin:0}
+.kpi{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.kpi div{min-width:130px;padding:10px 12px;border:1px solid rgba(255,255,255,.15);border-radius:12px;background:rgba(255,255,255,.05)}
+.kpi b{display:block;font-size:19px}.kpi span{font-size:11px;color:#93a4bd}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}
+.p{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.p h2{font-size:14px;margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #f0f2f5}
+th{color:#6b7280;background:#fafbfc}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:#0f7a45;font-weight:600}.bad{color:#b4234a;font-weight:600}
+@media(max-width:900px){.g2{grid-template-columns:1fr}}
+</style></head><body>
+<header class="nav"><a class="brand" href="/enterprise"><span class="dot"></span>aiflee<em>.top</em></a>
+<nav class="nav-links"><a href="/enterprise">企业门户</a><a href="/operations">运营闭环</a><a href="/statements" class="on">财务报表</a><a href="/datasets">数据契约</a></nav>
+<div class="nav-right"><span class="pill">合成数据</span></div></header>
+<main class="wrap">
+<section class="s-hero">
+<div class="eyebrow">整套账务 · 合成数据</div>
+<h1>资产负债表、利润表、<br>现金流量表，三张一起平。</h1>
+<p>账务从凭证出发，不自动平衡就不让关账；报表从科目余额汇总，三张表恒等式必须同时成立。</p>
+<div class="kpi" id="s-kpi"></div>
+</section>
+<div class="g2">
+<section class="p"><h2>试算平衡</h2><div id="s-tb" style="font-size:12px;margin-bottom:8px"></div><table><thead><tr><th>科目</th><th>名称</th><th class="n">借方</th><th class="n">贷方</th></tr></thead><tbody id="s-tb-body"></tbody></table></section>
+<section class="p"><h2>资产负债表</h2><table><thead><tr><th>科目</th><th>名称</th><th class="n">金额</th></tr></thead><tbody id="s-bs-body"></tbody></table><div id="s-bs-sum" style="font-size:12px;margin-top:8px"></div></section>
+</div>
+<div class="g2">
+<section class="p"><h2>利润表</h2><table><tbody id="s-pl-body"></tbody></table></section>
+<section class="p"><h2>现金流量（间接法）与账龄</h2><table><tbody id="s-cf-body"></tbody></table><div id="s-ag" style="font-size:12px;margin-top:10px"></div></section>
+</div>
+<section class="p" style="margin-top:14px"><h2>三引擎一致性</h2><div id="s-eng" style="font-size:12px;margin-bottom:8px"></div><table><thead><tr><th>引擎</th><th>角色</th><th>版本</th><th class="n">借方合计</th><th>结果</th></tr></thead><tbody id="s-eng-body"></tbody></table></section>
+</main>
+<script src="/statements.js"></script></body></html>

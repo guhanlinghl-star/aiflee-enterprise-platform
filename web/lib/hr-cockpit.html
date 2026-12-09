@@ -1,0 +1,30 @@
+<section id="cockpit" class="module mod-cockpit" data-module="cockpit" aria-labelledby="hcTitle">
+  <div class="wrap">
+    <div class="hc-intro"><div><p class="eyebrow">PEOPLE INTELLIGENCE / 人力资源驾驶舱</p><h2 id="hcTitle">把人才视角，放进经营决策。</h2><p>规模、效率、供给、保留与梯队，一屏连接组织健康与业务增长。</p></div><span class="hc-intro-mark">战略人力 · 经营分析<br><b>HR EXECUTIVE COCKPIT</b></span></div>
+    <div class="hc-shell" id="hcShell">
+      <header class="hc-top"><div class="hc-brand"><i class="hc-live-dot" aria-hidden="true"></i><b>集团人力经营总览</b><span>2026.10.31 · 固定演示快照</span></div><div class="hc-controls"><span class="hc-badge">结构化模拟数据 · 非真实台账</span></div></header>
+      <div class="hc-filter-bar"><div><span class="hc-filter-label">业务视角</span><div id="hcBuFilter" class="hc-chips" role="group" aria-label="筛选业务单元"></div></div><span class="hc-filter-hint">点击业务标签、气泡或技能列，联动全局分析</span></div>
+      <div class="hc-section-line"><h3>01 / 经营关键指标</h3><span>点击指标查看定义与决策边界</span></div>
+      <div class="hc-kpis" id="hcKpis" aria-live="polite"></div>
+      <div class="hc-grid">
+        <section class="hc-panel s7"><div class="hc-panel-head"><h3>业务人效 × 人力成本</h3><span>气泡面积 ≈ 人员规模 · 点击业务筛选</span></div><div id="hcScatter" class="hc-chart-host hc-wide-chart"></div><p class="hc-panel-foot">规模不等于效率。人均营收、成本率需结合业务模式比较；职能单元不单独对标营收。</p></section>
+        <section class="hc-panel s5 hc-alert-panel"><div class="hc-panel-head"><h3>经营风险与行动建议</h3><span id="hcAlertCount" class="hc-tag"></span></div><ul id="hcAlerts" class="hc-alerts" aria-label="人力经营预警"></ul><p class="hc-panel-foot">规则触发的是待核验信号，不是个人离职预测，也不是自动人事决策。</p></section>
+        <section class="hc-panel s8"><div class="hc-panel-head"><h3>近 12 个月人才流动与供给</h3><span>2025.11—2026.10 · 不同量纲独立刻度</span></div><div id="hcFlow" class="hc-chart-host hc-wide-chart"></div></section>
+        <section class="hc-panel s4"><div class="hc-panel-head"><h3>组织健康六维诊断</h3><span>模拟评分 / 100 分制</span></div><div id="hcRadar" class="hc-chart-host"></div></section>
+        <section class="hc-panel s4"><div class="hc-panel-head"><h3>职级结构与人才梯形</h3><span>在册人员 · P4—P9+</span></div><div id="hcLevels" class="hc-chart-host"></div></section>
+        <section class="hc-panel s4"><div class="hc-panel-head"><h3>招聘漏斗与转化</h3><span>已完成批次 · 实际人数</span></div><div id="hcFunnel" class="hc-chart-host"></div></section>
+        <section class="hc-panel s4"><div class="hc-panel-head"><h3>人力预算执行</h3><span>全年预计 / 全年预算 · 同口径</span></div><div id="hcBudget" class="hc-chart-host"></div></section>
+        <section class="hc-panel s8"><div class="hc-panel-head"><h3>战略技能供给矩阵</h3><span>业务单元 × 关键技能族 · 覆盖率</span></div><div id="hcHeat" class="hc-chart-host hc-wide-chart"></div></section>
+        <section class="hc-panel s4"><div class="hc-panel-head"><h3>人才九宫格</h3><span>绩效 × 潜力 · 模拟盘点分布</span></div><div id="hcNine" class="hc-chart-host"></div></section>
+        <section class="hc-panel s4"><div class="hc-panel-head"><h3>人力成本结构</h3><span>亿元 · Q1—Q3 实际 / Q4 预测</span></div><div id="hcCost" class="hc-chart-host"></div></section>
+        <section class="hc-panel s4"><div class="hc-panel-head"><h3>关键岗位继任准备度</h3><span>至少一位继任者 / 关键岗</span></div><div id="hcSuccession" class="hc-chart-host"></div></section>
+        <section class="hc-panel s4"><div class="hc-panel-head"><h3>司龄分层与主动流失</h3><span>离职人数 / 同期平均人数</span></div><div id="hcTenure" class="hc-chart-host"></div></section>
+        <section class="hc-panel s12"><div class="hc-panel-head"><h3>区域人才布局</h3><span>区域结构 · 业务布局与人才配置</span></div><div id="hcRegions" class="hc-chart-host hc-wide-chart"></div></section>
+      </div>
+      <details class="hc-method" open><summary>指标口径与模拟数据边界</summary><p id="hcNote" class="hc-note"></p></details>
+      <footer class="hc-cockpit-footer"><span>PEOPLE → ORGANIZATION → BUSINESS</span><span>由人力视角发现问题，由证据与业务共同确认。</span></footer>
+    </div>
+    <dialog id="hcDetail" class="hc-detail" aria-labelledby="hcDetailTitle"><div class="hc-detail-head"><div><p>指标穿透 / 经营分析</p><h3 id="hcDetailTitle">指标详情</h3></div><button type="button" id="hcDetailClose" aria-label="关闭指标详情">×</button></div><div id="hcDetailBody" class="hc-detail-body"></div></dialog>
+  </div>
+</section>
+

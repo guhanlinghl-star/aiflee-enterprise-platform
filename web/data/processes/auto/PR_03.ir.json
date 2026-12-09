@@ -1,0 +1,88 @@
+{
+ "id": "AUTO_PR_03",
+ "name": "奖金",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "PR-03",
+   "name": "奖金",
+   "layer": "business",
+   "states": [
+    "calculated",
+    "approved",
+    "paid"
+   ],
+   "fields": [
+    "period",
+    "employee",
+    "amount",
+    "type"
+   ],
+   "transitions": [
+    {
+     "from": "calculated",
+     "to": "approved"
+    },
+    {
+     "from": "calculated",
+     "to": "paid"
+    },
+    {
+     "from": "approved",
+     "to": "paid"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "PR-03",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建奖金",
+   "consumes": [
+    "period",
+    "employee",
+    "amount"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "PR-03",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "奖金状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "奖金 状态必须在目录声明内：calculated/approved/paid",
+   "check": "status IN ('calculated','approved','paid')"
+  }
+ ]
+}

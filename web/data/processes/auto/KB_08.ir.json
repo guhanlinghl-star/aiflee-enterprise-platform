@@ -1,0 +1,102 @@
+{
+ "id": "AUTO_KB_08",
+ "name": "ETL 任务",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "platform"
+ ],
+ "objects": [
+  {
+   "id": "KB-08",
+   "name": "ETL 任务",
+   "layer": "business",
+   "states": [
+    "scheduled",
+    "running",
+    "ok",
+    "failed"
+   ],
+   "fields": [
+    "task_id",
+    "dataset",
+    "cron",
+    "last_run",
+    "rows"
+   ],
+   "transitions": [
+    {
+     "from": "scheduled",
+     "to": "running"
+    },
+    {
+     "from": "scheduled",
+     "to": "ok"
+    },
+    {
+     "from": "scheduled",
+     "to": "failed"
+    },
+    {
+     "from": "running",
+     "to": "ok"
+    },
+    {
+     "from": "running",
+     "to": "failed"
+    },
+    {
+     "from": "ok",
+     "to": "failed"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "KB-08",
+   "verb": "create",
+   "actor": "platform",
+   "title": "新建ETL 任务",
+   "consumes": [
+    "task_id",
+    "dataset",
+    "cron"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "KB-08",
+   "verb": "transition",
+   "actor": "platform",
+   "title": "ETL 任务状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "ETL 任务 状态必须在目录声明内：scheduled/running/ok/failed",
+   "check": "status IN ('scheduled','running','ok','failed')"
+  }
+ ]
+}

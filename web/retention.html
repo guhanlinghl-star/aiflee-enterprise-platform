@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20 年保留与归档 · aiflee.top</title>
+<link rel="stylesheet" href="/enterprise.css">
+<style>
+.rt-hero{background:linear-gradient(135deg,#0b1424,#14233d);color:#fff;border-radius:28px;padding:36px 40px;position:relative;overflow:hidden}
+.rt-hero:after{content:"";position:absolute;right:-80px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(10,132,255,.3),transparent 65%)}
+.rt-hero h1{font-size:clamp(30px,4vw,50px);letter-spacing:-.04em;margin:10px 0 8px}
+.rt-hero p{color:#c7d2e3;max-width:800px;margin:0}
+.rt-hero .mod-metrics{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.mod-metrics div{min-width:120px;padding:10px 12px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.05)}
+.mod-metrics b{display:block;font-size:22px}.mod-metrics span{font-size:11px;color:#93a4bd}
+.panel2{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:16px}
+.panel2 h2{font-size:16px;margin:0 0 12px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #f0f2f5}
+th{color:#6b7280;background:#fafbfc}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:10px 0}
+.bar div{height:100%}
+.tier-label{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:#6b7280;margin-top:6px}
+.save{display:inline-block;padding:6px 12px;border-radius:999px;background:#e8f8ef;color:#0f7a45;font-weight:600;font-size:12px}
+.warn{background:#fff7e0;border:1px solid #fde68a;color:#a16207;border-radius:10px;padding:10px 12px;font-size:12px;margin-top:10px}
+@media(max-width:900px){.rt-hero{padding:26px 20px}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/enterprise"><span class="dot"></span>aiflee<em>.top</em></a>
+  <nav class="nav-links"><a href="/enterprise">企业门户</a><a href="/storage">存储分层</a><a href="/retention" class="on">20 年保留</a></nav>
+  <div class="nav-right"><span class="pill">演示数据</span><a class="quiet" href="/api/logout">退出</a></div>
+</header>
+<main class="wrap">
+  <a class="back" href="/enterprise" style="font-size:12px;color:#6b7280;display:inline-block;margin-bottom:14px">← 返回企业门户</a>
+  <section class="rt-hero">
+    <div class="eyebrow">20 年保留</div>
+    <h1>数据不删，<br>成本要降。</h1>
+    <p>明细保留 20 年、每年只把汇总变成 BI 指标；1–5 年放对象存储，5 年以上进本地硬盘与离线副本。下面是按 100TB 总体积的成本场景。</p>
+    <div class="mod-metrics">
+      <div><b id="rt-month">—</b><span>月成本（元）</span></div>
+      <div><b id="rt-year">—</b><span>年成本（元）</span></div>
+      <div><b id="rt-save">—</b><span>相比全热层节省</span></div>
+    </div>
+  </section>
+
+  <section class="panel2">
+    <h2>分层成本结构</h2>
+    <div class="bar" id="rt-bar"></div>
+    <div class="tier-label" id="rt-legend"></div>
+    <table><thead><tr><th>层</th><th>时间窗</th><th>介质</th><th>在线</th><th>恢复</th><th>体积</th><th>月成本</th></tr></thead>
+      <tbody id="rt-tiers"></tbody></table>
+    <div class="warn">单价为方案假设，采购前必须替换为客户真实报价；体积按层份额估算，真实容量以容量问卷为准。1 份异地副本是硬要求。</div>
+  </section>
+
+  <section class="panel2">
+    <h2>数据集保留与介质</h2>
+    <table><thead><tr><th>数据集</th><th>层</th><th>保留</th><th>处置</th><th>介质</th><th>对象锁</th><th>恢复 SLA</th></tr></thead>
+      <tbody id="rt-datasets"></tbody></table>
+  </section>
+</main>
+<script src="/retention.js"></script>
+</body>
+</html>

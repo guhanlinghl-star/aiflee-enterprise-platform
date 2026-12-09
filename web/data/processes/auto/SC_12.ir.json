@@ -1,0 +1,81 @@
+{
+ "id": "AUTO_SC_12",
+ "name": "库存流水",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "supply"
+ ],
+ "objects": [
+  {
+   "id": "SC-12",
+   "name": "库存流水",
+   "layer": "business",
+   "states": [
+    "recorded",
+    "archived"
+   ],
+   "fields": [
+    "txn_id",
+    "item",
+    "warehouse",
+    "direction",
+    "qty",
+    "cost"
+   ],
+   "transitions": [
+    {
+     "from": "recorded",
+     "to": "archived"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "SC-12",
+   "verb": "create",
+   "actor": "supply",
+   "title": "新建库存流水",
+   "consumes": [
+    "txn_id",
+    "item",
+    "warehouse"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "SC-12",
+   "verb": "transition",
+   "actor": "supply",
+   "title": "库存流水状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "库存流水 状态必须在目录声明内：recorded/archived",
+   "check": "status IN ('recorded','archived')"
+  }
+ ]
+}

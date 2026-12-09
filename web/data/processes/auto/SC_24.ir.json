@@ -1,0 +1,89 @@
+{
+ "id": "AUTO_SC_24",
+ "name": "委外加工",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "supply"
+ ],
+ "objects": [
+  {
+   "id": "SC-24",
+   "name": "委外加工",
+   "layer": "business",
+   "states": [
+    "issued",
+    "received",
+    "settled"
+   ],
+   "fields": [
+    "os_id",
+    "supplier",
+    "item",
+    "qty",
+    "cost"
+   ],
+   "transitions": [
+    {
+     "from": "issued",
+     "to": "received"
+    },
+    {
+     "from": "issued",
+     "to": "settled"
+    },
+    {
+     "from": "received",
+     "to": "settled"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "SC-24",
+   "verb": "create",
+   "actor": "supply",
+   "title": "新建委外加工",
+   "consumes": [
+    "os_id",
+    "supplier",
+    "item"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "SC-24",
+   "verb": "transition",
+   "actor": "supply",
+   "title": "委外加工状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "委外加工 状态必须在目录声明内：issued/received/settled",
+   "check": "status IN ('issued','received','settled')"
+  }
+ ]
+}

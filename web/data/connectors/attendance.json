@@ -1,0 +1,43 @@
+{
+  "connector": "attendance",
+  "version": "1.0.0",
+  "baseUrl": "http://127.0.0.1:8799",
+  "auth": {
+    "type": "apiKey",
+    "header": "x-api-key",
+    "secretRef": "ATTENDANCE_API_KEY"
+  },
+  "objects": {
+    "LeaveBalance": {
+      "read": {
+        "path": "/v1/leave/balances/{id}",
+        "method": "GET"
+      },
+      "idField": "id"
+    }
+  },
+  "actions": {
+    "leave.sync": {
+      "path": "/v1/leave/sync",
+      "method": "POST",
+      "idempotency": "header:X-Idempotency-Key",
+      "input": {
+        "leave_id": "string",
+        "days": "number"
+      },
+      "output": {
+        "receipt": "string"
+      }
+    }
+  },
+  "tests": {
+    "contract": [
+      "sync leave idempotent twice",
+      "reject missing key"
+    ]
+  },
+  "rateLimit": {
+    "qps": 5,
+    "burst": 10
+  }
+}

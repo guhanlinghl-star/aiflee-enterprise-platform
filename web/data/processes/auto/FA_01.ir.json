@@ -1,0 +1,102 @@
+{
+ "id": "AUTO_FA_01",
+ "name": "资产卡片",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "FA-01",
+   "name": "资产卡片",
+   "layer": "business",
+   "states": [
+    "in_stock",
+    "assigned",
+    "retired",
+    "disposed"
+   ],
+   "fields": [
+    "asset_id",
+    "name",
+    "category",
+    "original_net",
+    "book_value"
+   ],
+   "transitions": [
+    {
+     "from": "in_stock",
+     "to": "assigned"
+    },
+    {
+     "from": "in_stock",
+     "to": "retired"
+    },
+    {
+     "from": "in_stock",
+     "to": "disposed"
+    },
+    {
+     "from": "assigned",
+     "to": "retired"
+    },
+    {
+     "from": "assigned",
+     "to": "disposed"
+    },
+    {
+     "from": "retired",
+     "to": "disposed"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "FA-01",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建资产卡片",
+   "consumes": [
+    "asset_id",
+    "name",
+    "category"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "event_sourced",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "FA-01",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "资产卡片状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "event_sourced",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "资产卡片 状态必须在目录声明内：in_stock/assigned/retired/disposed",
+   "check": "status IN ('in_stock','assigned','retired','disposed')"
+  }
+ ]
+}

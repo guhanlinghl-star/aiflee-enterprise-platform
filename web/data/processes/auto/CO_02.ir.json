@@ -1,0 +1,79 @@
+{
+ "id": "AUTO_CO_02",
+ "name": "预算",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "CO-02",
+   "name": "预算",
+   "layer": "business",
+   "states": [
+    "open",
+    "closed"
+   ],
+   "fields": [
+    "budget_code",
+    "year",
+    "amount",
+    "used"
+   ],
+   "transitions": [
+    {
+     "from": "open",
+     "to": "closed"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "CO-02",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建预算",
+   "consumes": [
+    "budget_code",
+    "year",
+    "amount"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "CO-02",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "预算状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "预算 状态必须在目录声明内：open/closed",
+   "check": "status IN ('open','closed')"
+  }
+ ]
+}

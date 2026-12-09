@@ -1,0 +1,103 @@
+{
+ "id": "AUTO_PR_02",
+ "name": "薪酬明细",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "PR-02",
+   "name": "薪酬明细",
+   "layer": "business",
+   "states": [
+    "calculated",
+    "approved",
+    "paid",
+    "archived"
+   ],
+   "fields": [
+    "run_id",
+    "employee",
+    "gross",
+    "si",
+    "tax",
+    "net"
+   ],
+   "transitions": [
+    {
+     "from": "calculated",
+     "to": "approved"
+    },
+    {
+     "from": "calculated",
+     "to": "paid"
+    },
+    {
+     "from": "calculated",
+     "to": "archived"
+    },
+    {
+     "from": "approved",
+     "to": "paid"
+    },
+    {
+     "from": "approved",
+     "to": "archived"
+    },
+    {
+     "from": "paid",
+     "to": "archived"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "PR-02",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建薪酬明细",
+   "consumes": [
+    "run_id",
+    "employee",
+    "gross"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "PR-02",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "薪酬明细状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "薪酬明细 状态必须在目录声明内：calculated/approved/paid/archived",
+   "check": "status IN ('calculated','approved','paid','archived')"
+  }
+ ]
+}

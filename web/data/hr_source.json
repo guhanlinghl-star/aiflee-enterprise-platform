@@ -1,0 +1,3921 @@
+{
+ "meta": {
+  "company": "某互联网科技",
+  "headcount": 3000,
+  "asOf": "2026-10-31",
+  "seed": 20261109,
+  "generator": "web/build/gen-source.mjs"
+ },
+ "depts": [
+  {
+   "code": "RD",
+   "name": "研发体系",
+   "head": 1180,
+   "targetAttrition": 0.213,
+   "revenue": 0
+  },
+  {
+   "code": "ALG",
+   "name": "算法平台部",
+   "head": 212,
+   "targetAttrition": 0.159,
+   "revenue": 0
+  },
+  {
+   "code": "PRD",
+   "name": "产品设计部",
+   "head": 186,
+   "targetAttrition": 0.107,
+   "revenue": 0
+  },
+  {
+   "code": "BIZ",
+   "name": "商业业务部",
+   "head": 640,
+   "targetAttrition": 0.104,
+   "revenue": 4250000000
+  },
+  {
+   "code": "OPS",
+   "name": "运营与职能",
+   "head": 582,
+   "targetAttrition": 0.076,
+   "revenue": 0
+  },
+  {
+   "code": "CHN",
+   "name": "渠道业务部",
+   "head": 200,
+   "targetAttrition": 0.115,
+   "revenue": 304000000
+  }
+ ],
+ "platformRevenue": 1030000000,
+ "headcount": [
+  {
+   "period": "2025-11",
+   "dept": "RD",
+   "hc": 1183,
+   "exits": 16,
+   "hires": 19
+  },
+  {
+   "period": "2025-12",
+   "dept": "RD",
+   "hc": 1177,
+   "exits": 23,
+   "hires": 22
+  },
+  {
+   "period": "2026-01",
+   "dept": "RD",
+   "hc": 1183,
+   "exits": 20,
+   "hires": 19
+  },
+  {
+   "period": "2026-02",
+   "dept": "RD",
+   "hc": 1180,
+   "exits": 23,
+   "hires": 25
+  },
+  {
+   "period": "2026-03",
+   "dept": "RD",
+   "hc": 1181,
+   "exits": 23,
+   "hires": 25
+  },
+  {
+   "period": "2026-04",
+   "dept": "RD",
+   "hc": 1177,
+   "exits": 17,
+   "hires": 18
+  },
+  {
+   "period": "2026-05",
+   "dept": "RD",
+   "hc": 1177,
+   "exits": 20,
+   "hires": 23
+  },
+  {
+   "period": "2026-06",
+   "dept": "RD",
+   "hc": 1179,
+   "exits": 35,
+   "hires": 35
+  },
+  {
+   "period": "2026-07",
+   "dept": "RD",
+   "hc": 1183,
+   "exits": 12,
+   "hires": 12
+  },
+  {
+   "period": "2026-08",
+   "dept": "RD",
+   "hc": 1180,
+   "exits": 24,
+   "hires": 25
+  },
+  {
+   "period": "2026-09",
+   "dept": "RD",
+   "hc": 1180,
+   "exits": 25,
+   "hires": 26
+  },
+  {
+   "period": "2026-10",
+   "dept": "RD",
+   "hc": 1179,
+   "exits": 13,
+   "hires": 16
+  },
+  {
+   "period": "2025-11",
+   "dept": "ALG",
+   "hc": 213,
+   "exits": 3,
+   "hires": 3
+  },
+  {
+   "period": "2025-12",
+   "dept": "ALG",
+   "hc": 215,
+   "exits": 2,
+   "hires": 1
+  },
+  {
+   "period": "2026-01",
+   "dept": "ALG",
+   "hc": 210,
+   "exits": 0,
+   "hires": -1
+  },
+  {
+   "period": "2026-02",
+   "dept": "ALG",
+   "hc": 212,
+   "exits": 5,
+   "hires": 4
+  },
+  {
+   "period": "2026-03",
+   "dept": "ALG",
+   "hc": 214,
+   "exits": 3,
+   "hires": 4
+  },
+  {
+   "period": "2026-04",
+   "dept": "ALG",
+   "hc": 212,
+   "exits": 4,
+   "hires": 7
+  },
+  {
+   "period": "2026-05",
+   "dept": "ALG",
+   "hc": 214,
+   "exits": 3,
+   "hires": 4
+  },
+  {
+   "period": "2026-06",
+   "dept": "ALG",
+   "hc": 214,
+   "exits": 4,
+   "hires": 4
+  },
+  {
+   "period": "2026-07",
+   "dept": "ALG",
+   "hc": 210,
+   "exits": 4,
+   "hires": 7
+  },
+  {
+   "period": "2026-08",
+   "dept": "ALG",
+   "hc": 209,
+   "exits": 1,
+   "hires": -1
+  },
+  {
+   "period": "2026-09",
+   "dept": "ALG",
+   "hc": 212,
+   "exits": 3,
+   "hires": 5
+  },
+  {
+   "period": "2026-10",
+   "dept": "ALG",
+   "hc": 212,
+   "exits": 2,
+   "hires": 3
+  },
+  {
+   "period": "2025-11",
+   "dept": "PRD",
+   "hc": 188,
+   "exits": 4,
+   "hires": 6
+  },
+  {
+   "period": "2025-12",
+   "dept": "PRD",
+   "hc": 183,
+   "exits": 1,
+   "hires": 4
+  },
+  {
+   "period": "2026-01",
+   "dept": "PRD",
+   "hc": 186,
+   "exits": 0,
+   "hires": -1
+  },
+  {
+   "period": "2026-02",
+   "dept": "PRD",
+   "hc": 187,
+   "exits": 5,
+   "hires": 8
+  },
+  {
+   "period": "2026-03",
+   "dept": "PRD",
+   "hc": 185,
+   "exits": 2,
+   "hires": 3
+  },
+  {
+   "period": "2026-04",
+   "dept": "PRD",
+   "hc": 183,
+   "exits": 0,
+   "hires": 0
+  },
+  {
+   "period": "2026-05",
+   "dept": "PRD",
+   "hc": 184,
+   "exits": 2,
+   "hires": 2
+  },
+  {
+   "period": "2026-06",
+   "dept": "PRD",
+   "hc": 189,
+   "exits": 0,
+   "hires": 1
+  },
+  {
+   "period": "2026-07",
+   "dept": "PRD",
+   "hc": 184,
+   "exits": 3,
+   "hires": 3
+  },
+  {
+   "period": "2026-08",
+   "dept": "PRD",
+   "hc": 184,
+   "exits": 1,
+   "hires": 4
+  },
+  {
+   "period": "2026-09",
+   "dept": "PRD",
+   "hc": 186,
+   "exits": 1,
+   "hires": 3
+  },
+  {
+   "period": "2026-10",
+   "dept": "PRD",
+   "hc": 183,
+   "exits": 1,
+   "hires": 2
+  },
+  {
+   "period": "2025-11",
+   "dept": "BIZ",
+   "hc": 638,
+   "exits": 7,
+   "hires": 6
+  },
+  {
+   "period": "2025-12",
+   "dept": "BIZ",
+   "hc": 642,
+   "exits": 6,
+   "hires": 6
+  },
+  {
+   "period": "2026-01",
+   "dept": "BIZ",
+   "hc": 640,
+   "exits": 5,
+   "hires": 3
+  },
+  {
+   "period": "2026-02",
+   "dept": "BIZ",
+   "hc": 639,
+   "exits": 6,
+   "hires": 9
+  },
+  {
+   "period": "2026-03",
+   "dept": "BIZ",
+   "hc": 642,
+   "exits": 4,
+   "hires": 4
+  },
+  {
+   "period": "2026-04",
+   "dept": "BIZ",
+   "hc": 639,
+   "exits": 6,
+   "hires": 6
+  },
+  {
+   "period": "2026-05",
+   "dept": "BIZ",
+   "hc": 641,
+   "exits": 6,
+   "hires": 6
+  },
+  {
+   "period": "2026-06",
+   "dept": "BIZ",
+   "hc": 641,
+   "exits": 3,
+   "hires": 2
+  },
+  {
+   "period": "2026-07",
+   "dept": "BIZ",
+   "hc": 638,
+   "exits": 8,
+   "hires": 6
+  },
+  {
+   "period": "2026-08",
+   "dept": "BIZ",
+   "hc": 642,
+   "exits": 6,
+   "hires": 9
+  },
+  {
+   "period": "2026-09",
+   "dept": "BIZ",
+   "hc": 638,
+   "exits": 2,
+   "hires": 3
+  },
+  {
+   "period": "2026-10",
+   "dept": "BIZ",
+   "hc": 637,
+   "exits": 8,
+   "hires": 11
+  },
+  {
+   "period": "2025-11",
+   "dept": "OPS",
+   "hc": 583,
+   "exits": 7,
+   "hires": 10
+  },
+  {
+   "period": "2025-12",
+   "dept": "OPS",
+   "hc": 582,
+   "exits": 7,
+   "hires": 8
+  },
+  {
+   "period": "2026-01",
+   "dept": "OPS",
+   "hc": 583,
+   "exits": 3,
+   "hires": 3
+  },
+  {
+   "period": "2026-02",
+   "dept": "OPS",
+   "hc": 580,
+   "exits": 2,
+   "hires": 1
+  },
+  {
+   "period": "2026-03",
+   "dept": "OPS",
+   "hc": 581,
+   "exits": 3,
+   "hires": 6
+  },
+  {
+   "period": "2026-04",
+   "dept": "OPS",
+   "hc": 581,
+   "exits": 4,
+   "hires": 5
+  },
+  {
+   "period": "2026-05",
+   "dept": "OPS",
+   "hc": 580,
+   "exits": 6,
+   "hires": 7
+  },
+  {
+   "period": "2026-06",
+   "dept": "OPS",
+   "hc": 579,
+   "exits": 3,
+   "hires": 1
+  },
+  {
+   "period": "2026-07",
+   "dept": "OPS",
+   "hc": 580,
+   "exits": 3,
+   "hires": 1
+  },
+  {
+   "period": "2026-08",
+   "dept": "OPS",
+   "hc": 583,
+   "exits": 2,
+   "hires": 5
+  },
+  {
+   "period": "2026-09",
+   "dept": "OPS",
+   "hc": 582,
+   "exits": 2,
+   "hires": 3
+  },
+  {
+   "period": "2026-10",
+   "dept": "OPS",
+   "hc": 583,
+   "exits": 2,
+   "hires": 0
+  },
+  {
+   "period": "2025-11",
+   "dept": "CHN",
+   "hc": 202,
+   "exits": 3,
+   "hires": 4
+  },
+  {
+   "period": "2025-12",
+   "dept": "CHN",
+   "hc": 199,
+   "exits": 0,
+   "hires": 1
+  },
+  {
+   "period": "2026-01",
+   "dept": "CHN",
+   "hc": 198,
+   "exits": 1,
+   "hires": 1
+  },
+  {
+   "period": "2026-02",
+   "dept": "CHN",
+   "hc": 202,
+   "exits": 3,
+   "hires": 5
+  },
+  {
+   "period": "2026-03",
+   "dept": "CHN",
+   "hc": 198,
+   "exits": 3,
+   "hires": 1
+  },
+  {
+   "period": "2026-04",
+   "dept": "CHN",
+   "hc": 202,
+   "exits": 3,
+   "hires": 6
+  },
+  {
+   "period": "2026-05",
+   "dept": "CHN",
+   "hc": 201,
+   "exits": 3,
+   "hires": 2
+  },
+  {
+   "period": "2026-06",
+   "dept": "CHN",
+   "hc": 201,
+   "exits": 1,
+   "hires": 2
+  },
+  {
+   "period": "2026-07",
+   "dept": "CHN",
+   "hc": 200,
+   "exits": 2,
+   "hires": 1
+  },
+  {
+   "period": "2026-08",
+   "dept": "CHN",
+   "hc": 200,
+   "exits": 3,
+   "hires": 4
+  },
+  {
+   "period": "2026-09",
+   "dept": "CHN",
+   "hc": 197,
+   "exits": 1,
+   "hires": 4
+  },
+  {
+   "period": "2026-10",
+   "dept": "CHN",
+   "hc": 200,
+   "exits": 0,
+   "hires": 1
+  }
+ ],
+ "exits": [
+  {
+   "empId": "E100000",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 2.6,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100001",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 1.8,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100002",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 1.1,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100003",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.5,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100004",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 2,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100005",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 2.1,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100006",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 1.5,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100007",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 1.9,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100008",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 2.3,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100009",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.8,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100010",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.1,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100011",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 2.2,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100012",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.8,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100013",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 2.8,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100014",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 2.9,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100015",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 2.5,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100016",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 1.6,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100017",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.1,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100018",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2.8,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100019",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.6,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100020",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2.5,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100021",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.8,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100022",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.6,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100023",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.6,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100024",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2.1,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100025",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 1.3,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100026",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.4,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100027",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.7,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100028",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.8,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100029",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 2,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100030",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 1.5,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100031",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.1,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100032",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.4,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100033",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100034",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 2.5,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100035",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.4,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100036",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 2.6,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100037",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 1.5,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100038",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 2.6,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100039",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 2.1,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100040",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 2.6,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100041",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 2.1,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100042",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 2.8,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100043",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.8,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100044",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 2,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100045",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.1,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100046",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.6,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100047",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 2.3,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100048",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 2.5,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100049",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2.1,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100050",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2.4,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100051",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.5,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100052",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 2.4,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100053",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.6,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100054",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.1,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100055",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 1,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100056",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 2.1,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100057",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.3,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100058",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 2.6,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100059",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.8,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100060",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 1.6,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100061",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.7,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100062",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 2,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100063",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 2.6,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100064",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.4,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100065",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.3,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100066",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 1.3,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100067",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2.7,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100068",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 1.2,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100069",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.3,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100070",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100071",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 2.8,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100072",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100073",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 2.7,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100074",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 2.3,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100075",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 2.2,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100076",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 2,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100077",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 1.7,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100078",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2.8,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100079",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.8,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100080",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.3,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100081",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 1.5,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100082",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2.3,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100083",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 2.3,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100084",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 1.6,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100085",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.7,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100086",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.7,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100087",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 2.4,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100088",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.4,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100089",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.4,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100090",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 1,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100091",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.2,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100092",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 2.8,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100093",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 1.1,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100094",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 2.7,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100095",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 2,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100096",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.1,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100097",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2.2,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100098",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.1,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100099",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 2.5,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100100",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.2,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100101",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.5,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100102",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2.3,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100103",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 2.6,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100104",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2.4,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100105",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.9,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100106",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 2,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100107",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2.7,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100108",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.7,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100109",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 2.5,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100110",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.3,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100111",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.3,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100112",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100113",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.6,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100114",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.4,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100115",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2.6,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100116",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 2.2,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100117",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2.3,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100118",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2.4,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100119",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2.7,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100120",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 2.4,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100121",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2.5,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100122",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.7,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100123",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 1.8,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100124",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.7,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100125",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.7,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100126",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2.5,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100127",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 2.9,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100128",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100129",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.7,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100130",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 1,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100131",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.6,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100132",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 2,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100133",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.7,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100134",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 1.4,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100135",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.1,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100136",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 1.7,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100137",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2.3,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100138",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 2.6,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100139",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.5,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100140",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.9,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100141",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 1.8,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100142",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 1.3,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100143",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 1.1,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100144",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100145",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 2.2,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100146",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.9,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100147",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 2.3,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100148",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 2.3,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100149",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.1,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100150",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2.8,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100151",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.4,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100152",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.5,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100153",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2.4,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100154",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2.2,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100155",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2.4,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100156",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100157",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.4,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100158",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 2.2,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100159",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.4,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100160",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.8,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100161",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.9,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100162",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.6,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100163",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100164",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 1.5,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100165",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2.5,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100166",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 1.9,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100167",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 2.9,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100168",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 1.5,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100169",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 1.8,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100170",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1.7,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100171",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 2.7,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100172",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2.9,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100173",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.7,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100174",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 1,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100175",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 1.4,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100176",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 2.8,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100177",
+   "dept": "RD",
+   "level": "P5",
+   "tenure": 1.4,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100178",
+   "dept": "RD",
+   "level": "P4",
+   "tenure": 4.2,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100179",
+   "dept": "RD",
+   "level": "P8",
+   "tenure": 6.1,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100180",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 5.3,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100181",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 6.4,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100182",
+   "dept": "RD",
+   "level": "P4",
+   "tenure": 4.5,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100183",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 3.6,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100184",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 5.3,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100185",
+   "dept": "RD",
+   "level": "P8",
+   "tenure": 5,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100186",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 6.1,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100187",
+   "dept": "RD",
+   "level": "P8",
+   "tenure": 5.6,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100188",
+   "dept": "RD",
+   "level": "P4",
+   "tenure": 3.4,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100189",
+   "dept": "RD",
+   "level": "P4",
+   "tenure": 5.2,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100190",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 6.1,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100191",
+   "dept": "RD",
+   "level": "P8",
+   "tenure": 3.3,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100192",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 3.7,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100193",
+   "dept": "RD",
+   "level": "P8",
+   "tenure": 3.4,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100194",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 6.2,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100195",
+   "dept": "RD",
+   "level": "P8",
+   "tenure": 3.9,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100196",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 4,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100197",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 5.1,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100198",
+   "dept": "RD",
+   "level": "P8",
+   "tenure": 5.8,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100199",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 5,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100200",
+   "dept": "RD",
+   "level": "P4",
+   "tenure": 6.1,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100201",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 6.7,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100202",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 6,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100203",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 4,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100204",
+   "dept": "RD",
+   "level": "P4",
+   "tenure": 4.9,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100205",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 3.5,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100206",
+   "dept": "RD",
+   "level": "P4",
+   "tenure": 6.2,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100207",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 6.3,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100208",
+   "dept": "RD",
+   "level": "P4",
+   "tenure": 3.6,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100209",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 5.8,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100210",
+   "dept": "RD",
+   "level": "P4",
+   "tenure": 4.2,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100211",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 6.2,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100212",
+   "dept": "RD",
+   "level": "P4",
+   "tenure": 5.6,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100213",
+   "dept": "RD",
+   "level": "P8",
+   "tenure": 4.5,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100214",
+   "dept": "RD",
+   "level": "P8",
+   "tenure": 5.7,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100215",
+   "dept": "RD",
+   "level": "P4",
+   "tenure": 4.9,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100216",
+   "dept": "RD",
+   "level": "P8",
+   "tenure": 5.1,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100217",
+   "dept": "RD",
+   "level": "P4",
+   "tenure": 5.7,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100218",
+   "dept": "RD",
+   "level": "P4",
+   "tenure": 3.5,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100219",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 3.4,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100220",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 3.6,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100221",
+   "dept": "RD",
+   "level": "P4",
+   "tenure": 5.4,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100222",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 5.3,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100223",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 4.8,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100224",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 4.1,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100225",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 3.7,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100226",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 4.4,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100227",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 3.3,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100228",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 4.9,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100229",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 4.2,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100230",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 5.8,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100231",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 6.6,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100232",
+   "dept": "RD",
+   "level": "P4",
+   "tenure": 5,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100233",
+   "dept": "RD",
+   "level": "P4",
+   "tenure": 3.3,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100234",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 3.9,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100235",
+   "dept": "RD",
+   "level": "P4",
+   "tenure": 3.5,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100236",
+   "dept": "RD",
+   "level": "P8",
+   "tenure": 4,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100237",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 3.2,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100238",
+   "dept": "RD",
+   "level": "P8",
+   "tenure": 5.6,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100239",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 3.9,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100240",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 6.6,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100241",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 6.7,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100242",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 5.5,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100243",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 6.7,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100244",
+   "dept": "RD",
+   "level": "P4",
+   "tenure": 3.8,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100245",
+   "dept": "RD",
+   "level": "P6",
+   "tenure": 3.6,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100246",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 3.9,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100247",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 5.7,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100248",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 5.3,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100249",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 4.8,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100250",
+   "dept": "RD",
+   "level": "P7",
+   "tenure": 5.9,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100251",
+   "dept": "ALG",
+   "level": "P6",
+   "tenure": 2.7,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100252",
+   "dept": "ALG",
+   "level": "P6",
+   "tenure": 1.2,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100253",
+   "dept": "ALG",
+   "level": "P7",
+   "tenure": 1.1,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100254",
+   "dept": "ALG",
+   "level": "P6",
+   "tenure": 2.7,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100255",
+   "dept": "ALG",
+   "level": "P6",
+   "tenure": 1.3,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100256",
+   "dept": "ALG",
+   "level": "P5",
+   "tenure": 2.1,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100257",
+   "dept": "ALG",
+   "level": "P6",
+   "tenure": 1.4,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100258",
+   "dept": "ALG",
+   "level": "P6",
+   "tenure": 2.7,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100259",
+   "dept": "ALG",
+   "level": "P6",
+   "tenure": 1.1,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100260",
+   "dept": "ALG",
+   "level": "P6",
+   "tenure": 1.6,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100261",
+   "dept": "ALG",
+   "level": "P5",
+   "tenure": 1.3,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100262",
+   "dept": "ALG",
+   "level": "P5",
+   "tenure": 1.2,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100263",
+   "dept": "ALG",
+   "level": "P6",
+   "tenure": 1.3,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100264",
+   "dept": "ALG",
+   "level": "P7",
+   "tenure": 2.3,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100265",
+   "dept": "ALG",
+   "level": "P5",
+   "tenure": 1.3,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100266",
+   "dept": "ALG",
+   "level": "P5",
+   "tenure": 1.3,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100267",
+   "dept": "ALG",
+   "level": "P5",
+   "tenure": 1.4,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100268",
+   "dept": "ALG",
+   "level": "P7",
+   "tenure": 2.9,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100269",
+   "dept": "ALG",
+   "level": "P7",
+   "tenure": 2,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100270",
+   "dept": "ALG",
+   "level": "P5",
+   "tenure": 2.9,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100271",
+   "dept": "ALG",
+   "level": "P6",
+   "tenure": 1.8,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100272",
+   "dept": "ALG",
+   "level": "P6",
+   "tenure": 1.6,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100273",
+   "dept": "ALG",
+   "level": "P5",
+   "tenure": 2.1,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100274",
+   "dept": "ALG",
+   "level": "P6",
+   "tenure": 1.6,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100275",
+   "dept": "ALG",
+   "level": "P6",
+   "tenure": 4.3,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100276",
+   "dept": "ALG",
+   "level": "P4",
+   "tenure": 4.8,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100277",
+   "dept": "ALG",
+   "level": "P4",
+   "tenure": 4.2,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100278",
+   "dept": "ALG",
+   "level": "P4",
+   "tenure": 3.9,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100279",
+   "dept": "ALG",
+   "level": "P6",
+   "tenure": 3.6,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100280",
+   "dept": "ALG",
+   "level": "P7",
+   "tenure": 5.9,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100281",
+   "dept": "ALG",
+   "level": "P6",
+   "tenure": 4.5,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100282",
+   "dept": "ALG",
+   "level": "P6",
+   "tenure": 5.1,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100283",
+   "dept": "ALG",
+   "level": "P7",
+   "tenure": 6.3,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100284",
+   "dept": "ALG",
+   "level": "P4",
+   "tenure": 6.6,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100285",
+   "dept": "PRD",
+   "level": "P6",
+   "tenure": 2.6,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100286",
+   "dept": "PRD",
+   "level": "P7",
+   "tenure": 1.1,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100287",
+   "dept": "PRD",
+   "level": "P5",
+   "tenure": 2,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100288",
+   "dept": "PRD",
+   "level": "P6",
+   "tenure": 2.3,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100289",
+   "dept": "PRD",
+   "level": "P5",
+   "tenure": 2.7,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100290",
+   "dept": "PRD",
+   "level": "P6",
+   "tenure": 1.4,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100291",
+   "dept": "PRD",
+   "level": "P5",
+   "tenure": 1.7,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100292",
+   "dept": "PRD",
+   "level": "P6",
+   "tenure": 1.6,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100293",
+   "dept": "PRD",
+   "level": "P5",
+   "tenure": 2.3,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100294",
+   "dept": "PRD",
+   "level": "P6",
+   "tenure": 2.2,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100295",
+   "dept": "PRD",
+   "level": "P7",
+   "tenure": 3.4,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100296",
+   "dept": "PRD",
+   "level": "P7",
+   "tenure": 5.7,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100297",
+   "dept": "PRD",
+   "level": "P6",
+   "tenure": 6.3,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100298",
+   "dept": "PRD",
+   "level": "P6",
+   "tenure": 6.1,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100299",
+   "dept": "PRD",
+   "level": "P4",
+   "tenure": 3.7,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100300",
+   "dept": "PRD",
+   "level": "P7",
+   "tenure": 6.4,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100301",
+   "dept": "PRD",
+   "level": "P6",
+   "tenure": 5,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100302",
+   "dept": "PRD",
+   "level": "P7",
+   "tenure": 6.6,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100303",
+   "dept": "PRD",
+   "level": "P7",
+   "tenure": 6.7,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100304",
+   "dept": "PRD",
+   "level": "P4",
+   "tenure": 5.1,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100305",
+   "dept": "BIZ",
+   "level": "P6",
+   "tenure": 2.1,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100306",
+   "dept": "BIZ",
+   "level": "P5",
+   "tenure": 2.7,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100307",
+   "dept": "BIZ",
+   "level": "P5",
+   "tenure": 1.6,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100308",
+   "dept": "BIZ",
+   "level": "P5",
+   "tenure": 2.8,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100309",
+   "dept": "BIZ",
+   "level": "P6",
+   "tenure": 1.1,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100310",
+   "dept": "BIZ",
+   "level": "P7",
+   "tenure": 2.5,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100311",
+   "dept": "BIZ",
+   "level": "P7",
+   "tenure": 2.1,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100312",
+   "dept": "BIZ",
+   "level": "P5",
+   "tenure": 2.7,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100313",
+   "dept": "BIZ",
+   "level": "P5",
+   "tenure": 1.6,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100314",
+   "dept": "BIZ",
+   "level": "P7",
+   "tenure": 1.5,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100315",
+   "dept": "BIZ",
+   "level": "P6",
+   "tenure": 2,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100316",
+   "dept": "BIZ",
+   "level": "P7",
+   "tenure": 1.3,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100317",
+   "dept": "BIZ",
+   "level": "P6",
+   "tenure": 2.4,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100318",
+   "dept": "BIZ",
+   "level": "P6",
+   "tenure": 2.5,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100319",
+   "dept": "BIZ",
+   "level": "P5",
+   "tenure": 2.3,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100320",
+   "dept": "BIZ",
+   "level": "P6",
+   "tenure": 1.1,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100321",
+   "dept": "BIZ",
+   "level": "P6",
+   "tenure": 1.1,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100322",
+   "dept": "BIZ",
+   "level": "P6",
+   "tenure": 1.3,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100323",
+   "dept": "BIZ",
+   "level": "P5",
+   "tenure": 2.5,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100324",
+   "dept": "BIZ",
+   "level": "P7",
+   "tenure": 1.1,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100325",
+   "dept": "BIZ",
+   "level": "P7",
+   "tenure": 1.8,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100326",
+   "dept": "BIZ",
+   "level": "P5",
+   "tenure": 2.2,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100327",
+   "dept": "BIZ",
+   "level": "P5",
+   "tenure": 2.9,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100328",
+   "dept": "BIZ",
+   "level": "P5",
+   "tenure": 1.8,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100329",
+   "dept": "BIZ",
+   "level": "P7",
+   "tenure": 1.6,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100330",
+   "dept": "BIZ",
+   "level": "P5",
+   "tenure": 2,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100331",
+   "dept": "BIZ",
+   "level": "P5",
+   "tenure": 2.9,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100332",
+   "dept": "BIZ",
+   "level": "P7",
+   "tenure": 1.4,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100333",
+   "dept": "BIZ",
+   "level": "P7",
+   "tenure": 2.1,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100334",
+   "dept": "BIZ",
+   "level": "P7",
+   "tenure": 2,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100335",
+   "dept": "BIZ",
+   "level": "P5",
+   "tenure": 2.9,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100336",
+   "dept": "BIZ",
+   "level": "P7",
+   "tenure": 2,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100337",
+   "dept": "BIZ",
+   "level": "P6",
+   "tenure": 2,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100338",
+   "dept": "BIZ",
+   "level": "P6",
+   "tenure": 1.4,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100339",
+   "dept": "BIZ",
+   "level": "P6",
+   "tenure": 1.2,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100340",
+   "dept": "BIZ",
+   "level": "P6",
+   "tenure": 5.7,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100341",
+   "dept": "BIZ",
+   "level": "P4",
+   "tenure": 4.7,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100342",
+   "dept": "BIZ",
+   "level": "P4",
+   "tenure": 3.5,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100343",
+   "dept": "BIZ",
+   "level": "P4",
+   "tenure": 3.3,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100344",
+   "dept": "BIZ",
+   "level": "P4",
+   "tenure": 4.5,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100345",
+   "dept": "BIZ",
+   "level": "P4",
+   "tenure": 4.6,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100346",
+   "dept": "BIZ",
+   "level": "P6",
+   "tenure": 3.6,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100347",
+   "dept": "BIZ",
+   "level": "P6",
+   "tenure": 4.5,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100348",
+   "dept": "BIZ",
+   "level": "P4",
+   "tenure": 5.4,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100349",
+   "dept": "BIZ",
+   "level": "P4",
+   "tenure": 4,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100350",
+   "dept": "BIZ",
+   "level": "P4",
+   "tenure": 5.6,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100351",
+   "dept": "BIZ",
+   "level": "P4",
+   "tenure": 4.9,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100352",
+   "dept": "BIZ",
+   "level": "P4",
+   "tenure": 4.3,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100353",
+   "dept": "BIZ",
+   "level": "P4",
+   "tenure": 4,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100354",
+   "dept": "BIZ",
+   "level": "P4",
+   "tenure": 3.5,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100355",
+   "dept": "BIZ",
+   "level": "P7",
+   "tenure": 4.1,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100356",
+   "dept": "BIZ",
+   "level": "P6",
+   "tenure": 5,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100357",
+   "dept": "BIZ",
+   "level": "P4",
+   "tenure": 4,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100358",
+   "dept": "BIZ",
+   "level": "P6",
+   "tenure": 4.7,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100359",
+   "dept": "BIZ",
+   "level": "P6",
+   "tenure": 4.8,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100360",
+   "dept": "BIZ",
+   "level": "P4",
+   "tenure": 3.2,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100361",
+   "dept": "BIZ",
+   "level": "P4",
+   "tenure": 4,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100362",
+   "dept": "BIZ",
+   "level": "P7",
+   "tenure": 6.1,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100363",
+   "dept": "BIZ",
+   "level": "P6",
+   "tenure": 3.9,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100364",
+   "dept": "BIZ",
+   "level": "P4",
+   "tenure": 4.9,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100365",
+   "dept": "BIZ",
+   "level": "P6",
+   "tenure": 5.1,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100366",
+   "dept": "BIZ",
+   "level": "P4",
+   "tenure": 6,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100367",
+   "dept": "BIZ",
+   "level": "P7",
+   "tenure": 5.5,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100368",
+   "dept": "BIZ",
+   "level": "P4",
+   "tenure": 4,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100369",
+   "dept": "BIZ",
+   "level": "P4",
+   "tenure": 4.4,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100370",
+   "dept": "BIZ",
+   "level": "P4",
+   "tenure": 6.5,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100371",
+   "dept": "BIZ",
+   "level": "P4",
+   "tenure": 4.6,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100372",
+   "dept": "OPS",
+   "level": "P5",
+   "tenure": 2.2,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100373",
+   "dept": "OPS",
+   "level": "P5",
+   "tenure": 1.7,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100374",
+   "dept": "OPS",
+   "level": "P6",
+   "tenure": 1.9,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100375",
+   "dept": "OPS",
+   "level": "P6",
+   "tenure": 2.8,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100376",
+   "dept": "OPS",
+   "level": "P7",
+   "tenure": 2.1,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100377",
+   "dept": "OPS",
+   "level": "P7",
+   "tenure": 1.3,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100378",
+   "dept": "OPS",
+   "level": "P5",
+   "tenure": 1.1,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100379",
+   "dept": "OPS",
+   "level": "P6",
+   "tenure": 2.9,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100380",
+   "dept": "OPS",
+   "level": "P5",
+   "tenure": 1.4,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100381",
+   "dept": "OPS",
+   "level": "P7",
+   "tenure": 2.5,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100382",
+   "dept": "OPS",
+   "level": "P5",
+   "tenure": 2.5,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100383",
+   "dept": "OPS",
+   "level": "P6",
+   "tenure": 2.4,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100384",
+   "dept": "OPS",
+   "level": "P7",
+   "tenure": 2.5,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100385",
+   "dept": "OPS",
+   "level": "P5",
+   "tenure": 2.1,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100386",
+   "dept": "OPS",
+   "level": "P5",
+   "tenure": 1.9,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100387",
+   "dept": "OPS",
+   "level": "P7",
+   "tenure": 2.4,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100388",
+   "dept": "OPS",
+   "level": "P6",
+   "tenure": 1.4,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100389",
+   "dept": "OPS",
+   "level": "P6",
+   "tenure": 2.3,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100390",
+   "dept": "OPS",
+   "level": "P7",
+   "tenure": 2.1,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100391",
+   "dept": "OPS",
+   "level": "P6",
+   "tenure": 2.7,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100392",
+   "dept": "OPS",
+   "level": "P6",
+   "tenure": 2.4,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100393",
+   "dept": "OPS",
+   "level": "P7",
+   "tenure": 2.5,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100394",
+   "dept": "OPS",
+   "level": "P7",
+   "tenure": 1.7,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100395",
+   "dept": "OPS",
+   "level": "P4",
+   "tenure": 3.3,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100396",
+   "dept": "OPS",
+   "level": "P4",
+   "tenure": 5.7,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100397",
+   "dept": "OPS",
+   "level": "P4",
+   "tenure": 6.6,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100398",
+   "dept": "OPS",
+   "level": "P4",
+   "tenure": 6.2,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100399",
+   "dept": "OPS",
+   "level": "P6",
+   "tenure": 3.3,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100400",
+   "dept": "OPS",
+   "level": "P4",
+   "tenure": 4.2,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100401",
+   "dept": "OPS",
+   "level": "P4",
+   "tenure": 3.5,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100402",
+   "dept": "OPS",
+   "level": "P4",
+   "tenure": 5.2,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100403",
+   "dept": "OPS",
+   "level": "P4",
+   "tenure": 4.6,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100404",
+   "dept": "OPS",
+   "level": "P4",
+   "tenure": 6.5,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100405",
+   "dept": "OPS",
+   "level": "P4",
+   "tenure": 4.8,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100406",
+   "dept": "OPS",
+   "level": "P4",
+   "tenure": 5.6,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100407",
+   "dept": "OPS",
+   "level": "P4",
+   "tenure": 5.1,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100408",
+   "dept": "OPS",
+   "level": "P4",
+   "tenure": 4.6,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100409",
+   "dept": "OPS",
+   "level": "P4",
+   "tenure": 3.6,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100410",
+   "dept": "OPS",
+   "level": "P6",
+   "tenure": 3.7,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100411",
+   "dept": "OPS",
+   "level": "P4",
+   "tenure": 5.4,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100412",
+   "dept": "OPS",
+   "level": "P4",
+   "tenure": 6.4,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100413",
+   "dept": "OPS",
+   "level": "P4",
+   "tenure": 3.6,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100414",
+   "dept": "OPS",
+   "level": "P4",
+   "tenure": 4.6,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100415",
+   "dept": "OPS",
+   "level": "P4",
+   "tenure": 4.7,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100416",
+   "dept": "CHN",
+   "level": "P7",
+   "tenure": 1.9,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100417",
+   "dept": "CHN",
+   "level": "P5",
+   "tenure": 2.1,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100418",
+   "dept": "CHN",
+   "level": "P7",
+   "tenure": 1.7,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100419",
+   "dept": "CHN",
+   "level": "P6",
+   "tenure": 2,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100420",
+   "dept": "CHN",
+   "level": "P6",
+   "tenure": 2.5,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100421",
+   "dept": "CHN",
+   "level": "P7",
+   "tenure": 1.6,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100422",
+   "dept": "CHN",
+   "level": "P7",
+   "tenure": 2.5,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100423",
+   "dept": "CHN",
+   "level": "P6",
+   "tenure": 2.5,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100424",
+   "dept": "CHN",
+   "level": "P5",
+   "tenure": 2.1,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100425",
+   "dept": "CHN",
+   "level": "P6",
+   "tenure": 2.5,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100426",
+   "dept": "CHN",
+   "level": "P6",
+   "tenure": 2.9,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100427",
+   "dept": "CHN",
+   "level": "P5",
+   "tenure": 1.4,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100428",
+   "dept": "CHN",
+   "level": "P4",
+   "tenure": 6.7,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100429",
+   "dept": "CHN",
+   "level": "P6",
+   "tenure": 4.1,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100430",
+   "dept": "CHN",
+   "level": "P6",
+   "tenure": 3.7,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100431",
+   "dept": "CHN",
+   "level": "P4",
+   "tenure": 3.7,
+   "reason": "薪酬"
+  },
+  {
+   "empId": "E100432",
+   "dept": "CHN",
+   "level": "P4",
+   "tenure": 4.2,
+   "reason": "外部机会"
+  },
+  {
+   "empId": "E100433",
+   "dept": "CHN",
+   "level": "P4",
+   "tenure": 5.5,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100434",
+   "dept": "CHN",
+   "level": "P4",
+   "tenure": 4.2,
+   "reason": "管理"
+  },
+  {
+   "empId": "E100435",
+   "dept": "CHN",
+   "level": "P4",
+   "tenure": 4.8,
+   "reason": "晋升拥堵"
+  },
+  {
+   "empId": "E100436",
+   "dept": "CHN",
+   "level": "P4",
+   "tenure": 3.5,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100437",
+   "dept": "CHN",
+   "level": "P6",
+   "tenure": 3.4,
+   "reason": "家庭"
+  },
+  {
+   "empId": "E100438",
+   "dept": "CHN",
+   "level": "P6",
+   "tenure": 3.5,
+   "reason": "晋升拥堵"
+  }
+ ],
+ "positions": [
+  {
+   "id": "POS-ALG-01",
+   "name": "资深算法工程师",
+   "dept": "ALG",
+   "family": "算法",
+   "levelReq": "P7",
+   "jdSkills": 38,
+   "reqDays": 62,
+   "open": 6
+  },
+  {
+   "id": "POS-ALG-02",
+   "name": "推荐算法工程师",
+   "dept": "ALG",
+   "family": "算法",
+   "levelReq": "P6",
+   "jdSkills": 26,
+   "reqDays": 54,
+   "open": 9
+  },
+  {
+   "id": "POS-ALG-03",
+   "name": "具身智能研究员",
+   "dept": "ALG",
+   "family": "算法",
+   "levelReq": "P7",
+   "jdSkills": 31,
+   "reqDays": 70,
+   "open": 4
+  },
+  {
+   "id": "POS-RD-01",
+   "name": "后端工程师",
+   "dept": "RD",
+   "family": "后端",
+   "levelReq": "P6",
+   "jdSkills": 22,
+   "reqDays": 41,
+   "open": 18
+  },
+  {
+   "id": "POS-RD-02",
+   "name": "前端架构师",
+   "dept": "RD",
+   "family": "前端",
+   "levelReq": "P8",
+   "jdSkills": 28,
+   "reqDays": 47,
+   "open": 3
+  },
+  {
+   "id": "POS-PRD-01",
+   "name": "AI 产品经理",
+   "dept": "PRD",
+   "family": "产品",
+   "levelReq": "P7",
+   "jdSkills": 24,
+   "reqDays": 52,
+   "open": 5
+  },
+  {
+   "id": "POS-BIZ-01",
+   "name": "渠道经理",
+   "dept": "BIZ",
+   "family": "业务",
+   "levelReq": "P6",
+   "jdSkills": 16,
+   "reqDays": 35,
+   "open": 12
+  }
+ ],
+ "projects": [
+  {
+   "code": "PRJ-SX-01",
+   "name": "星图推荐重构",
+   "dept": "ALG",
+   "demand": 64,
+   "ready": 38,
+   "deadline": "2026-Q1",
+   "product": "PDT-01"
+  },
+  {
+   "code": "PRJ-KF-02",
+   "name": "智能客服 2.0",
+   "dept": "RD",
+   "demand": 42,
+   "ready": 22,
+   "deadline": "2026-Q2",
+   "product": "PDT-02"
+  },
+  {
+   "code": "PRJ-EM-03",
+   "name": "具身智能预研",
+   "dept": "ALG",
+   "demand": 18,
+   "ready": 6,
+   "deadline": "2026-Q3",
+   "product": "PDT-03"
+  },
+  {
+   "code": "PRJ-DP-04",
+   "name": "数据中台升级",
+   "dept": "RD",
+   "demand": 36,
+   "ready": 30,
+   "deadline": "2026-Q1",
+   "product": "PDT-04"
+  },
+  {
+   "code": "PRJ-OV-05",
+   "name": "海外渠道拓展",
+   "dept": "BIZ",
+   "demand": 52,
+   "ready": 12,
+   "deadline": "2026-Q2",
+   "product": "PDT-05"
+  }
+ ],
+ "comp": [
+  {
+   "dept": "RD",
+   "cost": 267860000,
+   "revenue": 0
+  },
+  {
+   "dept": "ALG",
+   "cost": 48124000,
+   "revenue": 0
+  },
+  {
+   "dept": "PRD",
+   "cost": 42222000,
+   "revenue": 0
+  },
+  {
+   "dept": "BIZ",
+   "cost": 145280000,
+   "revenue": 4250000000
+  },
+  {
+   "dept": "OPS",
+   "cost": 132114000,
+   "revenue": 0
+  },
+  {
+   "dept": "CHN",
+   "cost": 45400000,
+   "revenue": 304000000
+  }
+ ],
+ "people": [
+  {
+   "id": "P001",
+   "name": "张岚",
+   "role": "算法负责人",
+   "level": "P8",
+   "dept": "ALG",
+   "tenure": 4.2,
+   "skills": {
+    "预训练": 5,
+    "指令微调": 5,
+    "偏好对齐": 4,
+    "召回与排序": 5,
+    "特征工程": 4
+   }
+  },
+  {
+   "id": "P002",
+   "name": "李默",
+   "role": "前端架构师",
+   "level": "P8",
+   "dept": "RD",
+   "tenure": 3.6,
+   "skills": {
+    "框架与组件": 5,
+    "性能优化": 4,
+    "数据可视化": 4
+   }
+  },
+  {
+   "id": "P003",
+   "name": "王珂",
+   "role": "后端技术专家",
+   "level": "P8",
+   "dept": "RD",
+   "tenure": 5.1,
+   "skills": {
+    "分布式系统": 5,
+    "存储": 4,
+    "高并发": 5,
+    "稳定性": 4
+   }
+  },
+  {
+   "id": "P004",
+   "name": "陈亦然",
+   "role": "AI 应用工程师",
+   "level": "P7",
+   "dept": "PRD",
+   "tenure": 2.8,
+   "skills": {
+    "RAG 与知识": 5,
+    "Agent 与工具": 4,
+    "AI 产品化": 4
+   }
+  },
+  {
+   "id": "P005",
+   "name": "周亦",
+   "role": "训练平台工程师",
+   "level": "P7",
+   "dept": "ALG",
+   "tenure": 3.1,
+   "skills": {
+    "分布式训练": 5,
+    "算力调度": 4,
+    "推理加速": 4
+   }
+  },
+  {
+   "id": "P006",
+   "name": "林澈",
+   "role": "推理基础设施",
+   "level": "P8",
+   "dept": "ALG",
+   "tenure": 4.7,
+   "skills": {
+    "推理加速": 5,
+    "云技术": 4,
+    "可观测性": 3
+   }
+  },
+  {
+   "id": "P007",
+   "name": "赵晴",
+   "role": "数据科学家",
+   "level": "P6",
+   "dept": "BIZ",
+   "tenure": 2.2,
+   "skills": {
+    "评测与质量": 4,
+    "数据工程": 4,
+    "指标建模": 5
+   }
+  },
+  {
+   "id": "P008",
+   "name": "郭畅",
+   "role": "全栈工程师",
+   "level": "P6",
+   "dept": "PRD",
+   "tenure": 1.9,
+   "skills": {
+    "框架与组件": 4,
+    "数据库技术": 4,
+    "云技术": 3
+   }
+  },
+  {
+   "id": "P009",
+   "name": "沈行",
+   "role": "具身智能研究员",
+   "level": "P7",
+   "dept": "ALG",
+   "tenure": 1.4,
+   "skills": {
+    "具身智能": 5,
+    "多模态": 4,
+    "计算机视觉": 4
+   }
+  },
+  {
+   "id": "P010",
+   "name": "何田",
+   "role": "AI 安全负责人",
+   "level": "P9",
+   "dept": "RD",
+   "tenure": 2.6,
+   "skills": {
+    "AI 安全": 5,
+    "数据安全与隐私": 4,
+    "模型治理": 4
+   }
+  }
+ ]
+}

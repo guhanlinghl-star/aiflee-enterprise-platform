@@ -1,0 +1,79 @@
+{
+ "id": "AUTO_KB_07",
+ "name": "血缘",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "platform"
+ ],
+ "objects": [
+  {
+   "id": "KB-07",
+   "name": "血缘",
+   "layer": "business",
+   "states": [
+    "recorded",
+    "archived"
+   ],
+   "fields": [
+    "from",
+    "to",
+    "type",
+    "run_id"
+   ],
+   "transitions": [
+    {
+     "from": "recorded",
+     "to": "archived"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "KB-07",
+   "verb": "create",
+   "actor": "platform",
+   "title": "新建血缘",
+   "consumes": [
+    "from",
+    "to",
+    "type"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "KB-07",
+   "verb": "transition",
+   "actor": "platform",
+   "title": "血缘状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "血缘 状态必须在目录声明内：recorded/archived",
+   "check": "status IN ('recorded','archived')"
+  }
+ ]
+}

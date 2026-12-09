@@ -1,0 +1,459 @@
+{
+ "meta": {
+  "refDate": "2026-10-31",
+  "generatedAt": "2026-11-10T04:26:50.671Z",
+  "source": "output/sim_data/csv（模拟数据，非真实员工记录）",
+  "rows": {
+   "employee": 0,
+   "active": 0,
+   "project": 0,
+   "timesheet": 0,
+   "perf": 0,
+   "salary": 0,
+   "talent": 0,
+   "overtime": 0,
+   "training": 0,
+   "skill": 0,
+   "release": 0,
+   "requirement": 0
+  },
+  "caveats": [
+   "全部为项目模拟数据（3,000 在职虚构员工），不指向任何真实个人；不用于绩效、晋升或淘汰决策。",
+   "代码行数、token 消耗、AI 调用次数没有任何源表，由「近 90 天编码工时 × 岗位系数」确定性推算，仅用于演示口径与量级对比。",
+   "人均与占比类指标的分母为该表实际覆盖的记录数，不是全公司 3,000 人；跨表口径差异已在小节内标注。",
+   "金额单位为人民币元；未做通胀、汇率与时间价值调整。"
+  ],
+  "derivedModel": "loc90 = 近90天(编码开发+单元测试)工时 × 岗位系数(算法9/后端13/前端15/数据11/测试6/运维5)；tokens/day = 2600 × 岗位系数 × 团队活跃度(0.55–1.25) + 日工时 × 900。"
+ },
+ "company": {
+  "total": 0,
+  "active": 0,
+  "formal": 0,
+  "probation": 0,
+  "left": 0,
+  "femalePct": 0,
+  "avgAge": 0,
+  "avgTenure": 0,
+  "avgSpan": 0,
+  "managers": 0,
+  "keyPositions": 0,
+  "depts": 0,
+  "lines": 0,
+  "byGrade": [],
+  "byType": [],
+  "byDegree": [],
+  "byAge": [],
+  "byTenure": [],
+  "byCity": [],
+  "byStatus": []
+ },
+ "depts": [],
+ "lines": [],
+ "grades": [],
+ "salary": {
+  "n": 0,
+  "mean": 0,
+  "median": 0,
+  "p25": 0,
+  "p75": 0,
+  "p90": 0,
+  "max": 0,
+  "min": 0,
+  "overBand": 0,
+  "fixedVariable": 0,
+  "annualCash": 0,
+  "adjustN": 0,
+  "adjustAvgPct": 0,
+  "adjustOverBudget": 0,
+  "bonusN": 0,
+  "bonusTotal": 0,
+  "equityN": 0,
+  "equityUnits": 0
+ },
+ "perf": {
+  "cycle": "",
+  "cycleName": "",
+  "n": 0,
+  "dist": [],
+  "byDept": [],
+  "avgScore": 0,
+  "calibratedPct": 0,
+  "promoShare": 0,
+  "byCycle": [],
+  "scoreGap": 0,
+  "detail": [],
+  "three60": {
+   "n": 0,
+   "avg": 0
+  },
+  "pip": {
+   "n": 0,
+   "closed": 0,
+   "extended": 0
+  },
+  "appeals": {
+   "n": 0,
+   "accepted": 0
+  },
+  "calibration": {
+   "n": 0
+  }
+ },
+ "talent": {
+  "n": 0,
+  "dist": [],
+  "risk": [],
+  "hipo": 0,
+  "inPool": 0,
+  "succession": {
+   "n": 0,
+   "readiness": [],
+   "internal": 0
+  },
+  "idp": {
+   "n": 0,
+   "avgCompletion": 0
+  },
+  "rotation": {
+   "n": 0,
+   "converted": 0
+  }
+ },
+ "attrition": {
+  "n": 0,
+  "byMonth": [],
+  "reasons": [],
+  "avoidablePct": 0,
+  "byDept": [],
+  "exits": {
+   "n": 0,
+   "satisfied": 0
+  },
+  "rehire": 0,
+  "severance": {
+   "n": 0,
+   "total": 0
+  },
+  "disputes": 0,
+  "injuries": 0,
+  "disciplines": 0
+ },
+ "recruit": {
+  "reqs": 0,
+  "openReqs": 0,
+  "hc": 0,
+  "hired": 0,
+  "inProcess": 0,
+  "apps": 0,
+  "interviews": 0,
+  "offers": 0,
+  "screens": 0,
+  "hiredApps": 0,
+  "offerAcceptPct": 0,
+  "stageDays": 0,
+  "channels": [],
+  "referral": {
+   "n": 0,
+   "hired": 0
+  },
+  "headhunterShare": 0,
+  "byMonth": []
+ },
+ "skills": {
+  "n": 0,
+  "covered": 0,
+  "avgPerPerson": 0,
+  "list": [],
+  "assessment": {
+   "n": 0,
+   "improvedPct": 0,
+   "avgDelta": 0
+  }
+ },
+ "projects": {
+  "n": 0,
+  "active": 0,
+  "byStatus": [],
+  "byRisk": [],
+  "byCat": [],
+  "health": {
+   "n": 0,
+   "avg": 0,
+   "green": 0,
+   "yellow": 0,
+   "red": 0,
+   "redWeeks": 0
+  },
+  "hours": 0,
+  "fte": 0,
+  "budget": 0,
+  "members": 0,
+  "spof": 0,
+  "milestones": {
+   "n": 0,
+   "late": 0,
+   "avgDelay": 0
+  },
+  "reqs": {
+   "n": 0,
+   "sp": 0,
+   "actualHours": 0
+  },
+  "risks": {
+   "n": 0,
+   "high": 0,
+   "open": 0
+  },
+  "issues": {
+   "n": 0,
+   "breach": 0,
+   "avgDays": 0
+  },
+  "postEval": {
+   "n": 0,
+   "avgRoi": 0,
+   "benefitRate": 0
+  },
+  "retrospective": 0,
+  "billable": {
+   "n": 0,
+   "amount": 0
+  },
+  "cards": []
+ },
+ "collab": {
+  "crossLine": 0,
+  "projectsPerPerson": 0,
+  "multiProject": 0,
+  "rotation": 0,
+  "spanDist": [],
+  "managerReady": 0
+ },
+ "okr": {
+  "objectives": 0,
+  "krs": 0,
+  "avgProgress": 0,
+  "onTrack": 0,
+  "atRisk": 0,
+  "behind": 0,
+  "align": 0,
+  "scores": {
+   "n": 0,
+   "avg": 0
+  },
+  "retro": 0,
+  "strategy": {
+   "objectives": 0,
+   "battles": 0,
+   "initiatives": 0,
+   "resources": 0
+  }
+ },
+ "training": {
+  "enroll": 0,
+  "people": 0,
+  "hours": 0,
+  "avgHours": 0,
+  "cost": 0,
+  "examAvg": 0,
+  "satisfaction": 0,
+  "certified": 0,
+  "mandatoryPct": 0,
+  "sessions": []
+ },
+ "attendance": {
+  "otHours": 0,
+  "otRecords": 0,
+  "otPeople": 0,
+  "otPerPersonMonth": 0,
+  "byMonth": [],
+  "byDept": [],
+  "byReason": [],
+  "leave": {
+   "types": [],
+   "balance": 0
+  },
+  "attendance": {
+   "n": 0
+  }
+ },
+ "diversity": {
+  "femalePct": 0,
+  "femaleByGrade": [],
+  "femaleManagerPct": 0,
+  "avgAgeByGrade": [],
+  "promotion": {
+   "n": 0,
+   "femalePct": 0
+  },
+  "payGap": {
+   "femaleMedian": 0,
+   "maleMedian": 0,
+   "gapPct": 0
+  },
+  "ageDist": []
+ },
+ "location": {
+  "cities": [],
+  "modes": []
+ },
+ "quality": {
+  "records": 0,
+  "completeness": [
+   {
+    "field": "emp_name",
+    "filledPct": 0,
+    "missing": 0
+   },
+   {
+    "field": "gender",
+    "filledPct": 0,
+    "missing": 0
+   },
+   {
+    "field": "birth_date",
+    "filledPct": 0,
+    "missing": 0
+   },
+   {
+    "field": "highest_degree",
+    "filledPct": 0,
+    "missing": 0
+   },
+   {
+    "field": "org_id",
+    "filledPct": 0,
+    "missing": 0
+   },
+   {
+    "field": "position_id",
+    "filledPct": 0,
+    "missing": 0
+   },
+   {
+    "field": "grade_code",
+    "filledPct": 0,
+    "missing": 0
+   },
+   {
+    "field": "direct_manager_id",
+    "filledPct": 0,
+    "missing": 0
+   },
+   {
+    "field": "hire_date",
+    "filledPct": 0,
+    "missing": 0
+   },
+   {
+    "field": "work_location_code",
+    "filledPct": 0,
+    "missing": 0
+   },
+   {
+    "field": "hrbp_emp_id",
+    "filledPct": 0,
+    "missing": 0
+   }
+  ],
+  "duplicateEmpNo": 0,
+  "missingManager": 0,
+  "missingHrbp": 0,
+  "noPerf": 0,
+  "noSalary": 0,
+  "tagRows": [
+   {
+    "name": "PPL16_fact_employee_tag",
+    "n": 0
+   },
+   {
+    "name": "PPL17_snap_employee_tag",
+    "n": 0
+   }
+  ],
+  "skillCoverage": 0
+ },
+ "product": {
+  "lines": 0,
+  "products": 0,
+  "releases": 0,
+  "codeLines": 0,
+  "avgLinesPerRelease": 0,
+  "rollbackPct": 0,
+  "byMonth": [],
+  "byProduct": [],
+  "reqs": 0,
+  "reviews": 0,
+  "avgReviewRounds": 0,
+  "passRate": 0,
+  "features": 0
+ },
+ "biz": {
+  "month": "",
+  "mrr": 0,
+  "arr": 0,
+  "nrr": 0,
+  "grr": 0,
+  "churn": 0,
+  "arpa": 0,
+  "customers": 0,
+  "byMonth": []
+ },
+ "finance": {
+  "laborCostByMonth": [],
+  "laborByDept": [],
+  "costPerHead": 0,
+  "budgetRows": 0,
+  "budgetUsage": 0,
+  "fillRate": 0,
+  "revenuePerHead": 0
+ },
+ "series": {
+  "months": [],
+  "headcount": [],
+  "joins": [],
+  "leaves": [],
+  "turnoverPct": [],
+  "hours": [],
+  "codingHours": [],
+  "overtimeHours": [],
+  "apps": [],
+  "hires": [],
+  "releases": [],
+  "codeLines": [],
+  "trainingHours": [],
+  "resignations": []
+ },
+ "ai": {
+  "tokensDaily": 0,
+  "tokensMonthly": 0,
+  "costMonthlyCny": 0,
+  "avgTokensPerPerson": 0,
+  "medianTokensPerPerson": 0,
+  "callsDaily": 0,
+  "loc90": 0,
+  "locPerPerson90": 0,
+  "topDepts": [],
+  "model": "推算口径：工时×岗位系数，不是真实计量；用于比较相对量级。"
+ },
+ "leaderboards": {
+  "tokens": [],
+  "loc": [],
+  "overtime": [],
+  "hours": [],
+  "training": []
+ },
+ "people": [],
+ "projectsIndex": [],
+ "procurement": {
+  "siPayments": 0,
+  "benefits": 0
+ },
+ "dictionaries": {
+  "grades": [],
+  "depts": [],
+  "skills": [],
+  "projects": [],
+  "products": []
+ }
+}

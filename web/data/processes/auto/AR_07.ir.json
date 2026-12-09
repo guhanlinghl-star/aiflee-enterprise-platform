@@ -1,0 +1,79 @@
+{
+ "id": "AUTO_AR_07",
+ "name": "坏账准备",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "AR-07",
+   "name": "坏账准备",
+   "layer": "business",
+   "states": [
+    "calculated",
+    "approved"
+   ],
+   "fields": [
+    "period",
+    "method",
+    "amount",
+    "evidence"
+   ],
+   "transitions": [
+    {
+     "from": "calculated",
+     "to": "approved"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "AR-07",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建坏账准备",
+   "consumes": [
+    "period",
+    "method",
+    "amount"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "AR-07",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "坏账准备状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "坏账准备 状态必须在目录声明内：calculated/approved",
+   "check": "status IN ('calculated','approved')"
+  }
+ ]
+}

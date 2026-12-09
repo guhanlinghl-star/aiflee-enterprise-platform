@@ -1,0 +1,2464 @@
+{
+ "erp": {
+  "total": 7,
+  "items": [
+   {
+    "full_name": "aureuserp/aureuserp",
+    "stars": 12337,
+    "created": "2025-01-23",
+    "license": "MIT",
+    "desc": "Free and Open Source ERP software",
+    "url": "https://github.com/aureuserp/aureuserp",
+    "size_kb": 37230
+   },
+   {
+    "full_name": "crbnos/carbon",
+    "stars": 2878,
+    "created": "2024-06-03",
+    "license": "NOASSERTION",
+    "desc": "Open-source manufacturing ERP, MES and QMS. Quoting, MRP, inventory, shop floor, quality and lot/serial traceability on ",
+    "url": "https://github.com/crbnos/carbon",
+    "size_kb": 644162
+   },
+   {
+    "full_name": "superglue-ai/superglue",
+    "stars": 2069,
+    "created": "2025-01-10",
+    "license": "NOASSERTION",
+    "desc": "superglue's AI agents connect, migrate and implement enterprise systems. Cloud-hosted or on your own infrastructure.",
+    "url": "https://github.com/superglue-ai/superglue",
+    "size_kb": 148205
+   },
+   {
+    "full_name": "open-mercato/open-mercato",
+    "stars": 1991,
+    "created": "2025-09-10",
+    "license": "MIT",
+    "desc": "The AI-Engineering Foundation Framework for business apps: open-source TypeScript, with multi-tenancy, RBAC, events and ",
+    "url": "https://github.com/open-mercato/open-mercato",
+    "size_kb": 1700181
+   },
+   {
+    "full_name": "datadrivenconstruction/OpenConstructionERP",
+    "stars": 1565,
+    "created": "2026-04-02",
+    "license": "AGPL-3.0",
+    "desc": "Open-source construction ERP - BOQ, PDF/CAD/BIM takeoff, AI cost matching, 293 guided cases. 120,000+ priced positions, ",
+    "url": "https://github.com/datadrivenconstruction/OpenConstructionERP",
+    "size_kb": 6457358
+   },
+   {
+    "full_name": "puemos/craftplan",
+    "stars": 1160,
+    "created": "2024-12-24",
+    "license": "AGPL-3.0",
+    "desc": "Self-hosted software for managing artisanal D2C micro-businesses",
+    "url": "https://github.com/puemos/craftplan",
+    "size_kb": 25526
+   },
+   {
+    "full_name": "tegojs/tego",
+    "stars": 1106,
+    "created": "2024-10-15",
+    "license": "Apache-2.0",
+    "desc": "Tego is a pluggable Node.js framework for building customizable development platforms. It enables developers to create t",
+    "url": "https://github.com/tegojs/tego",
+    "size_kb": 205595
+   }
+  ]
+ },
+ "crm": {
+  "total": 9,
+  "items": [
+   {
+    "full_name": "aureuserp/aureuserp",
+    "stars": 12337,
+    "created": "2025-01-23",
+    "license": "MIT",
+    "desc": "Free and Open Source ERP software",
+    "url": "https://github.com/aureuserp/aureuserp",
+    "size_kb": 37230
+   },
+   {
+    "full_name": "macro-inc/macro",
+    "stars": 6766,
+    "created": "2025-11-08",
+    "license": "AGPL-3.0",
+    "desc": "Macro is a unified workspace for teams: email, chat, docs, tasks, agents, calls, and CRM — @-linked together with shared",
+    "url": "https://github.com/macro-inc/macro",
+    "size_kb": 4358090
+   },
+   {
+    "full_name": "melgarafael/DeskcommCRM",
+    "stars": 5658,
+    "created": "2026-04-28",
+    "license": "MIT",
+    "desc": "Open-source AI sales OS — self-hosted CRM with native AI agents + WhatsApp (WAHA). Open alternative to Kommo, Octadesk &",
+    "url": "https://github.com/melgarafael/DeskcommCRM",
+    "size_kb": 584836
+   },
+   {
+    "full_name": "ArnasDon/wacrm",
+    "stars": 2887,
+    "created": "2026-04-16",
+    "license": "MIT",
+    "desc": "Self-hostable CRM template for WhatsApp — shared inbox, contacts, sales pipelines, broadcasts, and no-code automations. ",
+    "url": "https://github.com/ArnasDon/wacrm",
+    "size_kb": 7275
+   },
+   {
+    "full_name": "1Panel-dev/CordysCRM",
+    "stars": 2884,
+    "created": "2025-08-24",
+    "license": "NOASSERTION",
+    "desc": "🔥 Cordys 是由飞致云匠心打造的新一代的开源 AI CRM 系统，深度融合信息化、数字化与智能化能力，支持私有化部署，全面保障企业数据安全与主权。",
+    "url": "https://github.com/1Panel-dev/CordysCRM",
+    "size_kb": 60380
+   },
+   {
+    "full_name": "open-mercato/open-mercato",
+    "stars": 1991,
+    "created": "2025-09-10",
+    "license": "MIT",
+    "desc": "The AI-Engineering Foundation Framework for business apps: open-source TypeScript, with multi-tenancy, RBAC, events and ",
+    "url": "https://github.com/open-mercato/open-mercato",
+    "size_kb": 1700181
+   },
+   {
+    "full_name": "relaticle/relaticle",
+    "stars": 1955,
+    "created": "2024-09-25",
+    "license": "AGPL-3.0",
+    "desc": "Open-source CRM your AI agents can read and update: companies, people, opportunities, tasks and notes. REST API, self-ho",
+    "url": "https://github.com/relaticle/relaticle",
+    "size_kb": 184353
+   },
+   {
+    "full_name": "marmelab/atomic-crm",
+    "stars": 1474,
+    "created": "2024-05-30",
+    "license": "MIT",
+    "desc": "A full-featured CRM built with React, shadcn/ui, and Supabase.",
+    "url": "https://github.com/marmelab/atomic-crm",
+    "size_kb": 110265
+   },
+   {
+    "full_name": "tegojs/tego",
+    "stars": 1106,
+    "created": "2024-10-15",
+    "license": "Apache-2.0",
+    "desc": "Tego is a pluggable Node.js framework for building customizable development platforms. It enables developers to create t",
+    "url": "https://github.com/tegojs/tego",
+    "size_kb": 205595
+   }
+  ]
+ },
+ "hr": {
+  "total": 1,
+  "items": [
+   {
+    "full_name": "feder-cr/Jobs_Applier_AI_Agent",
+    "stars": 32736,
+    "created": "2024-08-04",
+    "license": "MIT",
+    "desc": "AIHawk: AI job application bot, automated job search, job hunting, auto-apply to resume-matching jobs while you sleep.",
+    "url": "https://github.com/feder-cr/Jobs_Applier_AI_Agent",
+    "size_kb": 140866
+   }
+  ]
+ },
+ "workflow": {
+  "total": 57,
+  "items": [
+   {
+    "full_name": "debpalash/VoiceStudio",
+    "stars": 122415,
+    "created": "2026-04-09",
+    "license": "AGPL-3.0",
+    "desc": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictati",
+    "url": "https://github.com/debpalash/VoiceStudio",
+    "size_kb": 229376
+   },
+   {
+    "full_name": "Skyvern-AI/skyvern",
+    "stars": 23608,
+    "created": "2024-02-28",
+    "license": "AGPL-3.0",
+    "desc": "Automate browser based workflows with AI",
+    "url": "https://github.com/Skyvern-AI/skyvern",
+    "size_kb": 696563
+   },
+   {
+    "full_name": "jnMetaCode/agency-agents-zh",
+    "stars": 22513,
+    "created": "2026-03-06",
+    "license": "MIT",
+    "desc": "🎭 277 个即插即用的 AI 专家角色 — 支持 Claude Code/Cursor/Copilot 等 20 种工具，覆盖工程/设计/营销/金融等 20 个部门。含 64 个中国市场原创智能体（小红书/抖音/微信/飞书/钉钉/Qt 上",
+    "url": "https://github.com/jnMetaCode/agency-agents-zh",
+    "size_kb": 7966
+   },
+   {
+    "full_name": "coze-dev/coze-studio",
+    "stars": 21838,
+    "created": "2025-06-26",
+    "license": "Apache-2.0",
+    "desc": "An AI agent development platform with all-in-one visual tools, simplifying agent creation, debugging, and deployment lik",
+    "url": "https://github.com/coze-dev/coze-studio",
+    "size_kb": 75492
+   },
+   {
+    "full_name": "datawhalechina/easy-vibe",
+    "stars": 20576,
+    "created": "2025-12-28",
+    "license": null,
+    "desc": "💻  Vibe Coding 101｜Your First Course For AI Product Builders.",
+    "url": "https://github.com/datawhalechina/easy-vibe",
+    "size_kb": 773116
+   },
+   {
+    "full_name": "The-Pocket/PocketFlow",
+    "stars": 11366,
+    "created": "2024-12-24",
+    "license": "MIT",
+    "desc": "Pocket Flow: 100-line LLM framework. Let Agents build Agents!",
+    "url": "https://github.com/The-Pocket/PocketFlow",
+    "size_kb": 51822
+   },
+   {
+    "full_name": "alibaba/spring-ai-alibaba",
+    "stars": 11219,
+    "created": "2024-09-09",
+    "license": "Apache-2.0",
+    "desc": "Agentic AI Framework for Java Developers",
+    "url": "https://github.com/alibaba/spring-ai-alibaba",
+    "size_kb": 234290
+   },
+   {
+    "full_name": "iflytek/astron-agent",
+    "stars": 8936,
+    "created": "2025-09-19",
+    "license": "Apache-2.0",
+    "desc": "Enterprise-grade, commercial-friendly agentic workflow platform for building next-generation SuperAgents.",
+    "url": "https://github.com/iflytek/astron-agent",
+    "size_kb": 115953
+   },
+   {
+    "full_name": "bytedance/flowgram.ai",
+    "stars": 8634,
+    "created": "2025-02-17",
+    "license": "MIT",
+    "desc": "FlowGram is an extensible workflow development framework with built-in canvas, form, variable, and materials that helps ",
+    "url": "https://github.com/bytedance/flowgram.ai",
+    "size_kb": 114359
+   },
+   {
+    "full_name": "refly-ai/refly",
+    "stars": 7573,
+    "created": "2024-02-19",
+    "license": "NOASSERTION",
+    "desc": "The first open-source agent skills builder. Define skills by vibe workflow, run on Claude Code, Cursor, Codex & more. Bu",
+    "url": "https://github.com/refly-ai/refly",
+    "size_kb": 134761
+   },
+   {
+    "full_name": "KKKKhazix/agent-autoloop",
+    "stars": 7094,
+    "created": "2026-11-03",
+    "license": "MIT",
+    "desc": "让你的命令行 Agent 在后台自己接活、自己跟进到底；平时不烦你，遇到拿不准的事才发卡片找你拍板。",
+    "url": "https://github.com/KKKKhazix/agent-autoloop",
+    "size_kb": 2185
+   },
+   {
+    "full_name": "UfoMiao/zcf",
+    "stars": 6060,
+    "created": "2025-07-30",
+    "license": "MIT",
+    "desc": "Zero-Config Code Flow for Claude code & Codex",
+    "url": "https://github.com/UfoMiao/zcf",
+    "size_kb": 27995
+   },
+   {
+    "full_name": "fengshao1227/ccg-workflow",
+    "stars": 5995,
+    "created": "2026-01-04",
+    "license": "MIT",
+    "desc": "多模型协作工作流引擎 — /ccg:go 一个命令，AI 自动分析意图、选择策略、编排 Codex + Gemini + Claude 协作执行",
+    "url": "https://github.com/fengshao1227/ccg-workflow",
+    "size_kb": 41446
+   },
+   {
+    "full_name": "PySpur-Dev/pyspur",
+    "stars": 5807,
+    "created": "2024-09-23",
+    "license": "Apache-2.0",
+    "desc": "A visual playground for agentic workflows: Iterate over your agents 10x faster",
+    "url": "https://github.com/PySpur-Dev/pyspur",
+    "size_kb": 86742
+   },
+   {
+    "full_name": "dtyq/magic",
+    "stars": 5095,
+    "created": "2025-05-14",
+    "license": "NOASSERTION",
+    "desc": "Magicrew. The first open-source all-in-one AI productivity platform (Generalist AI Agent + Workflow Engine + IM + Online",
+    "url": "https://github.com/dtyq/magic",
+    "size_kb": 182112
+   },
+   {
+    "full_name": "FellouAI/eko",
+    "stars": 4962,
+    "created": "2024-11-23",
+    "license": "MIT",
+    "desc": "Eko (Eko Keeps Operating) - Build Production-ready Agentic Workflow with Natural Language - eko.fellou.ai",
+    "url": "https://github.com/FellouAI/eko",
+    "size_kb": 2850
+   },
+   {
+    "full_name": "ucbepic/docetl",
+    "stars": 4300,
+    "created": "2024-07-09",
+    "license": "MIT",
+    "desc": "A system for agentic LLM-powered data processing and ETL",
+    "url": "https://github.com/ucbepic/docetl",
+    "size_kb": 89888
+   },
+   {
+    "full_name": "HughYau/qiushi-skill",
+    "stars": 3973,
+    "created": "2026-03-25",
+    "license": "MIT",
+    "desc": "Qiushi-Skill: Build agents that investigate first, focus on the main contradiction, validate in practice, and keep pushi",
+    "url": "https://github.com/HughYau/qiushi-skill",
+    "size_kb": 3859
+   },
+   {
+    "full_name": "AlephAITech/WorkBuddyGuide",
+    "stars": 3947,
+    "created": "2026-07-10",
+    "license": "MIT",
+    "desc": "A practical, open-source guide to mastering WorkBuddy through real-world workflows.开源的 WorkBuddy 实战蓝皮书：教程、真实工作流、Skills、M",
+    "url": "https://github.com/AlephAITech/WorkBuddyGuide",
+    "size_kb": 160282
+   },
+   {
+    "full_name": "Netflix/maestro",
+    "stars": 3863,
+    "created": "2024-04-17",
+    "license": "Apache-2.0",
+    "desc": "Maestro: Netflix’s Workflow Orchestrator",
+    "url": "https://github.com/Netflix/maestro",
+    "size_kb": 2760
+   },
+   {
+    "full_name": "LLMQuant/quant-mind",
+    "stars": 3287,
+    "created": "2025-03-14",
+    "license": "MIT",
+    "desc": "QuantMind is an open source agent-native knowledge extraction and retrieval framework for quantitative finance.",
+    "url": "https://github.com/LLMQuant/quant-mind",
+    "size_kb": 16055
+   },
+   {
+    "full_name": "rohitg00/pro-workflow",
+    "stars": 2975,
+    "created": "2026-02-01",
+    "license": null,
+    "desc": "Claude Code learns from your corrections: self-correcting memory that compounds over 50+ sessions. Context engineering, ",
+    "url": "https://github.com/rohitg00/pro-workflow",
+    "size_kb": 586
+   },
+   {
+    "full_name": "om-ai-lab/OmAgent",
+    "stars": 2671,
+    "created": "2024-07-04",
+    "license": "Apache-2.0",
+    "desc": "[EMNLP-2024] Build multimodal language agents for fast prototype and production",
+    "url": "https://github.com/om-ai-lab/OmAgent",
+    "size_kb": 11984
+   },
+   {
+    "full_name": "data-infra/cube-studio",
+    "stars": 2640,
+    "created": "2024-07-02",
+    "license": "NOASSERTION",
+    "desc": "cubestudio开源云原生一站式机器学习/深度学习/大模型AI平台/MaaS/mlops/人工智能平台/训推平台，算法全链路流程，多租户，算力租赁平台，token中转，拖拉拽任务流pipeline编排，多机多卡分布式训练，超参搜索，推理",
+    "url": "https://github.com/data-infra/cube-studio",
+    "size_kb": 38238
+   },
+   {
+    "full_name": "jnMetaCode/agency-orchestrator",
+    "stars": 2521,
+    "created": "2026-03-21",
+    "license": "Apache-2.0",
+    "desc": "🚀 One sentence → your one-person company of AI experts → complete deliverable in minutes. 276 CN + 184 EN + 5 more langu",
+    "url": "https://github.com/jnMetaCode/agency-orchestrator",
+    "size_kb": 76093
+   },
+   {
+    "full_name": "heshengtao/comfyui_LLM_party",
+    "stars": 2393,
+    "created": "2024-04-13",
+    "license": "AGPL-3.0",
+    "desc": "LLM Agent Framework in ComfyUI includes MCP sever, Omost,GPT-sovits, ChatTTS,GOT-OCR2.0, and FLUX prompt nodes,access to",
+    "url": "https://github.com/heshengtao/comfyui_LLM_party",
+    "size_kb": 142610
+   },
+   {
+    "full_name": "UnicomAI/wanwu",
+    "stars": 2390,
+    "created": "2025-06-06",
+    "license": "Apache-2.0",
+    "desc": "China Unicom's Yuanjing Wanwu Agent Platform is an enterprise-grade, multi-tenant AI agent development platform. It help",
+    "url": "https://github.com/UnicomAI/wanwu",
+    "size_kb": 388030
+   },
+   {
+    "full_name": "ai-for-developers/awesome-ai-coding-tools",
+    "stars": 2337,
+    "created": "2025-06-27",
+    "license": "MIT",
+    "desc": "A curated list of AI-powered coding tools",
+    "url": "https://github.com/ai-for-developers/awesome-ai-coding-tools",
+    "size_kb": 2108
+   },
+   {
+    "full_name": "langgraph4j/langgraph4j",
+    "stars": 2136,
+    "created": "2024-03-18",
+    "license": "MIT",
+    "desc": "🚀 LangGraph for Java is a library for Graph Engineering, designed to build sophisticated AI agentic architectures within",
+    "url": "https://github.com/langgraph4j/langgraph4j",
+    "size_kb": 95663
+   },
+   {
+    "full_name": "zhimaAi/chatwiki",
+    "stars": 2123,
+    "created": "2024-07-03",
+    "license": "NOASSERTION",
+    "desc": "ChatWiki 微信公众号的AI知识库工作流Agent平台，RAG大模型AI客服机器人，致力于成为垂直领域的coze、n8n。",
+    "url": "https://github.com/zhimaAi/chatwiki",
+    "size_kb": 1576138
+   },
+   {
+    "full_name": "zhnt/loushang",
+    "stars": 2108,
+    "created": "2026-05-29",
+    "license": "Apache-2.0",
+    "desc": "AI-native agent harness for coding workflows by python: multi-model LLM orchestration, stateful sessions, tool governanc",
+    "url": "https://github.com/zhnt/loushang",
+    "size_kb": 48209
+   },
+   {
+    "full_name": "westpoint-io/mimik",
+    "stars": 1970,
+    "created": "2026-03-20",
+    "license": "MIT",
+    "desc": "🎬 A browser extension and desktop app that turns your clicks into step-by-step guides with annotated screenshots 📖",
+    "url": "https://github.com/westpoint-io/mimik",
+    "size_kb": 29758
+   },
+   {
+    "full_name": "agentjido/jido",
+    "stars": 1933,
+    "created": "2024-12-16",
+    "license": "Apache-2.0",
+    "desc": "🤖 Autonomous agent framework for Elixir. Built for distributed, autonomous behavior and dynamic workflows.",
+    "url": "https://github.com/agentjido/jido",
+    "size_kb": 18843
+   },
+   {
+    "full_name": "steven-jianhao-li/zotero-AI-Butler",
+    "stars": 1923,
+    "created": "2025-10-29",
+    "license": "AGPL-3.0",
+    "desc": "【Zotero AI 管家】调用大模型，自动精读论文库里的论文，总结为Zotero笔记。支持主流大模型平台！您只需像往常一样把文献丢进 Zotero， 管家会自动帮您精读论文，将文章揉碎了总结为笔记，让您“十分钟完全了解”这篇论文！",
+    "url": "https://github.com/steven-jianhao-li/zotero-AI-Butler",
+    "size_kb": 49606
+   },
+   {
+    "full_name": "inkeep/agents",
+    "stars": 1506,
+    "created": "2025-09-05",
+    "license": "NOASSERTION",
+    "desc": "Create AI Agents in a No-Code Visual Builder or TypeScript SDK with full 2-way sync. For shipping AI assistants and mult",
+    "url": "https://github.com/inkeep/agents",
+    "size_kb": 358418
+   },
+   {
+    "full_name": "limecloud/lime",
+    "stars": 1499,
+    "created": "2025-12-13",
+    "license": "GPL-3.0",
+    "desc": "Full-stack AI agent for coding, files, terminals, tools, research, content, multimodal work, and multi-agent workflows.",
+    "url": "https://github.com/limecloud/lime",
+    "size_kb": 444811
+   },
+   {
+    "full_name": "CloudAI-X/claude-workflow-v2",
+    "stars": 1422,
+    "created": "2026-01-01",
+    "license": "MIT",
+    "desc": "Universal Claude Code workflow plugin with agents, skills, hooks, and commands",
+    "url": "https://github.com/CloudAI-X/claude-workflow-v2",
+    "size_kb": 300
+   },
+   {
+    "full_name": "prefect-archive/ControlFlow",
+    "stars": 1382,
+    "created": "2024-04-01",
+    "license": "Apache-2.0",
+    "desc": "🦾 Take control of your AI agents",
+    "url": "https://github.com/prefect-archive/ControlFlow",
+    "size_kb": 6965
+   },
+   {
+    "full_name": "openworkflowdev/openworkflow",
+    "stars": 1359,
+    "created": "2025-10-25",
+    "license": "Apache-2.0",
+    "desc": "Open-source TypeScript framework for building durable, resumable workflows. Supports Node.js and Bun.",
+    "url": "https://github.com/openworkflowdev/openworkflow",
+    "size_kb": 7535
+   },
+   {
+    "full_name": "ChaoMixian/vFlow",
+    "stars": 1341,
+    "created": "2025-09-04",
+    "license": "GPL-2.0",
+    "desc": "vFlow 是一款为 Android 平台设计的、强大且高度可扩展的自动化工具。它允许你通过图形化界面，将一系列“动作模块”自由组合成强大的“工作流”，从而自动完成各种日常的、重复性的屏幕操作任务。",
+    "url": "https://github.com/ChaoMixian/vFlow",
+    "size_kb": 57502
+   },
+   {
+    "full_name": "ZHangZHengEric/Sage",
+    "stars": 1228,
+    "created": "2025-05-25",
+    "license": "MIT",
+    "desc": "An RSI Agent Harness for running, evaluating, and evolving agents—with tools, skills, MCP, stateful execution, and multi",
+    "url": "https://github.com/ZHangZHengEric/Sage",
+    "size_kb": 93946
+   },
+   {
+    "full_name": "jieyefriic/rp-engine",
+    "stars": 1206,
+    "created": "2026-01-19",
+    "license": "Apache-2.0",
+    "desc": "YAML-native agent workflow execution engine, written in Rust",
+    "url": "https://github.com/jieyefriic/rp-engine",
+    "size_kb": 1525
+   },
+   {
+    "full_name": "keinsaasforever/better-chatbot",
+    "stars": 1197,
+    "created": "2025-04-13",
+    "license": "MIT",
+    "desc": "Formerly Better Chatbot. Navigator is an open-source AI workspace for agents, MCP and workflow automation.",
+    "url": "https://github.com/keinsaasforever/better-chatbot",
+    "size_kb": 32619
+   },
+   {
+    "full_name": "dabingfy-dot/solo-to-team-skills",
+    "stars": 1171,
+    "created": "2026-11-07",
+    "license": "MIT",
+    "desc": "Human-led MAS toolkit: 16 roles, 6 group templates, four platform bundles, evidence-based review and handoff. 一人成队：一个人统筹",
+    "url": "https://github.com/dabingfy-dot/solo-to-team-skills",
+    "size_kb": 53262
+   },
+   {
+    "full_name": "hexabot-ai/Hexabot",
+    "stars": 1165,
+    "created": "2024-09-09",
+    "license": "NOASSERTION",
+    "desc": "Hexabot v3 is an AI workflow automation platform, combining workflows, actions, agents, and conversational channels in o",
+    "url": "https://github.com/hexabot-ai/Hexabot",
+    "size_kb": 56118
+   },
+   {
+    "full_name": "autokitteh/autokitteh",
+    "stars": 1138,
+    "created": "2024-02-17",
+    "license": "Apache-2.0",
+    "desc": "Durable workflow automation in just a few lines of code",
+    "url": "https://github.com/autokitteh/autokitteh",
+    "size_kb": 14734
+   },
+   {
+    "full_name": "Onelevenvy/flock",
+    "stars": 1131,
+    "created": "2024-09-04",
+    "license": "Apache-2.0",
+    "desc": "A desktop multi-agent harness built with Rust, Tauri, and React, powered by langgraph-rust.",
+    "url": "https://github.com/Onelevenvy/flock",
+    "size_kb": 13436
+   },
+   {
+    "full_name": "ShaikhWarsi/free-ai-tools",
+    "stars": 1129,
+    "created": "2026-04-11",
+    "license": "MIT",
+    "desc": "Curated list of free and low cost AI tools, LLM APIs, IDEs, agents, and infrastructure for building real AI apps",
+    "url": "https://github.com/ShaikhWarsi/free-ai-tools",
+    "size_kb": 339
+   },
+   {
+    "full_name": "w8123/EnterpriseAgentFramework",
+    "stars": 1115,
+    "created": "2026-04-02",
+    "license": "MIT",
+    "desc": "ReachAI企业级智能体开发平台：快速、安全完成已有业务系统智能化改造，让 AI 在 OA、ERP、CRM 等原系统中查数据、填表单、办业务。ReachAI: Quickly and securely bring AI to existi",
+    "url": "https://github.com/w8123/EnterpriseAgentFramework",
+    "size_kb": 361866
+   },
+   {
+    "full_name": "EmbeddedLLM/JamAIBase",
+    "stars": 1103,
+    "created": "2024-05-30",
+    "license": "Apache-2.0",
+    "desc": "The collaborative spreadsheet for AI. Chain cells into powerful pipelines, experiment with prompts and models, and evalu",
+    "url": "https://github.com/EmbeddedLLM/JamAIBase",
+    "size_kb": 18221
+   },
+   {
+    "full_name": "bubblelabai/BubbleLab",
+    "stars": 1099,
+    "created": "2025-10-02",
+    "license": "Apache-2.0",
+    "desc": "Open-core workflow engine powering Bubble Lab — and fully runnable, hostable, and extensible on its own.",
+    "url": "https://github.com/bubblelabai/BubbleLab",
+    "size_kb": 40678
+   },
+   {
+    "full_name": "lmy414/ai-chan-sheets",
+    "stars": 1097,
+    "created": "2026-10-08",
+    "license": "NOASSERTION",
+    "desc": "基于 ZipZipPipe（胖次狐）AI 娘立绘的横版完整设定图补全：拆解为三视图/表情/服装/道具独立素材，推定补全侧背面，原生像素 1:1 拼接。CC BY-NC-SA 4.0 非商业。",
+    "url": "https://github.com/lmy414/ai-chan-sheets",
+    "size_kb": 1283146
+   },
+   {
+    "full_name": "doccker/cc-use-exp",
+    "stars": 1058,
+    "created": "2026-01-04",
+    "license": "NOASSERTION",
+    "desc": "⛔ No longer maintained → dev-agent-kit/recipes  让 Claude Code、Antigravity、Gemini CLI、Codex、Cursor 开箱即用的分层配置模板，总结十多年的日常开发",
+    "url": "https://github.com/doccker/cc-use-exp",
+    "size_kb": 3416
+   },
+   {
+    "full_name": "Swayingleaves/novanova-studio",
+    "stars": 1054,
+    "created": "2026-07-22",
+    "license": "MIT",
+    "desc": "[NovaNova Studio] 一个 Agent 驱动的集 AI图片生成、AI视频生成、无限画布、自定义模型 API 、AI漫剧、AI短剧、小说解析剧本、小说转短剧、3D导演台、用户管理、积分管理于一体的全流程开源平台",
+    "url": "https://github.com/Swayingleaves/novanova-studio",
+    "size_kb": 519884
+   },
+   {
+    "full_name": "tong-io/tongflow",
+    "stars": 1049,
+    "created": "2026-04-08",
+    "license": "AGPL-3.0",
+    "desc": "Agent-Human-Friendly, Modality-First, Enterprise-Level GenAI Workflow Platform",
+    "url": "https://github.com/tong-io/tongflow",
+    "size_kb": 7536
+   },
+   {
+    "full_name": "agent-sh/agentsys",
+    "stars": 1032,
+    "created": "2026-01-15",
+    "license": "MIT",
+    "desc": "AI writes code. This automates everything else · 24 plugins · 49 agents · 44 skills · for Claude Code, OpenCode, Codex, ",
+    "url": "https://github.com/agent-sh/agentsys",
+    "size_kb": 5513
+   },
+   {
+    "full_name": "GML-MMGroup/AdCraft",
+    "stars": 1014,
+    "created": "2026-07-02",
+    "license": "NOASSERTION",
+    "desc": "AdCraft — 首个面向营销广告的 Agentic 视频制作平台。无限画布 · 拉片复刻 · 全流程自动化，从创意到成片一站直达。AdCraft — The first agentic video production platform",
+    "url": "https://github.com/GML-MMGroup/AdCraft",
+    "size_kb": 319380
+   }
+  ]
+ },
+ "low-code": {
+  "total": 17,
+  "items": [
+   {
+    "full_name": "simstudioai/sim",
+    "stars": 30256,
+    "created": "2025-01-05",
+    "license": "Apache-2.0",
+    "desc": "Sim is the collaborative workspace to build, deploy, and monitor AI agents and workflows. Used by 100,000+ builders.",
+    "url": "https://github.com/simstudioai/sim",
+    "size_kb": 810436
+   },
+   {
+    "full_name": "enescingoz/awesome-n8n-templates",
+    "stars": 26681,
+    "created": "2025-05-08",
+    "license": "NOASSERTION",
+    "desc": "280+ free n8n automation templates — ready-to-use workflows for Gmail, Telegram, Slack, Discord, WhatsApp, Google Drive,",
+    "url": "https://github.com/enescingoz/awesome-n8n-templates",
+    "size_kb": 4639
+   },
+   {
+    "full_name": "datawhalechina/easy-vibe",
+    "stars": 20576,
+    "created": "2025-12-28",
+    "license": null,
+    "desc": "💻  Vibe Coding 101｜Your First Course For AI Product Builders.",
+    "url": "https://github.com/datawhalechina/easy-vibe",
+    "size_kb": 773116
+   },
+   {
+    "full_name": "n8n-io/self-hosted-ai-starter-kit",
+    "stars": 15420,
+    "created": "2024-02-23",
+    "license": "Apache-2.0",
+    "desc": "The Self-hosted AI Starter Kit is an open-source template that quickly sets up a local AI environment. Curated by n8n, i",
+    "url": "https://github.com/n8n-io/self-hosted-ai-starter-kit",
+    "size_kb": 4595
+   },
+   {
+    "full_name": "iflytek/astron-agent",
+    "stars": 8936,
+    "created": "2025-09-19",
+    "license": "Apache-2.0",
+    "desc": "Enterprise-grade, commercial-friendly agentic workflow platform for building next-generation SuperAgents.",
+    "url": "https://github.com/iflytek/astron-agent",
+    "size_kb": 115953
+   },
+   {
+    "full_name": "iflytek/astron-rpa",
+    "stars": 5249,
+    "created": "2025-09-20",
+    "license": "Apache-2.0",
+    "desc": "Agent-ready RPA suite with out-of-the-box automation tools. Built for individuals and enterprises.",
+    "url": "https://github.com/iflytek/astron-rpa",
+    "size_kb": 205814
+   },
+   {
+    "full_name": "dtyq/magic",
+    "stars": 5095,
+    "created": "2025-05-14",
+    "license": "NOASSERTION",
+    "desc": "Magicrew. The first open-source all-in-one AI productivity platform (Generalist AI Agent + Workflow Engine + IM + Online",
+    "url": "https://github.com/dtyq/magic",
+    "size_kb": 182112
+   },
+   {
+    "full_name": "TracecatHQ/tracecat",
+    "stars": 3921,
+    "created": "2024-02-27",
+    "license": "AGPL-3.0",
+    "desc": "Open-source agentic security automation platform.",
+    "url": "https://github.com/TracecatHQ/tracecat",
+    "size_kb": 283908
+   },
+   {
+    "full_name": "oinone/oinone-pamirs",
+    "stars": 2338,
+    "created": "2025-05-10",
+    "license": "AGPL-3.0",
+    "desc": "Oinone is an AI‑Powered low‑code framework that unifies AI and developers around a shared metadata model to build mainta",
+    "url": "https://github.com/oinone/oinone-pamirs",
+    "size_kb": 12518
+   },
+   {
+    "full_name": "EtienneLescot/n8n-as-code",
+    "stars": 1679,
+    "created": "2026-01-03",
+    "license": "MIT",
+    "desc": "Give your AI agent n8n superpowers. 537 nodes with full schemas, 7,700+ templates, Git-like sync, and TypeScript workflo",
+    "url": "https://github.com/EtienneLescot/n8n-as-code",
+    "size_kb": 85614
+   },
+   {
+    "full_name": "slothflowlabs/duckle",
+    "stars": 1574,
+    "created": "2026-05-21",
+    "license": "Apache-2.0",
+    "desc": "Open-source ETL/ELT you deploy on your own servers or cloud. Built on DuckDB: no-code/low-code visual pipelines or SQL, ",
+    "url": "https://github.com/slothflowlabs/duckle",
+    "size_kb": 115671
+   },
+   {
+    "full_name": "inkeep/agents",
+    "stars": 1506,
+    "created": "2025-09-05",
+    "license": "NOASSERTION",
+    "desc": "Create AI Agents in a No-Code Visual Builder or TypeScript SDK with full 2-way sync. For shipping AI assistants and mult",
+    "url": "https://github.com/inkeep/agents",
+    "size_kb": 358418
+   },
+   {
+    "full_name": "ModelEngine-Group/app-platform",
+    "stars": 1454,
+    "created": "2025-03-31",
+    "license": "MIT",
+    "desc": "AppPlatform 是一个前沿的大模型应用工程，旨在通过集成的声明式编程和低代码配置工具，简化和优化大模型的训练与推理应用的开发过程。本工程为软件工程师和产品经理提供一个强大的、可扩展的环境，以支持从概念到部署的全流程 AI 应用开发。",
+    "url": "https://github.com/ModelEngine-Group/app-platform",
+    "size_kb": 29453
+   },
+   {
+    "full_name": "keinsaasforever/better-chatbot",
+    "stars": 1197,
+    "created": "2025-04-13",
+    "license": "MIT",
+    "desc": "Formerly Better Chatbot. Navigator is an open-source AI workspace for agents, MCP and workflow automation.",
+    "url": "https://github.com/keinsaasforever/better-chatbot",
+    "size_kb": 32619
+   },
+   {
+    "full_name": "tegojs/tego",
+    "stars": 1106,
+    "created": "2024-10-15",
+    "license": "Apache-2.0",
+    "desc": "Tego is a pluggable Node.js framework for building customizable development platforms. It enables developers to create t",
+    "url": "https://github.com/tegojs/tego",
+    "size_kb": 205595
+   },
+   {
+    "full_name": "openops-cloud/openops",
+    "stars": 1086,
+    "created": "2025-03-09",
+    "license": "NOASSERTION",
+    "desc": "The batteries-included, No-Code FinOps automation platform, with the AI you trust.",
+    "url": "https://github.com/openops-cloud/openops",
+    "size_kb": 42932
+   },
+   {
+    "full_name": "StreetLamb/tribe",
+    "stars": 1084,
+    "created": "2024-03-24",
+    "license": "MIT",
+    "desc": "Low code tool to rapidly build and coordinate multi-agent teams",
+    "url": "https://github.com/StreetLamb/tribe",
+    "size_kb": 13204
+   }
+  ]
+ },
+ "file-management": {
+  "total": 5,
+  "items": [
+   {
+    "full_name": "Tianyu199509/DeskBox",
+    "stars": 10320,
+    "created": "2026-06-11",
+    "license": "GPL-3.0",
+    "desc": "A free, open-source Windows desktop organizer with native-feeling WinUI 3 widgets.",
+    "url": "https://github.com/Tianyu199509/DeskBox",
+    "size_kb": 169717
+   },
+   {
+    "full_name": "ozgrozer/ai-renamer",
+    "stars": 2137,
+    "created": "2024-07-07",
+    "license": "GPL-3.0",
+    "desc": "A Node.js CLI that uses Ollama and LM Studio models (Llava, Gemma, Llama etc.) to intelligently rename files by their co",
+    "url": "https://github.com/ozgrozer/ai-renamer",
+    "size_kb": 2730
+   },
+   {
+    "full_name": "nimbusdotstorage/Nimbus",
+    "stars": 1963,
+    "created": "2025-05-21",
+    "license": "Apache-2.0",
+    "desc": "The future of file storage",
+    "url": "https://github.com/nimbusdotstorage/Nimbus",
+    "size_kb": 29223
+   },
+   {
+    "full_name": "hyperfield/ai-file-sorter",
+    "stars": 1950,
+    "created": "2025-01-30",
+    "license": "AGPL-3.0",
+    "desc": "Cross-platform desktop application for content-aware file organization and renaming. Supports local and remote LLMs, pre",
+    "url": "https://github.com/hyperfield/ai-file-sorter",
+    "size_kb": 91534
+   },
+   {
+    "full_name": "hsr88/mouzi",
+    "stars": 1061,
+    "created": "2026-05-09",
+    "license": "MIT",
+    "desc": "A free, privacy-first automatic file organizer that quietly sorts your Downloads folder from the system tray.",
+    "url": "https://github.com/hsr88/mouzi",
+    "size_kb": 968814
+   }
+  ]
+ },
+ "identity": {
+  "total": 2,
+  "items": [
+   {
+    "full_name": "microsoft/Security-101",
+    "stars": 7103,
+    "created": "2024-01-31",
+    "license": "CC0-1.0",
+    "desc": "8 Lessons, Kick-start Your Cybersecurity Learning.",
+    "url": "https://github.com/microsoft/Security-101",
+    "size_kb": 229053
+   },
+   {
+    "full_name": "microsoft/winappCli",
+    "stars": 1407,
+    "created": "2025-07-30",
+    "license": "MIT",
+    "desc": "winapp, the Windows App Development CLI, is a single command-line interface for managing Windows SDKs, packaging, genera",
+    "url": "https://github.com/microsoft/winappCli",
+    "size_kb": 50322
+   }
+  ]
+ },
+ "data-engineering": {
+  "total": 14,
+  "items": [
+   {
+    "full_name": "semantica-agi/semantica",
+    "stars": 14956,
+    "created": "2025-06-25",
+    "license": "MIT",
+    "desc": "Graph-Native Semantic Layer for Trustworthy Enterprise AI ",
+    "url": "https://github.com/semantica-agi/semantica",
+    "size_kb": 52235
+   },
+   {
+    "full_name": "cocoindex-io/cocoindex",
+    "stars": 11991,
+    "created": "2025-03-03",
+    "license": "Apache-2.0",
+    "desc": "Incremental engine for long horizon agents 🌟 Star if you like it!",
+    "url": "https://github.com/cocoindex-io/cocoindex",
+    "size_kb": 125354
+   },
+   {
+    "full_name": "Zipstack/unstract",
+    "stars": 7494,
+    "created": "2024-02-21",
+    "license": "AGPL-3.0",
+    "desc": "LLM-Driven Extraction of Unstructured Data — Built for API Deployments & ETL Pipeline Workflows",
+    "url": "https://github.com/Zipstack/unstract",
+    "size_kb": 115269
+   },
+   {
+    "full_name": "ruc-datalab/DeepAnalyze",
+    "stars": 4867,
+    "created": "2025-10-11",
+    "license": "MIT",
+    "desc": "DeepAnalyze is the first agentic LLM for autonomous data science. 🎈你的AI数据分析师，自动分析大量数据，一键生成专业分析报告！",
+    "url": "https://github.com/ruc-datalab/DeepAnalyze",
+    "size_kb": 58754
+   },
+   {
+    "full_name": "Netflix/maestro",
+    "stars": 3863,
+    "created": "2024-04-17",
+    "license": "Apache-2.0",
+    "desc": "Maestro: Netflix’s Workflow Orchestrator",
+    "url": "https://github.com/Netflix/maestro",
+    "size_kb": 2760
+   },
+   {
+    "full_name": "itsdecodingai/second-brain-ai-assistant-course",
+    "stars": 3154,
+    "created": "2024-12-30",
+    "license": "MIT",
+    "desc": "Learn to build your Second Brain AI assistant with LLMs, agents, RAG, fine-tuning, LLMOps and AI systems techniques.",
+    "url": "https://github.com/itsdecodingai/second-brain-ai-assistant-course",
+    "size_kb": 174371
+   },
+   {
+    "full_name": "Zleap-AI/SAG",
+    "stars": 3044,
+    "created": "2025-11-07",
+    "license": "MIT",
+    "desc": "A new SOTA for RAG — an original retrieval architecture and an open-source knowledge base for humans and agents.",
+    "url": "https://github.com/Zleap-AI/SAG",
+    "size_kb": 53982
+   },
+   {
+    "full_name": "getnao/nao",
+    "stars": 2050,
+    "created": "2025-12-30",
+    "license": "NOASSERTION",
+    "desc": "👾 nao is the #1 open source agentic BI. (1) Create context with nao-core cli, (2) deploy nao chat interface for everyone",
+    "url": "https://github.com/getnao/nao",
+    "size_kb": 59296
+   },
+   {
+    "full_name": "DataWithBaraa/sql-ultimate-course",
+    "stars": 1741,
+    "created": "2025-03-18",
+    "license": "MIT",
+    "desc": "The materials of the free 30-hour SQL course: the databases for SQL Server, MySQL and PostgreSQL, every query of the 41 ",
+    "url": "https://github.com/DataWithBaraa/sql-ultimate-course",
+    "size_kb": 207697
+   },
+   {
+    "full_name": "Kaelio/ktx",
+    "stars": 1648,
+    "created": "2026-05-10",
+    "license": "Apache-2.0",
+    "desc": "ktx is an executable context layer for data and analytics agents 🐙 Allow Claude Code, Codex, or other AI agents to query",
+    "url": "https://github.com/Kaelio/ktx",
+    "size_kb": 12117
+   },
+   {
+    "full_name": "slothflowlabs/duckle",
+    "stars": 1574,
+    "created": "2026-05-21",
+    "license": "Apache-2.0",
+    "desc": "Open-source ETL/ELT you deploy on your own servers or cloud. Built on DuckDB: no-code/low-code visual pipelines or SQL, ",
+    "url": "https://github.com/slothflowlabs/duckle",
+    "size_kb": 115671
+   },
+   {
+    "full_name": "pyper-dev/pyper",
+    "stars": 1517,
+    "created": "2024-05-22",
+    "license": "MIT",
+    "desc": "Concurrent Python made simple",
+    "url": "https://github.com/pyper-dev/pyper",
+    "size_kb": 473
+   },
+   {
+    "full_name": "ashishps1/awesome-engineering-articles",
+    "stars": 1501,
+    "created": "2026-02-15",
+    "license": "MIT",
+    "desc": "A curated collection of 300+ engineering blog articles from top tech companies. Learn how the best engineering teams sol",
+    "url": "https://github.com/ashishps1/awesome-engineering-articles",
+    "size_kb": 68
+   },
+   {
+    "full_name": "DataWithBaraa/sql-data-warehouse-project",
+    "stars": 1103,
+    "created": "2024-12-30",
+    "license": "MIT",
+    "desc": "Build a data warehouse in SQL Server from two source systems, a CRM and an ERP, through bronze, silver and gold. The fil",
+    "url": "https://github.com/DataWithBaraa/sql-data-warehouse-project",
+    "size_kb": 30151
+   }
+  ]
+ },
+ "ai-agent": {
+  "total": 309,
+  "items": [
+   {
+    "full_name": "NousResearch/hermes-agent",
+    "stars": 268168,
+    "created": "2025-07-22",
+    "license": "MIT",
+    "desc": "The agent that grows with you",
+    "url": "https://github.com/NousResearch/hermes-agent",
+    "size_kb": 1592794
+   },
+   {
+    "full_name": "Panniantong/Agent-Reach",
+    "stars": 117059,
+    "created": "2026-02-24",
+    "license": "MIT",
+    "desc": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongSh",
+    "url": "https://github.com/Panniantong/Agent-Reach",
+    "size_kb": 3357
+   },
+   {
+    "full_name": "career-ops-hq/career-ops",
+    "stars": 86408,
+    "created": "2026-04-04",
+    "license": "MIT",
+    "desc": "Open-source AI job search agent and job finder: scan job boards, score each job 1-5 against your CV before you apply, ta",
+    "url": "https://github.com/career-ops-hq/career-ops",
+    "size_kb": 170869
+   },
+   {
+    "full_name": "hugohe3/ppt-master",
+    "stars": 82284,
+    "created": "2025-12-10",
+    "license": "MIT",
+    "desc": "AI turns documents or topics into real, native PowerPoint decks—with native shapes, transitions and animations, data-bac",
+    "url": "https://github.com/hugohe3/ppt-master",
+    "size_kb": 141634
+   },
+   {
+    "full_name": "shareAI-lab/learn-claude-code",
+    "stars": 81298,
+    "created": "2025-06-29",
+    "license": "MIT",
+    "desc": "Bash is all you need -  A nano claude code–like 「agent harness」, built from 0 to 1",
+    "url": "https://github.com/shareAI-lab/learn-claude-code",
+    "size_kb": 6669
+   },
+   {
+    "full_name": "ZhuLinsen/daily_stock_analysis",
+    "stars": 75901,
+    "created": "2026-01-10",
+    "license": "MIT",
+    "desc": "LLM 驱动的多市场股票智能分析系统：多源行情、实时新闻、决策看板与自动推送，支持零成本定时运行。  LLM-powered multi-market stock analysis system with multi-source mark",
+    "url": "https://github.com/ZhuLinsen/daily_stock_analysis",
+    "size_kb": 127334
+   },
+   {
+    "full_name": "bojieli/ai-agent-book",
+    "stars": 60746,
+    "created": "2025-09-09",
+    "license": "Apache-2.0",
+    "desc": "《深入理解 AI Agent：设计原理与工程实践》（李博杰 著）开源主仓库：全书正文、编译版 PDF 与按章配套代码",
+    "url": "https://github.com/bojieli/ai-agent-book",
+    "size_kb": 846930
+   },
+   {
+    "full_name": "HKUDS/nanobot",
+    "stars": 50541,
+    "created": "2026-02-01",
+    "license": "MIT",
+    "desc": "Your lightweight open-source personal agent.",
+    "url": "https://github.com/HKUDS/nanobot",
+    "size_kb": 94787
+   },
+   {
+    "full_name": "codewhale-hq/Codewhale",
+    "stars": 41212,
+    "created": "2026-01-19",
+    "license": "MIT",
+    "desc": "Open-source Rust coding agent for terminal, web, and desktop. Any model, multi-agent fleets, MCP & plugins, OS sandboxin",
+    "url": "https://github.com/codewhale-hq/Codewhale",
+    "size_kb": 428195
+   },
+   {
+    "full_name": "can1357/oh-my-pi",
+    "stars": 40487,
+    "created": "2025-12-31",
+    "license": "MIT",
+    "desc": "⌥ Coding agent with the IDE wired in. Built by Stencil Labs.",
+    "url": "https://github.com/can1357/oh-my-pi",
+    "size_kb": 920603
+   },
+   {
+    "full_name": "HKUDS/Vibe-Trading",
+    "stars": 39598,
+    "created": "2026-04-01",
+    "license": "MIT",
+    "desc": "\"Vibe-Trading: Your Personal Trading Agent\"",
+    "url": "https://github.com/HKUDS/Vibe-Trading",
+    "size_kb": 106076
+   },
+   {
+    "full_name": "agentscope-ai/QwenPaw",
+    "stars": 38481,
+    "created": "2026-02-24",
+    "license": "Apache-2.0",
+    "desc": "Your Personal AI Assistant; easy to install, deploy on your own machine or on the cloud; supports multiple chat apps wit",
+    "url": "https://github.com/agentscope-ai/QwenPaw",
+    "size_kb": 154763
+   },
+   {
+    "full_name": "ccch1mneyyy/dsh-Go",
+    "stars": 37846,
+    "created": "2026-10-25",
+    "license": "AGPL-3.0",
+    "desc": "dsh-go — DeepSeek Harness 装进口袋：手机本机运行，也能遥控你的电脑。",
+    "url": "https://github.com/ccch1mneyyy/dsh-Go",
+    "size_kb": 900654
+   },
+   {
+    "full_name": "esengine/DeepSeek-Reasonix",
+    "stars": 36035,
+    "created": "2026-04-21",
+    "license": "MIT",
+    "desc": "A reliable coding agent for complex software engineering tasks.",
+    "url": "https://github.com/esengine/DeepSeek-Reasonix",
+    "size_kb": 238443
+   },
+   {
+    "full_name": "iOfficeAI/AionUi",
+    "stars": 34657,
+    "created": "2025-08-07",
+    "license": "Apache-2.0",
+    "desc": "Open-source 24/7 Cowork app for OpenClaw, Hermes, Claude Code, Codex, OpenCode and 20+ more CLI Agent | Customize your a",
+    "url": "https://github.com/iOfficeAI/AionUi",
+    "size_kb": 700152
+   },
+   {
+    "full_name": "Twigpine/openclaude",
+    "stars": 34656,
+    "created": "2026-04-01",
+    "license": "NOASSERTION",
+    "desc": "runs anywhere. uses anything",
+    "url": "https://github.com/Twigpine/openclaude",
+    "size_kb": 40856
+   },
+   {
+    "full_name": "trycua/cua",
+    "stars": 34130,
+    "created": "2025-01-31",
+    "license": "MIT",
+    "desc": "Scale computer-use 2.0 with open-source drivers, cross-OS sandboxes, and benchmarks for training, evaluation, and data g",
+    "url": "https://github.com/trycua/cua",
+    "size_kb": 828761
+   },
+   {
+    "full_name": "feder-cr/Jobs_Applier_AI_Agent",
+    "stars": 32736,
+    "created": "2024-08-04",
+    "license": "MIT",
+    "desc": "AIHawk: AI job application bot, automated job search, job hunting, auto-apply to resume-matching jobs while you sleep.",
+    "url": "https://github.com/feder-cr/Jobs_Applier_AI_Agent",
+    "size_kb": 140866
+   },
+   {
+    "full_name": "googleworkspace/cli",
+    "stars": 32630,
+    "created": "2026-03-02",
+    "license": "Apache-2.0",
+    "desc": " Community CLI for Google Workspace APIs.",
+    "url": "https://github.com/googleworkspace/cli",
+    "size_kb": 10731
+   },
+   {
+    "full_name": "jackwener/OpenCLI",
+    "stars": 31597,
+    "created": "2026-03-14",
+    "license": "Apache-2.0",
+    "desc": "Make Any Website into CLI & Use your logged-in browser by AI agent. ",
+    "url": "https://github.com/jackwener/OpenCLI",
+    "size_kb": 17611
+   },
+   {
+    "full_name": "TencentCloud/TencentDB-Agent-Memory",
+    "stars": 31340,
+    "created": "2026-04-07",
+    "license": "NOASSERTION",
+    "desc": "TencentDB Agent Memory is a team-level memory hub for AI Agents — turning conversations, docs, and code into four reusab",
+    "url": "https://github.com/TencentCloud/TencentDB-Agent-Memory",
+    "size_kb": 67458
+   },
+   {
+    "full_name": "QwenLM/qwen-code",
+    "stars": 31109,
+    "created": "2025-06-26",
+    "license": "Apache-2.0",
+    "desc": "An open-source AI coding agent that lives in your terminal.",
+    "url": "https://github.com/QwenLM/qwen-code",
+    "size_kb": 1714478
+   },
+   {
+    "full_name": "op7418/guizang-ppt-skill",
+    "stars": 30861,
+    "created": "2026-04-23",
+    "license": "AGPL-3.0",
+    "desc": "AI-agent Skill for generating polished HTML slide decks: editorial magazine and Swiss layouts, image prompts, social cov",
+    "url": "https://github.com/op7418/guizang-ppt-skill",
+    "size_kb": 5567
+   },
+   {
+    "full_name": "titanwings/distilly",
+    "stars": 27016,
+    "created": "2026-03-30",
+    "license": "MIT",
+    "desc": "Distilly — Distill how they think into reusable Skills for any Agent or Bot. Formerly Colleague Skill（原同事 Skill）.",
+    "url": "https://github.com/titanwings/distilly",
+    "size_kb": 21310
+   },
+   {
+    "full_name": "walkinglabs/learn-harness-engineering",
+    "stars": 26824,
+    "created": "2026-03-29",
+    "license": "MIT",
+    "desc": "Harness engineering beginner tutorial, from 0 to 1",
+    "url": "https://github.com/walkinglabs/learn-harness-engineering",
+    "size_kb": 28369
+   },
+   {
+    "full_name": "citrolabs/ego-lite",
+    "stars": 26215,
+    "created": "2026-04-16",
+    "license": "MIT",
+    "desc": "The fastest browser for AI agents to run browser automation, built for sharing your logged-in browser state with your AI",
+    "url": "https://github.com/citrolabs/ego-lite",
+    "size_kb": 9822
+   },
+   {
+    "full_name": "different-ai/openwork",
+    "stars": 24664,
+    "created": "2026-01-14",
+    "license": "NOASSERTION",
+    "desc": "The open-source alternative to Claude Cowork (powered by opencode)",
+    "url": "https://github.com/different-ai/openwork",
+    "size_kb": 540137
+   },
+   {
+    "full_name": "liyupi/ai-guide",
+    "stars": 22649,
+    "created": "2025-02-13",
+    "license": "NOASSERTION",
+    "desc": "程序员鱼皮的 AI 资源大全 + Vibe Coding 零基础教程，分享 OpenClaw 保姆级教程、大模型玩法（DeepSeek / GPT / Gemini / Claude / GLM）、最新 AI 资讯、Prompt 提示词大全",
+    "url": "https://github.com/liyupi/ai-guide",
+    "size_kb": 7957
+   },
+   {
+    "full_name": "1jehuang/jcode",
+    "stars": 22291,
+    "created": "2026-01-05",
+    "license": "MIT",
+    "desc": "High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows",
+    "url": "https://github.com/1jehuang/jcode",
+    "size_kb": 478691
+   },
+   {
+    "full_name": "zhouxiaoka/autoclip",
+    "stars": 21809,
+    "created": "2025-07-08",
+    "license": "MIT",
+    "desc": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 A",
+    "url": "https://github.com/zhouxiaoka/autoclip",
+    "size_kb": 115696
+   },
+   {
+    "full_name": "browser-use/browser-harness",
+    "stars": 19376,
+    "created": "2026-04-17",
+    "license": "MIT",
+    "desc": "Let Claude Code, Codex or Cursor use your real Chrome, logged in as you. One prompt to set up. Open source, MIT.",
+    "url": "https://github.com/browser-use/browser-harness",
+    "size_kb": 7014
+   },
+   {
+    "full_name": "emcie-co/parlant",
+    "stars": 18365,
+    "created": "2024-02-15",
+    "license": "Apache-2.0",
+    "desc": "Parlant lets you build and operate reliable CX and support agents from your own AI coding agents.",
+    "url": "https://github.com/emcie-co/parlant",
+    "size_kb": 95499
+   },
+   {
+    "full_name": "opensandbox-group/OpenSandbox",
+    "stars": 18151,
+    "created": "2025-12-17",
+    "license": "Apache-2.0",
+    "desc": "Secure, Fast, and Extensible Sandbox runtime for AI agents.",
+    "url": "https://github.com/opensandbox-group/OpenSandbox",
+    "size_kb": 126612
+   },
+   {
+    "full_name": "xbtlin/ai-berkshire",
+    "stars": 17343,
+    "created": "2026-04-07",
+    "license": "MIT",
+    "desc": "AI 时代的伯克希尔：基于 Claude Code / Codex 的价值投资研究框架。巴菲特·芒格·段永平·李录四大师方法论 + 多Agent并行研究。| AI-era Berkshire: a value investing resea",
+    "url": "https://github.com/xbtlin/ai-berkshire",
+    "size_kb": 254908
+   },
+   {
+    "full_name": "browser-use/web-ui",
+    "stars": 16676,
+    "created": "2025-01-02",
+    "license": "MIT",
+    "desc": "🖥️ Run AI Agent in your browser.",
+    "url": "https://github.com/browser-use/web-ui",
+    "size_kb": 19394
+   },
+   {
+    "full_name": "NanmiCoder/cc-haha",
+    "stars": 15718,
+    "created": "2026-03-31",
+    "license": "NOASSERTION",
+    "desc": "本地优先的跨平台 Claude Code / AI Agent 桌面工作台：多 Agent 协作、Git Worktree、代码 Diff、技能市场、多模型、Computer Use、桌面宠物；支持微信、飞书、钉钉及 H5 等远程访问。 |",
+    "url": "https://github.com/NanmiCoder/cc-haha",
+    "size_kb": 220712
+   },
+   {
+    "full_name": "waooAI/waoowaoo",
+    "stars": 15039,
+    "created": "2026-01-22",
+    "license": "NOASSERTION",
+    "desc": "首家工业级全流程 AI 影视生产平台。Industry-first professional AI Agent platform for controllable film & video production. From shorts t",
+    "url": "https://github.com/waooAI/waoowaoo",
+    "size_kb": 12630
+   },
+   {
+    "full_name": "fathah/hermes-desktop",
+    "stars": 14677,
+    "created": "2026-04-02",
+    "license": "MIT",
+    "desc": "Desktop Companion for Hermes Agent",
+    "url": "https://github.com/fathah/hermes-desktop",
+    "size_kb": 40429
+   },
+   {
+    "full_name": "lsdefine/GenericAgent",
+    "stars": 14512,
+    "created": "2026-01-16",
+    "license": "MIT",
+    "desc": "Self-evolving agent: grows skill tree from 3.3K-line seed, achieving full system control with 6x less token consumption",
+    "url": "https://github.com/lsdefine/GenericAgent",
+    "size_kb": 47926
+   },
+   {
+    "full_name": "helloianneo/ian-xiaohei-illustrations",
+    "stars": 13431,
+    "created": "2026-05-27",
+    "license": "MIT",
+    "desc": "中文小黑怪诞正文配图生成 Skill | 16:9 白底手绘 | 少量红橙蓝批注 | Codex Skill",
+    "url": "https://github.com/helloianneo/ian-xiaohei-illustrations",
+    "size_kb": 13184
+   },
+   {
+    "full_name": "genspark-ai/genoffice",
+    "stars": 13330,
+    "created": "2026-07-31",
+    "license": "Apache-2.0",
+    "desc": "Free, open-source AI Office suite: Docs, Sheets, Slides, PDF, Markdown and HTML editors with a built-in AI agent, plus a",
+    "url": "https://github.com/genspark-ai/genoffice",
+    "size_kb": 119518
+   },
+   {
+    "full_name": "TencentCloud/Octop",
+    "stars": 12761,
+    "created": "2026-07-08",
+    "license": "MIT",
+    "desc": "A smarter, self-hosted AI assistant — multi-user, multi-agent.",
+    "url": "https://github.com/TencentCloud/Octop",
+    "size_kb": 72264
+   },
+   {
+    "full_name": "jo-inc/camofox-browser",
+    "stars": 12606,
+    "created": "2026-01-26",
+    "license": "MIT",
+    "desc": "Stealth headless browser for AI agents — bypass Cloudflare, bot detection, and anti-scraping. Drop-in Puppeteer/Playwrig",
+    "url": "https://github.com/jo-inc/camofox-browser",
+    "size_kb": 16022
+   },
+   {
+    "full_name": "adongwanai/AgentGuide",
+    "stars": 12508,
+    "created": "2025-11-03",
+    "license": "CC-BY-4.0",
+    "desc": "AI Agent 开发指南 | Agent Harness | 上下文工程 | 高级 RAG | MCP | Agentic RL 强化学习 | LangGraph 实战 | 1.2 万+ 大模型面试题 | 算法岗 / 开发岗求职 | 转行",
+    "url": "https://github.com/adongwanai/AgentGuide",
+    "size_kb": 187690
+   },
+   {
+    "full_name": "simonlin1212/a-stock-data",
+    "stars": 12242,
+    "created": "2026-05-11",
+    "license": "Apache-2.0",
+    "desc": "A股全栈数据工具包：行情K线·当日逐笔·研报·信号·资金面·新闻·财务·公告·打板·ETF期权·舆情·宏观利率·期货大宗(含大商所日K)·事件驱动·可转债 | 15层·87端点·34数据源·除iwencai外免Key | A-share d",
+    "url": "https://github.com/simonlin1212/a-stock-data",
+    "size_kb": 1251
+   },
+   {
+    "full_name": "presenton/presenton",
+    "stars": 12141,
+    "created": "2025-05-10",
+    "license": "Apache-2.0",
+    "desc": "Open-Source AI Presentation Generator and API (Gamma, Canva, Beautiful AI, Decktopus, Presentations AI Alternative)",
+    "url": "https://github.com/presenton/presenton",
+    "size_kb": 1262158
+   },
+   {
+    "full_name": "EKKOLearnAI/ekko-studio",
+    "stars": 11857,
+    "created": "2026-04-11",
+    "license": "NOASSERTION",
+    "desc": "Ekko Studio is a local-first AI workspace for multi-agent chat, coding, and visual workflows, available on desktop and t",
+    "url": "https://github.com/EKKOLearnAI/ekko-studio",
+    "size_kb": 234798
+   },
+   {
+    "full_name": "omnigent-ai/omnigent",
+    "stars": 11673,
+    "created": "2026-06-11",
+    "license": "Apache-2.0",
+    "desc": "Omnigent is an open-source AI agent framework and meta-harness: orchestrate Claude Code, Codex, Cursor, Pi, and custom a",
+    "url": "https://github.com/omnigent-ai/omnigent",
+    "size_kb": 553544
+   },
+   {
+    "full_name": "Narcooo/inkos",
+    "stars": 11583,
+    "created": "2026-03-12",
+    "license": "AGPL-3.0",
+    "desc": "Story Creation AI Agent for novel, scripts, translation, interactive games, and IP content",
+    "url": "https://github.com/Narcooo/inkos",
+    "size_kb": 31534
+   },
+   {
+    "full_name": "chuspeeism/dashi-ppt-skill",
+    "stars": 11507,
+    "created": "2026-06-10",
+    "license": "AGPL-3.0",
+    "desc": "An AI-agent skill that generates browser-editable presentations from multiple visual themes, exportable to HTML, PDF, an",
+    "url": "https://github.com/chuspeeism/dashi-ppt-skill",
+    "size_kb": 101827
+   },
+   {
+    "full_name": "holaboss-ai/holaOS",
+    "stars": 11327,
+    "created": "2026-03-22",
+    "license": "NOASSERTION",
+    "desc": "Open-source agentic workspace enterprises can make their own. Connect the systems you already run — 100+ integrations, M",
+    "url": "https://github.com/holaboss-ai/holaOS",
+    "size_kb": 30666
+   },
+   {
+    "full_name": "makecindy/cindy",
+    "stars": 10975,
+    "created": "2026-07-22",
+    "license": "Apache-2.0",
+    "desc": "Consider it done. The open-source AI agent that works out of the box · 想到，就能做到。开源、开箱即用的 AI Agent。",
+    "url": "https://github.com/makecindy/cindy",
+    "size_kb": 2555207
+   },
+   {
+    "full_name": "wangzan101/Mika",
+    "stars": 10742,
+    "created": "2026-10-29",
+    "license": "Apache-2.0",
+    "desc": "An on-device AI agent for Android that operates apps and the web to get things done for you.",
+    "url": "https://github.com/wangzan101/Mika",
+    "size_kb": 394198
+   },
+   {
+    "full_name": "FailproofAI/failproofai",
+    "stars": 10527,
+    "created": "2026-04-06",
+    "license": "NOASSERTION",
+    "desc": "Observability and enforcement for AI agent harnesses. Capture every run and runtime reliability with policy enforcement.",
+    "url": "https://github.com/FailproofAI/failproofai",
+    "size_kb": 118100
+   },
+   {
+    "full_name": "shengjidaguai-china/goutoujunshi",
+    "stars": 10478,
+    "created": "2026-07-20",
+    "license": "MIT",
+    "desc": "一个先接住情绪、再分析关系并给出可执行策略的 Codex 恋爱军师，内置心理、法律、社会、人文、哲学、婚姻家庭与性学知识库，支持多元关系。",
+    "url": "https://github.com/shengjidaguai-china/goutoujunshi",
+    "size_kb": 13393
+   },
+   {
+    "full_name": "HarnessMD/munder-difflin",
+    "stars": 10415,
+    "created": "2026-05-31",
+    "license": "MIT",
+    "desc": "Coolest app to use agents. A local, multi provider and open source grok bot alternative. Build custom worlds for your cl",
+    "url": "https://github.com/HarnessMD/munder-difflin",
+    "size_kb": 667041
+   },
+   {
+    "full_name": "SWE-agent/mini-swe-agent",
+    "stars": 10295,
+    "created": "2025-06-28",
+    "license": "MIT",
+    "desc": "The 100 line AI agent that solves GitHub issues or helps you in your command line. Radically simple, no huge configs, no",
+    "url": "https://github.com/SWE-agent/mini-swe-agent",
+    "size_kb": 20299
+   },
+   {
+    "full_name": "Companion-Inc/feynman",
+    "stars": 10168,
+    "created": "2026-03-19",
+    "license": "MIT",
+    "desc": "The open source AI research agent.",
+    "url": "https://github.com/Companion-Inc/feynman",
+    "size_kb": 26794
+   },
+   {
+    "full_name": "loks666/get_jobs",
+    "stars": 10014,
+    "created": "2024-03-07",
+    "license": "NOASSERTION",
+    "desc": "💼【AI找工作助手】全平台自动投简历脚本：(boss、前程无忧、猎聘、智联招聘)",
+    "url": "https://github.com/loks666/get_jobs",
+    "size_kb": 48396
+   },
+   {
+    "full_name": "GetBindu/Bindu",
+    "stars": 9940,
+    "created": "2025-03-16",
+    "license": "NOASSERTION",
+    "desc": "Bindu: The identity, communication, and payments layer for AI agents.",
+    "url": "https://github.com/GetBindu/Bindu",
+    "size_kb": 48920
+   },
+   {
+    "full_name": "frankbria/ralph-claude-code",
+    "stars": 9741,
+    "created": "2025-08-27",
+    "license": "MIT",
+    "desc": "Autonomous AI development loop for Claude Code with intelligent exit detection",
+    "url": "https://github.com/frankbria/ralph-claude-code",
+    "size_kb": 1466
+   },
+   {
+    "full_name": "rddmwmddr/android-ad-cleaner",
+    "stars": 9317,
+    "created": "2026-10-24",
+    "license": "MIT",
+    "desc": "关掉国产安卓手机系统里的广告、热搜、资讯推荐和营销推送。不 root，可还原，支持 AI 智能体一键执行。",
+    "url": "https://github.com/rddmwmddr/android-ad-cleaner",
+    "size_kb": 30113
+   },
+   {
+    "full_name": "zenstory-ai/oh-story-claudecode",
+    "stars": 9134,
+    "created": "2026-04-22",
+    "license": "MIT",
+    "desc": "网文写作 Agent 技能包：扫榜、拆文、大纲细纲、长短篇连载、伏笔追踪、去AI味与封面生成，适配 Claude Code / Codex 等 ｜ Agent skills for writing web novels",
+    "url": "https://github.com/zenstory-ai/oh-story-claudecode",
+    "size_kb": 16392
+   },
+   {
+    "full_name": "WenyuChiou/awesome-agentic-ai-zh",
+    "stars": 9068,
+    "created": "2026-05-04",
+    "license": "MIT",
+    "desc": "A trilingual (繁中 / English / 简中) learning roadmap for agentic AI: from LLM basics to multi-agent systems, with 240+ cura",
+    "url": "https://github.com/WenyuChiou/awesome-agentic-ai-zh",
+    "size_kb": 245786
+   },
+   {
+    "full_name": "EvoMap/evolver",
+    "stars": 8753,
+    "created": "2026-02-01",
+    "license": "GPL-3.0",
+    "desc": "The GEP-powered self-evolving engine for AI agents. Auditable evolution with Genes, Capsules, and Events. | evomap.ai",
+    "url": "https://github.com/EvoMap/evolver",
+    "size_kb": 175319
+   },
+   {
+    "full_name": "shy3130/tick-stock-panel",
+    "stars": 8642,
+    "created": "2026-06-18",
+    "license": "MIT",
+    "desc": "TSP自托管、零运维的 A 股「自建策略 + 监控 + 回测」量化工作台引擎 | LLM能力驱使策略定制+个股分析+复盘 | 自由接入第三方数据源与个性化扩展数据 | 能力插件化可自由扩展开发",
+    "url": "https://github.com/shy3130/tick-stock-panel",
+    "size_kb": 49265
+   },
+   {
+    "full_name": "op7418/guizang-social-card-skill",
+    "stars": 8385,
+    "created": "2026-05-27",
+    "license": "AGPL-3.0",
+    "desc": "🪧 Claude Code / Codex skill — generate Xiaohongshu carousels & WeChat 21:9+1:1 cover pairs. Editorial × Swiss visual sys",
+    "url": "https://github.com/op7418/guizang-social-card-skill",
+    "size_kb": 1900
+   },
+   {
+    "full_name": "ethanplusai/sellbird",
+    "stars": 8195,
+    "created": "2026-03-12",
+    "license": "AGPL-3.0",
+    "desc": "Sellbird (formerly Harvey): the open-source outreach platform that runs on your Claude or ChatGPT plan. Finds companies ",
+    "url": "https://github.com/ethanplusai/sellbird",
+    "size_kb": 25655
+   },
+   {
+    "full_name": "ChatLab/ChatLab",
+    "stars": 7722,
+    "created": "2025-11-26",
+    "license": "AGPL-3.0",
+    "desc": "Local-first chat history analyzer with AI. | 本地优先的 AI 聊天记录分析工具",
+    "url": "https://github.com/ChatLab/ChatLab",
+    "size_kb": 19422
+   },
+   {
+    "full_name": "dramaclaw/dramaclaw",
+    "stars": 7204,
+    "created": "2026-03-27",
+    "license": "NOASSERTION",
+    "desc": "A general-purpose AIGC video engine: script to finished film in one pipeline — dramas, ads, product videos, otome games,",
+    "url": "https://github.com/dramaclaw/dramaclaw",
+    "size_kb": 739269
+   },
+   {
+    "full_name": "ArcReel/ArcReel",
+    "stars": 7051,
+    "created": "2026-02-07",
+    "license": "AGPL-3.0",
+    "desc": "AI Agent 驱动的开源可自部署视频工作台：将小说与剧本转为角色、场景、道具资产、分镜、视频和剪映草稿，支持跨镜头一致性、多供应商与费用追踪 | Self-hosted AI video workspace for stories, s",
+    "url": "https://github.com/ArcReel/ArcReel",
+    "size_kb": 250382
+   },
+   {
+    "full_name": "guohuiyuan/go-music-dl",
+    "stars": 7049,
+    "created": "2026-01-18",
+    "license": "AGPL-3.0",
+    "desc": "一个基于 Go 语言的全网音乐搜索与下载工具。支持 CLI 命令行与 Web 服务双模式，内置网易云、QQ、酷狗、Bilibili、汽水音乐等 10+ 个主流平台，支持多源并发搜索与无损音质解析。music-dl交流群：1125708443",
+    "url": "https://github.com/guohuiyuan/go-music-dl",
+    "size_kb": 16811
+   },
+   {
+    "full_name": "QingYunA/answer-me-with-html",
+    "stars": 6820,
+    "created": "2026-10-02",
+    "license": "MIT",
+    "desc": "Answer me with HTML — an agent skill that answers hard questions with a one-page HTML you can actually read. 让 AI Agent ",
+    "url": "https://github.com/QingYunA/answer-me-with-html",
+    "size_kb": 26303
+   },
+   {
+    "full_name": "oritera/Cairn",
+    "stars": 6683,
+    "created": "2026-04-19",
+    "license": "AGPL-3.0",
+    "desc": "Cairn is a general-purpose AI state-space search engine, validated first on autonomous penetration testing. Sometimes mi",
+    "url": "https://github.com/oritera/Cairn",
+    "size_kb": 4873
+   },
+   {
+    "full_name": "n8n-io/nod",
+    "stars": 6639,
+    "created": "2026-09-25",
+    "license": "Apache-2.0",
+    "desc": "Open source personal agent with its own computer. It chases invoices, preps your calls and cancels trials on real websit",
+    "url": "https://github.com/n8n-io/nod",
+    "size_kb": 159145
+   },
+   {
+    "full_name": "KimYx0207/AI-Coding-Guide-Zh",
+    "stars": 6593,
+    "created": "2026-02-11",
+    "license": "MIT",
+    "desc": "Claude Code + OpenClaw + Codex + WorkBuddy 中文教程 | 50篇完整教程 + 1张速查卡 | 80万+内容量 | 1500+实操示例 | AI Coding / Agent 四线学习路径（编程+助手",
+    "url": "https://github.com/KimYx0207/AI-Coding-Guide-Zh",
+    "size_kb": 3559
+   },
+   {
+    "full_name": "janus-sh/Janus",
+    "stars": 6560,
+    "created": "2025-03-09",
+    "license": "MIT",
+    "desc": "A free coding agent in your terminal. It runs on the smartest free model that is up today.",
+    "url": "https://github.com/janus-sh/Janus",
+    "size_kb": 11304
+   },
+   {
+    "full_name": "crestalnetwork/intentkit",
+    "stars": 6511,
+    "created": "2024-12-09",
+    "license": "MIT",
+    "desc": "IntentKit is an open-source, self-hosted cloud agent cluster that manages a collaborative team of AI agents for you.",
+    "url": "https://github.com/crestalnetwork/intentkit",
+    "size_kb": 17083
+   },
+   {
+    "full_name": "Q00/ouroboros",
+    "stars": 6409,
+    "created": "2026-01-14",
+    "license": "MIT",
+    "desc": "Agent OS: the agent gets smarter on its own. We just hold the line: Interview-gated, staged evaluation, budgeted evoluti",
+    "url": "https://github.com/Q00/ouroboros",
+    "size_kb": 89443
+   },
+   {
+    "full_name": "KunAgent/Kun",
+    "stars": 6386,
+    "created": "2026-05-21",
+    "license": "NOASSERTION",
+    "desc": "Local-first AI agent workspace for coding, writing, design, research, and automation — one runtime for desktop GUI and T",
+    "url": "https://github.com/KunAgent/Kun",
+    "size_kb": 572470
+   },
+   {
+    "full_name": "rlaope/oh-my-hermes",
+    "stars": 6345,
+    "created": "2026-06-03",
+    "license": "MIT",
+    "desc": "⚚ The ultrawork agent with AI coworkers wired into you",
+    "url": "https://github.com/rlaope/oh-my-hermes",
+    "size_kb": 462857
+   },
+   {
+    "full_name": "vinvcn/mattpocock-skills-zh-CN",
+    "stars": 6309,
+    "created": "2026-04-28",
+    "license": "MIT",
+    "desc": "Matt Pocock skills 的简体中文本地化：人工审核每一次更新，定期同步上游，支持 Claude、Codex 和 DSH 插件。",
+    "url": "https://github.com/vinvcn/mattpocock-skills-zh-CN",
+    "size_kb": 18598
+   },
+   {
+    "full_name": "didilili/ai-agents-from-zero",
+    "stars": 6277,
+    "created": "2026-01-29",
+    "license": "MIT",
+    "desc": " 🚀 2026 最系统的 AI Agent 速成指南｜智能体实战教程 · 完整学习路径  + 实战项目 + 面试题库 · 对标大模型应用开发工程师岗位 · 覆盖LangChain / LangGraph / Coze / Dify / MC",
+    "url": "https://github.com/didilili/ai-agents-from-zero",
+    "size_kb": 716275
+   },
+   {
+    "full_name": "54yyyu/zotero-mcp",
+    "stars": 6215,
+    "created": "2025-03-22",
+    "license": "MIT",
+    "desc": "Zotero MCP: Connects your Zotero research library with Claude and other AI assistants via the Model Context Protocol to ",
+    "url": "https://github.com/54yyyu/zotero-mcp",
+    "size_kb": 15290
+   },
+   {
+    "full_name": "UfoMiao/zcf",
+    "stars": 6060,
+    "created": "2025-07-30",
+    "license": "MIT",
+    "desc": "Zero-Config Code Flow for Claude code & Codex",
+    "url": "https://github.com/UfoMiao/zcf",
+    "size_kb": 27995
+   },
+   {
+    "full_name": "simplexai-labs/linger",
+    "stars": 6045,
+    "created": "2026-11-10",
+    "license": "NOASSERTION",
+    "desc": "Linger is An Open-Source Personal Agent That Runs Fully on Your PC.  We aim to break Big Tech’s grip on AI by bringing p",
+    "url": "https://github.com/simplexai-labs/linger",
+    "size_kb": 81814
+   },
+   {
+    "full_name": "apache/maka",
+    "stars": 6032,
+    "created": "2026-05-27",
+    "license": "Apache-2.0",
+    "desc": "Apache Maka (Incubating) is a high-performance agent workspace that keeps a complete record of everything it did.",
+    "url": "https://github.com/apache/maka",
+    "size_kb": 300454
+   },
+   {
+    "full_name": "jiwoochris/artex-global",
+    "stars": 5884,
+    "created": "2026-10-03",
+    "license": "AGPL-3.0",
+    "desc": "Global edition of ARTEX — an LLM multi-agent autonomous penetration-testing framework. English default, switchable to Ko",
+    "url": "https://github.com/jiwoochris/artex-global",
+    "size_kb": 12735
+   },
+   {
+    "full_name": "onehumanbeing/esp32-iphone-agent",
+    "stars": 5865,
+    "created": "2026-10-11",
+    "license": "MIT",
+    "desc": "Manina AI: let an AI model use a real iPhone with a $7 ESP32: AirPlay eyes, USB HID hands, any OpenAI-compatible vision ",
+    "url": "https://github.com/onehumanbeing/esp32-iphone-agent",
+    "size_kb": 25337
+   },
+   {
+    "full_name": "TabularisDB/tabularis",
+    "stars": 5608,
+    "created": "2026-01-26",
+    "license": "Apache-2.0",
+    "desc": "Open-source desktop SQL workspace with 3 built-in database drivers and 29 shipped driver plugins, including SQL Server, ",
+    "url": "https://github.com/TabularisDB/tabularis",
+    "size_kb": 172284
+   },
+   {
+    "full_name": "KnockOutEZ/wigolo",
+    "stars": 5576,
+    "created": "2026-04-12",
+    "license": "NOASSERTION",
+    "desc": "The go-to web for your AI coding agent — local-first search, fetch, crawl & research over MCP. No API keys, no cloud, $0",
+    "url": "https://github.com/KnockOutEZ/wigolo",
+    "size_kb": 44834
+   },
+   {
+    "full_name": "aipoch/open-science",
+    "stars": 5531,
+    "created": "2026-07-03",
+    "license": "Apache-2.0",
+    "desc": "The open-source AI research workbench for scientific research and agent workflows. Local-first, model-agnostic desktop a",
+    "url": "https://github.com/aipoch/open-science",
+    "size_kb": 226541
+   },
+   {
+    "full_name": "iflytek/skillhub",
+    "stars": 5529,
+    "created": "2026-03-11",
+    "license": "Apache-2.0",
+    "desc": "Self-hosted, open-source agent skill registry for enterprises. Publish & version skill packages, govern with RBAC and au",
+    "url": "https://github.com/iflytek/skillhub",
+    "size_kb": 82119
+   },
+   {
+    "full_name": "filipecalegario/awesome-vibe-coding",
+    "stars": 5472,
+    "created": "2025-03-13",
+    "license": "CC0-1.0",
+    "desc": "A curated list of vibe coding references, collaborating with AI to write code.",
+    "url": "https://github.com/filipecalegario/awesome-vibe-coding",
+    "size_kb": 221
+   },
+   {
+    "full_name": "chaitin/MonkeyAI",
+    "stars": 5439,
+    "created": "2025-06-25",
+    "license": "AGPL-3.0",
+    "desc": "AI workspace for teams",
+    "url": "https://github.com/chaitin/MonkeyAI",
+    "size_kb": 294338
+   },
+   {
+    "full_name": "brycewang-stanford/Auto-Empirical-Research-Skills",
+    "stars": 5435,
+    "created": "2026-04-03",
+    "license": "NOASSERTION",
+    "desc": "🔬 A curated collection of 23,000+ agent skills for reproducible empirical research across 8 social science disciplines. ",
+    "url": "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills",
+    "size_kb": 74840
+   },
+   {
+    "full_name": "modelflare-ai/AnyModelBot",
+    "stars": 5333,
+    "created": "2026-10-27",
+    "license": "MIT",
+    "desc": "🤖 Open-source, local-first alternative to Grok Bot, OpenAI dots and Claude Duet. Your own AI bots on any model: GPT, Cla",
+    "url": "https://github.com/modelflare-ai/AnyModelBot",
+    "size_kb": 158340
+   },
+   {
+    "full_name": "kirodotdev/KiroCrew",
+    "stars": 5225,
+    "created": "2026-07-16",
+    "license": "Apache-2.0",
+    "desc": "A persistent workspace for development work that self-improves and continues beyond one session.",
+    "url": "https://github.com/kirodotdev/KiroCrew",
+    "size_kb": 7154882
+   },
+   {
+    "full_name": "EvoScientist/EvoScientist",
+    "stars": 5155,
+    "created": "2026-01-26",
+    "license": "Apache-2.0",
+    "desc": "🔬 Harness Vibe Research with Self-evolving AI Scientists",
+    "url": "https://github.com/EvoScientist/EvoScientist",
+    "size_kb": 39759
+   },
+   {
+    "full_name": "AhmadHassan-BTed/B",
+    "stars": 5153,
+    "created": "2026-05-02",
+    "license": "MIT",
+    "desc": "An autonomous, context-aware AI desktop companion. Built with Python, featuring real-time screen vision, custom ONNX voi",
+    "url": "https://github.com/AhmadHassan-BTed/B",
+    "size_kb": 65666
+   }
+  ]
+ },
+ "reverse-engineering": {
+  "total": 54,
+  "items": [
+   {
+    "full_name": "JCodesMore/ai-website-cloner-template",
+    "stars": 40549,
+    "created": "2026-03-13",
+    "license": "MIT",
+    "desc": "Clone any website with one command using AI coding agents",
+    "url": "https://github.com/JCodesMore/ai-website-cloner-template",
+    "size_kb": 1752
+   },
+   {
+    "full_name": "librepods-org/librepods",
+    "stars": 31091,
+    "created": "2024-09-26",
+    "license": "GPL-3.0",
+    "desc": "AirPods liberated from Apple's ecosystem.",
+    "url": "https://github.com/librepods-org/librepods",
+    "size_kb": 200566
+   },
+   {
+    "full_name": "JuneYaooo/rea-video",
+    "stars": 16064,
+    "created": "2026-10-29",
+    "license": "Apache-2.0",
+    "desc": "Reverse-engineer any video, shot by shot: filmed, AI-generated or coded, and how to remake it. Breakdowns in the open VI",
+    "url": "https://github.com/JuneYaooo/rea-video",
+    "size_kb": 75540
+   },
+   {
+    "full_name": "mrexodia/ida-pro-mcp",
+    "stars": 13683,
+    "created": "2025-03-25",
+    "license": "MIT",
+    "desc": "AI-powered reverse engineering assistant that bridges IDA Pro with language models through MCP.",
+    "url": "https://github.com/mrexodia/ida-pro-mcp",
+    "size_kb": 2456
+   },
+   {
+    "full_name": "Jakeschincariol/replica-skill",
+    "stars": 11457,
+    "created": "2026-10-03",
+    "license": "MIT",
+    "desc": "Eleven free Claude skills that clone any app: reverse-engineer it, rebuild it, test it for bugs, then fix what its users",
+    "url": "https://github.com/Jakeschincariol/replica-skill",
+    "size_kb": 66
+   },
+   {
+    "full_name": "rehan-remade/universal-modder",
+    "stars": 10032,
+    "created": "2026-09-30",
+    "license": "MIT",
+    "desc": "Point Claude at any game. Skills, tools and the fal MCP that let Claude Code mod almost any PC game you own: recon, reve",
+    "url": "https://github.com/rehan-remade/universal-modder",
+    "size_kb": 41875
+   },
+   {
+    "full_name": "qybaihe/bla",
+    "stars": 7861,
+    "created": "2026-10-25",
+    "license": "MIT",
+    "desc": "🛡️ BLA (bla-agents / Blind LLM Agents) — Open-source Blue Defense MCP server & CLI protecting JS/TS, Electron ASAR, WASM",
+    "url": "https://github.com/qybaihe/bla",
+    "size_kb": 7471
+   },
+   {
+    "full_name": "albertan017/LLM4Decompile",
+    "stars": 7330,
+    "created": "2024-02-28",
+    "license": "MIT",
+    "desc": "Reverse Engineering: Decompiling Binary Code with Large Language Models",
+    "url": "https://github.com/albertan017/LLM4Decompile",
+    "size_kb": 31156
+   },
+   {
+    "full_name": "bethington/ghidra-mcp",
+    "stars": 6428,
+    "created": "2025-08-30",
+    "license": "Apache-2.0",
+    "desc": "Ghidra MCP Server — 200+ MCP tools for AI-powered reverse engineering. GUI plugin + headless server, lazy tool loading, ",
+    "url": "https://github.com/bethington/ghidra-mcp",
+    "size_kb": 16167
+   },
+   {
+    "full_name": "goodnight000/api-anything",
+    "stars": 4224,
+    "created": "2026-09-27",
+    "license": "MIT",
+    "desc": "Turn any website into an API your agent can call. Learns from the site's own frontend, heals itself when the site change",
+    "url": "https://github.com/goodnight000/api-anything",
+    "size_kb": 17239
+   },
+   {
+    "full_name": "ericc-ch/copilot-api",
+    "stars": 4157,
+    "created": "2025-01-11",
+    "license": "MIT",
+    "desc": "Turn GitHub Copilot into OpenAI/Anthropic API compatible server. Usable with Claude Code!",
+    "url": "https://github.com/ericc-ch/copilot-api",
+    "size_kb": 777
+   },
+   {
+    "full_name": "dembrandt/dembrandt",
+    "stars": 4151,
+    "created": "2025-11-22",
+    "license": "MIT",
+    "desc": "Extract any website’s design system into tokens in seconds: logo, colors, typography, borders & more. One command.",
+    "url": "https://github.com/dembrandt/dembrandt",
+    "size_kb": 8407
+   },
+   {
+    "full_name": "Mouseww/anything-analyzer",
+    "stars": 3955,
+    "created": "2026-04-12",
+    "license": "Apache-2.0",
+    "desc": "全能协议分析工具：浏览器抓包 + MITM 代理 + 指纹伪装 + AI 分析 + MCP Server 无缝对接 AI Agent/IDE   |  All-in-one protocol analysis toolkit — built",
+    "url": "https://github.com/Mouseww/anything-analyzer",
+    "size_kb": 1676
+   },
+   {
+    "full_name": "ran-j/PS2Recomp",
+    "stars": 3951,
+    "created": "2025-04-12",
+    "license": "GPL-3.0",
+    "desc": "Playstation 2 Static Recompiler & Runtime Tool to make native PC ports",
+    "url": "https://github.com/ran-j/PS2Recomp",
+    "size_kb": 6006
+   },
+   {
+    "full_name": "momo5502/sogen",
+    "stars": 3921,
+    "created": "2024-08-15",
+    "license": "GPL-2.0",
+    "desc": "🪅 Userspace emulator for Windows, Linux & macOS",
+    "url": "https://github.com/momo5502/sogen",
+    "size_kb": 23380
+   },
+   {
+    "full_name": "reacher-z/Awesome-REA",
+    "stars": 3913,
+    "created": "2026-10-16",
+    "license": "MIT",
+    "desc": "Curated tools, case studies and papers for reverse engineering websites, games, apps, binaries, firmware and protocols. ",
+    "url": "https://github.com/reacher-z/Awesome-REA",
+    "size_kb": 131930
+   },
+   {
+    "full_name": "HanaokaYuzu/Gemini-API",
+    "stars": 3879,
+    "created": "2024-02-11",
+    "license": "AGPL-3.0",
+    "desc": "✨ Reverse-engineered Python API for Google Gemini web app",
+    "url": "https://github.com/HanaokaYuzu/Gemini-API",
+    "size_kb": 764
+   },
+   {
+    "full_name": "SubmitGame/awesome-decomp-games",
+    "stars": 3285,
+    "created": "2026-10-09",
+    "license": "CC0-1.0",
+    "desc": "Rated, auto-refreshed list of decompiled, recompiled & reverse-engineered games: decomps, static recomps, source ports, ",
+    "url": "https://github.com/SubmitGame/awesome-decomp-games",
+    "size_kb": 16608
+   },
+   {
+    "full_name": "zhizhuodemao/js-reverse-mcp",
+    "stars": 3113,
+    "created": "2025-11-29",
+    "license": "Apache-2.0",
+    "desc": "AI Agent-first JS 逆向 MCP Server：有头 Chrome 调试、断点、网络/WebSocket 分析、Patchright 反检测，可选 CloakBrowser。",
+    "url": "https://github.com/zhizhuodemao/js-reverse-mcp",
+    "size_kb": 6736
+   },
+   {
+    "full_name": "zinja-coder/jadx-ai-mcp",
+    "stars": 3079,
+    "created": "2025-04-07",
+    "license": "Apache-2.0",
+    "desc": "Plugin for JADX to integrate MCP server",
+    "url": "https://github.com/zinja-coder/jadx-ai-mcp",
+    "size_kb": 29057
+   },
+   {
+    "full_name": "wzhudev/reverse-linear-sync-engine",
+    "stars": 2923,
+    "created": "2024-05-31",
+    "license": null,
+    "desc": "A reverse engineering of Linear's sync engine.",
+    "url": "https://github.com/wzhudev/reverse-linear-sync-engine",
+    "size_kb": 17834
+   },
+   {
+    "full_name": "MG1937/ASC",
+    "stars": 2741,
+    "created": "2026-06-09",
+    "license": "Apache-2.0",
+    "desc": "ASC is a super FAST and lightweight Android decompiler designed for Agents/Mobile Researchers.",
+    "url": "https://github.com/MG1937/ASC",
+    "size_kb": 14233
+   },
+   {
+    "full_name": "Dryxio/reagent",
+    "stars": 2480,
+    "created": "2026-02-17",
+    "license": "MIT",
+    "desc": "Reconstruct and validate C/C++ code from compiled programs with AI.",
+    "url": "https://github.com/Dryxio/reagent",
+    "size_kb": 224
+   },
+   {
+    "full_name": "morluto/awesome-reverse-engineering",
+    "stars": 2454,
+    "created": "2026-10-09",
+    "license": "CC0-1.0",
+    "desc": "Curated reverse-engineering tools and learning resources for binaries, apps, firmware, formats, and protocols.",
+    "url": "https://github.com/morluto/awesome-reverse-engineering",
+    "size_kb": 1839
+   },
+   {
+    "full_name": "vmoranv/jshookmcp",
+    "stars": 2141,
+    "created": "2026-02-21",
+    "license": "AGPL-3.0",
+    "desc": "A search-first, profile-aware reverse-engineering workspace for AI agents — 735 tools across 36 domains in one MCP serve",
+    "url": "https://github.com/vmoranv/jshookmcp",
+    "size_kb": 30861
+   },
+   {
+    "full_name": "filiksyos/gitreverse",
+    "stars": 2115,
+    "created": "2026-03-31",
+    "license": "MIT",
+    "desc": "Reverse engineer any repo into it's original prompt",
+    "url": "https://github.com/filiksyos/gitreverse",
+    "size_kb": 8778
+   },
+   {
+    "full_name": "KasperskyLab/hrtng",
+    "stars": 1981,
+    "created": "2024-08-02",
+    "license": "GPL-3.0",
+    "desc": "IDA Pro plugin with a rich set of features: decryption, deobfuscation, patching, lib code recognition and various pseudo",
+    "url": "https://github.com/KasperskyLab/hrtng",
+    "size_kb": 116120
+   },
+   {
+    "full_name": "miscusi-peek/cheatengine-mcp-bridge",
+    "stars": 1888,
+    "created": "2025-12-24",
+    "license": "MIT",
+    "desc": "Connect your favorite AI agents directly to Cheat Engine via MCP. Automate reverse engineering, pointer scanning, and me",
+    "url": "https://github.com/miscusi-peek/cheatengine-mcp-bridge",
+    "size_kb": 530
+   },
+   {
+    "full_name": "boyang-hu/website-rebuild-skill",
+    "stars": 1863,
+    "created": "2026-08-11",
+    "license": "MIT",
+    "desc": "复刻网站的 Agent Skill：抓只读镜像、从压缩代码逐行还原、自动比对验收。An agent skill that mirrors a website, rebuilds it from the minified code, and ",
+    "url": "https://github.com/boyang-hu/website-rebuild-skill",
+    "size_kb": 2169
+   },
+   {
+    "full_name": "mandiant/flare-learning-hub",
+    "stars": 1852,
+    "created": "2026-03-18",
+    "license": "Apache-2.0",
+    "desc": "Free educational content on reverse engineering and malware analysis from the FLARE team",
+    "url": "https://github.com/mandiant/flare-learning-hub",
+    "size_kb": 46844
+   },
+   {
+    "full_name": "Caho1/open-claude-ui",
+    "stars": 1816,
+    "created": "2026-10-14",
+    "license": "MIT",
+    "desc": "基于 REA 深度拆解并高保真还原 Claude 官方桌面端 UI。还原 30 个独立 React 组件与 8 项硬核交互物理算法，附带 3000+ 行逆向分析手册。",
+    "url": "https://github.com/Caho1/open-claude-ui",
+    "size_kb": 1443
+   },
+   {
+    "full_name": "alexgaoth/awesome-reverse-engineered",
+    "stars": 1730,
+    "created": "2026-10-11",
+    "license": "MIT",
+    "desc": "Don't reverse engineer it twice. 17,000+ open-source tools built by reverse engineering closed apps, APIs, devices, prot",
+    "url": "https://github.com/alexgaoth/awesome-reverse-engineered",
+    "size_kb": 59904
+   },
+   {
+    "full_name": "ADWMC/helm-d",
+    "stars": 1677,
+    "created": "2026-08-14",
+    "license": "AGPL-3.0",
+    "desc": "DeepSeek Harness 破甲一体化安全分析插件：Android · Web · Native · Protocol · Malware · AI-Security 全领域聚合（9 bundle + 1 preset）",
+    "url": "https://github.com/ADWMC/helm-d",
+    "size_kb": 124454
+   },
+   {
+    "full_name": "openedclaude/claude-reviews-claude",
+    "stars": 1646,
+    "created": "2026-03-31",
+    "license": "MIT",
+    "desc": "Claude reads its own source code — 17-chapter architectural deep-dive  into Claude Code v2.1.88. EN/ZH bilingual.",
+    "url": "https://github.com/openedclaude/claude-reviews-claude",
+    "size_kb": 738
+   },
+   {
+    "full_name": "Lucas-blip-png/dkb-pc-recomp",
+    "stars": 1583,
+    "created": "2026-11-01",
+    "license": "GPL-3.0",
+    "desc": "Static recompilation of Donkey Kong Bananza (Switch 2) to native Windows and Linux with Vulkan. 0.5.7 out; next, 0.6.0: ",
+    "url": "https://github.com/Lucas-blip-png/dkb-pc-recomp",
+    "size_kb": 10850
+   },
+   {
+    "full_name": "Python-roborock/local_roborock_server",
+    "stars": 1487,
+    "created": "2026-03-24",
+    "license": "MIT",
+    "desc": "Local HTTPS and MQTT cloud emulator for Roborock vacuums without rooting or hardware modifications",
+    "url": "https://github.com/Python-roborock/local_roborock_server",
+    "size_kb": 1956
+   },
+   {
+    "full_name": "MyLuxy/overdrive",
+    "stars": 1470,
+    "created": "2026-10-14",
+    "license": null,
+    "desc": "Overdrive, a PS5 homebrew game store with 3,000+ games.",
+    "url": "https://github.com/MyLuxy/overdrive",
+    "size_kb": 26767
+   },
+   {
+    "full_name": "syssec-utd/pylingual",
+    "stars": 1453,
+    "created": "2025-03-07",
+    "license": "GPL-3.0",
+    "desc": "Python decompiler for modern Python versions.",
+    "url": "https://github.com/syssec-utd/pylingual",
+    "size_kb": 11453
+   },
+   {
+    "full_name": "LING71671/open-reverselab",
+    "stars": 1414,
+    "created": "2026-06-17",
+    "license": "Apache-2.0",
+    "desc": "Open-source AI reverse-engineering workspace with a desktop app, red / blue / both analysis, parallel Goals, a security ",
+    "url": "https://github.com/LING71671/open-reverselab",
+    "size_kb": 12405
+   },
+   {
+    "full_name": "dansugc/reverse-engineer-marketing",
+    "stars": 1395,
+    "created": "2026-10-18",
+    "license": "MIT",
+    "desc": "Paste a link, get the whole marketing machine behind it: paid ads, organic social, SEO, Reddit, founders, funnel — evide",
+    "url": "https://github.com/dansugc/reverse-engineer-marketing",
+    "size_kb": 215
+   },
+   {
+    "full_name": "2akouwu/reverify",
+    "stars": 1360,
+    "created": "2026-08-31",
+    "license": "MIT",
+    "desc": "Stop your AI from making things up — it proposes, deterministic tools decide, every claim checked against ground truth w",
+    "url": "https://github.com/2akouwu/reverify",
+    "size_kb": 648
+   },
+   {
+    "full_name": "Cur10s1tyByt3/GenP",
+    "stars": 1348,
+    "created": "2025-02-09",
+    "license": null,
+    "desc": "This repository preserves source materials and related documentation about GenP. For archival and research purposes only",
+    "url": "https://github.com/Cur10s1tyByt3/GenP",
+    "size_kb": 18808
+   },
+   {
+    "full_name": "amruth-sn/kong",
+    "stars": 1249,
+    "created": "2026-02-23",
+    "license": "Apache-2.0",
+    "desc": "The world's first agentic reverse engineer.",
+    "url": "https://github.com/amruth-sn/kong",
+    "size_kb": 2102
+   },
+   {
+    "full_name": "zexadev/gemini-web2api-go",
+    "stars": 1148,
+    "created": "2026-05-29",
+    "license": "MIT",
+    "desc": "Gemini web → OpenAI-compatible + native Gemini API, self-hosted, no API key. Gemini 4 Argon from a paid account cookie, ",
+    "url": "https://github.com/zexadev/gemini-web2api-go",
+    "size_kb": 1004
+   },
+   {
+    "full_name": "Jane-xiaoer/claude-skill-web-clone",
+    "stars": 1145,
+    "created": "2026-05-28",
+    "license": "MIT",
+    "desc": "Methodology for faithfully cloning any website (static / React / WebGL) — without copying AI-hallucinated code. Real sou",
+    "url": "https://github.com/Jane-xiaoer/claude-skill-web-clone",
+    "size_kb": 96
+   },
+   {
+    "full_name": "AIshihzong/awesome-reverse-engineer-anything",
+    "stars": 1107,
+    "created": "2026-10-13",
+    "license": "CC0-1.0",
+    "desc": "Awesome REA (Reverse Engineer Anything): curated AI reverse engineering cases. What AI agents (REA, Craft Anything, Clau",
+    "url": "https://github.com/AIshihzong/awesome-reverse-engineer-anything",
+    "size_kb": 573
+   },
+   {
+    "full_name": "Zfinix/eleven",
+    "stars": 1048,
+    "created": "2026-10-13",
+    "license": "Apache-2.0",
+    "desc": "Agent-first reverse engineering for macOS, Windows and Linux: any ACP agent reads, renames and patches binaries, Android",
+    "url": "https://github.com/Zfinix/eleven",
+    "size_kb": 9476
+   },
+   {
+    "full_name": "darbra/awesome-ai-reverse",
+    "stars": 1047,
+    "created": "2026-04-14",
+    "license": null,
+    "desc": "ai reverse 逆向一把梭",
+    "url": "https://github.com/darbra/awesome-ai-reverse",
+    "size_kb": 5
+   },
+   {
+    "full_name": "Ahmet-Dedeler/awesome-gta6-reverse-engineering",
+    "stars": 1036,
+    "created": "2026-11-21",
+    "license": "NOASSERTION",
+    "desc": "Curated list of open-source GTA VI (GTA 6) reverse engineering tools, RAGE 9 / RPF9 archive explorers, TTPF texture & AD",
+    "url": "https://github.com/Ahmet-Dedeler/awesome-gta6-reverse-engineering",
+    "size_kb": 9547
+   },
+   {
+    "full_name": "UCYBERS/Awesome-Blackhat-Tools",
+    "stars": 1023,
+    "created": "2025-06-08",
+    "license": "CC0-1.0",
+    "desc": "A curated list of tools officially presented at Black Hat events",
+    "url": "https://github.com/UCYBERS/Awesome-Blackhat-Tools",
+    "size_kb": 2462
+   },
+   {
+    "full_name": "lkimuk/ReArk",
+    "stars": 1022,
+    "created": "2026-05-29",
+    "license": "Apache-2.0",
+    "desc": "An intelligent reverse engineering and AI-assisted analysis tool for HarmonyOS NEXT (HAP/APP/ABC), Android (APK/AAB), iO",
+    "url": "https://github.com/lkimuk/ReArk",
+    "size_kb": 35204
+   },
+   {
+    "full_name": "OpenStrap/edge",
+    "stars": 1010,
+    "created": "2026-03-30",
+    "license": "AGPL-3.0",
+    "desc": "App which allows you to use your health devices beyond subscriptions. Supports Workout Tracking, Nutrition Tracking, Wel",
+    "url": "https://github.com/OpenStrap/edge",
+    "size_kb": 51129
+   },
+   {
+    "full_name": "suifei/fridare",
+    "stars": 1009,
+    "created": "2024-06-21",
+    "license": "MIT",
+    "desc": "强大的 Frida 重打包工具，用于 iOS 和 Android。轻松修改 Frida 特征，增强隐蔽性，绕过检测。简化逆向工程和安全测试。Powerful Frida repackaging tool for iOS and Androi",
+    "url": "https://github.com/suifei/fridare",
+    "size_kb": 26036
+   },
+   {
+    "full_name": "LING71671/Open-ClaudeCode",
+    "stars": 1004,
+    "created": "2026-03-31",
+    "license": "NOASSERTION",
+    "desc": "Research archive of Claude Code source and runtime artifacts reconstructed from published npm source maps.",
+    "url": "https://github.com/LING71671/Open-ClaudeCode",
+    "size_kb": 71493
+   }
+  ]
+ },
+ "enterprise-software": {
+  "total": 1,
+  "items": [
+   {
+    "full_name": "superglue-ai/superglue",
+    "stars": 2069,
+    "created": "2025-01-10",
+    "license": "NOASSERTION",
+    "desc": "superglue's AI agents connect, migrate and implement enterprise systems. Cloud-hosted or on your own infrastructure.",
+    "url": "https://github.com/superglue-ai/superglue",
+    "size_kb": 148205
+   }
+  ]
+ },
+ "bpm": {
+  "total": 0,
+  "items": []
+ }
+}

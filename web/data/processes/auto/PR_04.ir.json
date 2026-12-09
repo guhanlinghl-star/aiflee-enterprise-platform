@@ -1,0 +1,79 @@
+{
+ "id": "AUTO_PR_04",
+ "name": "个税汇算",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "PR-04",
+   "name": "个税汇算",
+   "layer": "business",
+   "states": [
+    "calculated",
+    "declared"
+   ],
+   "fields": [
+    "year",
+    "employee",
+    "refund",
+    "payable"
+   ],
+   "transitions": [
+    {
+     "from": "calculated",
+     "to": "declared"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "PR-04",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建个税汇算",
+   "consumes": [
+    "year",
+    "employee",
+    "refund"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "PR-04",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "个税汇算状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "个税汇算 状态必须在目录声明内：calculated/declared",
+   "check": "status IN ('calculated','declared')"
+  }
+ ]
+}
