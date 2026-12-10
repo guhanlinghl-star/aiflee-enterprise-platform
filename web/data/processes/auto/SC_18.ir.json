@@ -1,0 +1,88 @@
+{
+ "id": "AUTO_SC_18",
+ "name": "安全库存",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "supply"
+ ],
+ "objects": [
+  {
+   "id": "SC-18",
+   "name": "安全库存",
+   "layer": "business",
+   "states": [
+    "draft",
+    "active",
+    "retired"
+   ],
+   "fields": [
+    "item",
+    "warehouse",
+    "min_qty",
+    "max_qty"
+   ],
+   "transitions": [
+    {
+     "from": "draft",
+     "to": "active"
+    },
+    {
+     "from": "draft",
+     "to": "retired"
+    },
+    {
+     "from": "active",
+     "to": "retired"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "SC-18",
+   "verb": "create",
+   "actor": "supply",
+   "title": "新建安全库存",
+   "consumes": [
+    "item",
+    "warehouse",
+    "min_qty"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "SC-18",
+   "verb": "transition",
+   "actor": "supply",
+   "title": "安全库存状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "安全库存 状态必须在目录声明内：draft/active/retired",
+   "check": "status IN ('draft','active','retired')"
+  }
+ ]
+}

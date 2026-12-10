@@ -1,0 +1,84 @@
+{
+  "dataset": "hr.hr_01",
+  "objectType": "HR-01",
+  "ownerDomain": "hr",
+  "systemOfRecord": "platform",
+  "grain": "one row per record",
+  "primaryKey": [
+    "id"
+  ],
+  "schemaVersion": "1.0.0",
+  "access": {
+    "roles": [
+      "hr",
+      "admin",
+      "auditor"
+    ]
+  },
+  "sla": {
+    "freshnessMinutes": 60,
+    "qualityRules": []
+  },
+  "source": {
+    "system": "platform",
+    "tables": [
+      "m_hr_01"
+    ],
+    "mode": "api"
+  },
+  "fields": [
+    {
+      "name": "id",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "org_id",
+      "type": "string",
+      "nullable": true,
+      "pii": "none"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "parent_id",
+      "type": "string",
+      "nullable": true,
+      "pii": "none"
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "nullable": true,
+      "pii": "none"
+    }
+  ],
+  "quality": [],
+  "lineage": {
+    "upstream": [],
+    "downstream": []
+  },
+  "storage": {
+    "tier": "hot",
+    "retentionDays": 7300,
+    "retentionYears": 20,
+    "partitionBy": [
+      "id"
+    ],
+    "format": "iceberg",
+    "engine": [
+      "postgres"
+    ],
+    "objectLock": false,
+    "rebuildable": false,
+    "disposal": "never",
+    "legalHold": true,
+    "archiveMedia": "ssd",
+    "restoreSla": "4h"
+  }
+}

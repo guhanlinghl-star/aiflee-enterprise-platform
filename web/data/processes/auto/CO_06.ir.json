@@ -1,0 +1,79 @@
+{
+ "id": "AUTO_CO_06",
+ "name": "分摊规则",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "CO-06",
+   "name": "分摊规则",
+   "layer": "business",
+   "states": [
+    "active",
+    "retired"
+   ],
+   "fields": [
+    "rule_code",
+    "basis",
+    "driver",
+    "targets_json"
+   ],
+   "transitions": [
+    {
+     "from": "active",
+     "to": "retired"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "CO-06",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建分摊规则",
+   "consumes": [
+    "rule_code",
+    "basis",
+    "driver"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "CO-06",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "分摊规则状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "分摊规则 状态必须在目录声明内：active/retired",
+   "check": "status IN ('active','retired')"
+  }
+ ]
+}

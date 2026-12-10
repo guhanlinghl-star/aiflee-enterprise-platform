@@ -1,0 +1,88 @@
+{
+ "id": "AUTO_HR_06",
+ "name": "Offer",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "hr"
+ ],
+ "objects": [
+  {
+   "id": "HR-06",
+   "name": "Offer",
+   "layer": "business",
+   "states": [
+    "issued",
+    "accepted",
+    "declined"
+   ],
+   "fields": [
+    "offer_id",
+    "candidate",
+    "start_date",
+    "salary"
+   ],
+   "transitions": [
+    {
+     "from": "issued",
+     "to": "accepted"
+    },
+    {
+     "from": "issued",
+     "to": "declined"
+    },
+    {
+     "from": "accepted",
+     "to": "declined"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "HR-06",
+   "verb": "create",
+   "actor": "hr",
+   "title": "新建Offer",
+   "consumes": [
+    "offer_id",
+    "candidate",
+    "start_date"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "HR-06",
+   "verb": "transition",
+   "actor": "hr",
+   "title": "Offer状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "Offer 状态必须在目录声明内：issued/accepted/declined",
+   "check": "status IN ('issued','accepted','declined')"
+  }
+ ]
+}

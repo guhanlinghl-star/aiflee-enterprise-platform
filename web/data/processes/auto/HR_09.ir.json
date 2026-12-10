@@ -1,0 +1,81 @@
+{
+ "id": "AUTO_HR_09",
+ "name": "考勤",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "hr"
+ ],
+ "objects": [
+  {
+   "id": "HR-09",
+   "name": "考勤",
+   "layer": "business",
+   "states": [
+    "recorded",
+    "exception"
+   ],
+   "fields": [
+    "employee_id",
+    "date",
+    "shift",
+    "in",
+    "out",
+    "hours"
+   ],
+   "transitions": [
+    {
+     "from": "recorded",
+     "to": "exception"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "HR-09",
+   "verb": "create",
+   "actor": "hr",
+   "title": "新建考勤",
+   "consumes": [
+    "employee_id",
+    "date",
+    "shift"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "HR-09",
+   "verb": "transition",
+   "actor": "hr",
+   "title": "考勤状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "考勤 状态必须在目录声明内：recorded/exception",
+   "check": "status IN ('recorded','exception')"
+  }
+ ]
+}

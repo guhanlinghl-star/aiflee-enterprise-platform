@@ -1,0 +1,1423 @@
+/*!
+ * InsightReport — 报告阅读器样式
+ * 作用域：全部以 .ir- 前缀限定；仅 body.ir-overlay-open 为全局滚动锁。
+ */
+
+.ir-root {
+  --ir-bg: #f4f7fb;
+  --ir-panel: #ffffff;
+  --ir-soft: #eef2f8;
+  --ir-ink: #152238;
+  --ir-ink2: #34455c;
+  --ir-sub: #52647a;
+  --ir-faint: #7b8b9f;
+  --ir-line: #dde5f0;
+  --ir-line2: #c7d3e2;
+  --ir-accent: #2563eb;
+  --ir-accent-ink: #1d4ed8;
+  --ir-accent-soft: #e8efff;
+  --ir-serif: "Songti SC", "Noto Serif CJK SC", "Songti TC", Georgia, serif;
+  --ir-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --ir-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  flex-direction: column;
+  background: var(--ir-bg);
+  color: var(--ir-ink);
+  font-family: var(--ir-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.ir-root *,
+.ir-root *::before,
+.ir-root *::after {
+  box-sizing: border-box;
+}
+
+.ir-root button,
+.ir-root select {
+  font: inherit;
+  color: inherit;
+}
+
+body.ir-overlay-open {
+  overflow: hidden !important;
+}
+
+.ir-root :focus {
+  outline: none;
+}
+
+.ir-root :focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.5);
+  outline-offset: 2px;
+}
+
+.ir-root .ir-article:focus,
+.ir-root .ir-article:focus-visible {
+  outline: none;
+}
+
+.ir-root ::selection {
+  background: rgba(37, 99, 235, 0.16);
+}
+
+/* ---------- 滚动容器 / 顶部栏 ---------- */
+
+.ir-scroller {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+}
+
+.ir-head {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.ir-topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 62px;
+  padding: 0 24px;
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid var(--ir-line);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  backdrop-filter: saturate(180%) blur(18px);
+}
+
+.ir-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  display: block;
+  background: transparent;
+  pointer-events: none;
+}
+
+.ir-progress b {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--ir-accent), #0ea5a4);
+  transition: width 0.12s linear;
+}
+
+.ir-back {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 11px;
+  border: 1px solid var(--ir-line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ir-ink2);
+  font-size: 13px;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 1px 1px rgba(20, 32, 51, 0.03);
+  transition: background 0.16s, border-color 0.16s, color 0.16s;
+}
+
+.ir-back:hover {
+  background: var(--ir-soft);
+  border-color: var(--ir-line2);
+  color: var(--ir-ink);
+}
+
+.ir-back svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.ir-tb-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ir-tb-title {
+  min-width: 0;
+  max-width: 52vw;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 14.5px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--ir-ink);
+}
+
+.ir-chip {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  border: 1px solid #d6e3ff;
+  border-radius: 999px;
+  background: var(--ir-accent-soft);
+  color: var(--ir-accent-ink);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.ir-stats {
+  flex: 0 0 auto;
+  color: var(--ir-faint);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ir-actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ir-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border: 1px solid var(--ir-line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ir-ink2);
+  font-size: 12.5px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 0.16s, border-color 0.16s, color 0.16s;
+}
+
+.ir-btn:hover {
+  background: var(--ir-soft);
+  border-color: var(--ir-line2);
+  color: var(--ir-ink);
+}
+
+.ir-btn:active {
+  background: #e4ebf5;
+}
+
+.ir-btn svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.ir-subbar {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--ir-line);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.ir-msel {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid var(--ir-line);
+  border-radius: 8px;
+  background: var(--ir-soft);
+  color: var(--ir-ink2);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+/* ---------- 布局 ---------- */
+
+.ir-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 30px 32px 90px;
+}
+
+.ir-grid {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 52px;
+  align-items: start;
+}
+
+.ir-article {
+  min-width: 0;
+  max-width: 800px;
+  outline: none;
+}
+
+/* ---------- 目录 ---------- */
+
+.ir-toc {
+  position: sticky;
+  top: 88px;
+  max-height: calc(100vh - 112px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 2px 6px 20px 0;
+  scrollbar-width: thin;
+}
+
+.ir-toc-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 0 8px 10px;
+  border-bottom: 1px solid var(--ir-line);
+}
+
+.ir-toc-head b {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ir-ink2);
+}
+
+.ir-toc-head small {
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  color: var(--ir-faint);
+}
+
+.ir-tocnav {
+  display: grid;
+  gap: 1px;
+}
+
+.ir-toclink {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: start;
+  gap: 4px;
+  padding: 6px 8px;
+  border-left: 2px solid transparent;
+  border-radius: 0 7px 7px 0;
+  color: var(--ir-sub);
+  font-size: 11.5px;
+  line-height: 1.45;
+  text-decoration: none;
+  transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+
+.ir-toclink .n {
+  padding-top: 2px;
+  font-family: var(--ir-mono);
+  font-size: 9.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ir-faint);
+}
+
+.ir-toclink .t {
+  min-width: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.ir-toclink:hover {
+  background: var(--ir-soft);
+  color: var(--ir-ink);
+}
+
+.ir-toclink.on {
+  background: var(--ir-accent-soft);
+  border-left-color: var(--ir-accent);
+  color: var(--ir-accent-ink);
+  font-weight: 600;
+}
+
+.ir-toclink.on .n {
+  color: var(--ir-accent-ink);
+}
+
+/* ---------- 文章头 ---------- */
+
+.ir-mast {
+  padding: 12px 0 6px;
+}
+
+.ir-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  color: var(--ir-faint);
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.11em;
+}
+
+.ir-kdim {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--ir-accent-soft);
+  color: var(--ir-accent-ink);
+  letter-spacing: 0.05em;
+}
+
+.ir-kdot {
+  color: var(--ir-line2);
+}
+
+.ir-mast h1 {
+  margin: 16px 0 0;
+  color: var(--ir-ink);
+  font-family: var(--ir-serif);
+  font-size: clamp(30px, 3.7vw, 44px);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.ir-thesis {
+  margin: 20px 0 0;
+  padding: 2px 0 2px 20px;
+  border-left: 3px solid var(--ir-accent);
+  color: var(--ir-ink2);
+  font-size: 18.5px;
+  line-height: 1.9;
+  letter-spacing: 0.004em;
+}
+
+/* ---------- KPI ---------- */
+
+.ir-kpis {
+  display: grid;
+  grid-template-columns: repeat(var(--ir-kpi-n, 4), minmax(0, 1fr));
+  gap: 1px;
+  margin: 28px 0 4px;
+  border: 1px solid var(--ir-line);
+  border-radius: 14px;
+  background: var(--ir-line);
+  overflow: hidden;
+}
+
+.ir-kpi {
+  min-width: 0;
+  padding: 15px 16px 13px;
+  background: #fff;
+}
+
+.ir-kpi b {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--ir-ink);
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ir-kpi span {
+  display: block;
+  margin-top: 4px;
+  color: var(--ir-ink2);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ir-kpi small {
+  display: block;
+  margin-top: 4px;
+  color: var(--ir-faint);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+/* ---------- 章节 ---------- */
+
+.ir-sec {
+  margin-top: 46px;
+  padding-top: 50px;
+  border-top: 1px solid var(--ir-line);
+}
+
+.ir-sec:first-child {
+  margin-top: 0;
+  padding-top: 34px;
+  border-top: 0;
+}
+
+.ir-sechead {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 2px;
+}
+
+.ir-secno {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--ir-accent-soft);
+  color: var(--ir-accent-ink);
+  font-family: var(--ir-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ir-seckick {
+  flex: 0 0 auto;
+  color: var(--ir-faint);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.ir-secline {
+  flex: 1 1 auto;
+  height: 1px;
+  margin-left: 4px;
+  background: var(--ir-line);
+}
+
+.ir-sec h2 {
+  margin: 12px 0 20px;
+  color: var(--ir-ink);
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 650;
+  line-height: 1.36;
+  letter-spacing: -0.016em;
+  text-wrap: balance;
+}
+
+/* ---------- 段落 / 列表 ---------- */
+
+.ir-p {
+  margin: 0 0 1.1em;
+  color: var(--ir-ink2);
+  font-size: 16.5px;
+  line-height: 1.85;
+  letter-spacing: 0.004em;
+}
+
+.ir-p:last-child {
+  margin-bottom: 0;
+}
+
+.ir-p strong {
+  color: var(--ir-accent-ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ir-p code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--ir-soft);
+  font-family: var(--ir-mono);
+  font-size: 0.9em;
+}
+
+.ir-p.ir-drop::first-letter {
+  float: none;
+  margin: 0;
+  padding: 0;
+  color: var(--ir-accent-ink);
+  font-family: var(--ir-serif);
+  font-size: 1.5em;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.ir-list {
+  margin: 0 0 1.2em;
+  padding-left: 1.35em;
+  color: var(--ir-ink2);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.ir-list.ul {
+  list-style: disc;
+}
+
+.ir-list.ol {
+  list-style: decimal;
+}
+
+.ir-list li {
+  margin: 0.45em 0;
+  padding-left: 0.15em;
+}
+
+.ir-list li::marker {
+  color: var(--ir-accent);
+  font-weight: 700;
+}
+
+.ir-list strong {
+  color: var(--ir-ink);
+  font-weight: 650;
+}
+
+/* ---------- Callout ---------- */
+
+.ir-callout {
+  margin: 24px 0 26px;
+  padding: 16px 18px 15px;
+  border-left: 4px solid var(--ir-accent);
+  border-radius: 0 12px 12px 0;
+  background: var(--ir-accent-soft);
+}
+
+.ir-callout-title {
+  margin-bottom: 5px;
+  color: var(--ir-accent-ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+}
+
+.ir-callout p {
+  margin: 0;
+  color: var(--ir-ink2);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.ir-callout.is-warn {
+  border-left-color: #d97706;
+  background: #fff5e8;
+}
+
+.ir-callout.is-warn .ir-callout-title {
+  color: #b45309;
+}
+
+.ir-callout.is-danger {
+  border-left-color: #c0392b;
+  background: #fdeef0;
+}
+
+.ir-callout.is-danger .ir-callout-title {
+  color: #a5281c;
+}
+
+.ir-callout.is-good {
+  border-left-color: #0f7a55;
+  background: #eaf7f0;
+}
+
+.ir-callout.is-good .ir-callout-title {
+  color: #0b6446;
+}
+
+/* ---------- 表格 ---------- */
+
+.ir-tableblock {
+  margin: 24px 0 28px;
+}
+
+.ir-tablewrap {
+  position: relative;
+  overflow: auto;
+  border: 1px solid var(--ir-line);
+  border-radius: 12px;
+  background: #fff;
+  overscroll-behavior-x: contain;
+}
+
+.ir-tablewrap.is-tall {
+  max-height: 70vh;
+}
+
+.ir-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--ir-ink2);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ir-table caption {
+  caption-side: top;
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid var(--ir-line);
+  color: var(--ir-ink);
+  font-size: 12.5px;
+  font-weight: 650;
+  text-align: left;
+}
+
+.ir-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ir-line);
+  background: #f2f7fd;
+  color: var(--ir-ink2);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ir-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #edf2f8;
+  vertical-align: top;
+  word-break: break-word;
+}
+
+.ir-table tbody tr:nth-child(even) td {
+  background: #f8fafd;
+}
+
+.ir-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ir-table td.r,
+.ir-table th.r {
+  text-align: right;
+}
+
+.ir-table td.r {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.ir-table tfoot td {
+  padding: 9px 12px;
+  border-top: 1px solid var(--ir-line);
+  background: #f2f7fd;
+  color: var(--ir-ink);
+  font-weight: 650;
+}
+
+.ir-tablenote {
+  margin: 7px 2px 0;
+  color: var(--ir-faint);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ---------- 图表 ---------- */
+
+.ir-chart {
+  margin: 26px 0 30px;
+  padding: 15px 18px 13px;
+  border: 1px solid var(--ir-line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(20, 32, 51, 0.03);
+}
+
+.ir-chart-cap {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 8px;
+  padding: 0 2px;
+}
+
+.ir-chart-title {
+  min-width: 0;
+  color: var(--ir-ink);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.ir-chart-unit {
+  flex: 0 0 auto;
+  color: var(--ir-faint);
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.ir-chart-canvas {
+  width: 100%;
+  min-width: 0;
+}
+
+.ir-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ir-chart svg text {
+  font-family: var(--ir-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.ir-chart svg [data-tip] {
+  cursor: crosshair;
+}
+
+.ir-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 2px 0 8px;
+  padding: 0 2px;
+  color: var(--ir-ink2);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.ir-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.ir-legend i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+
+.ir-chart-note {
+  margin: 8px 2px 0;
+  color: var(--ir-faint);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.ir-chart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 180px;
+  border: 1px dashed var(--ir-line2);
+  border-radius: 10px;
+  background: #fbfcfe;
+  color: var(--ir-faint);
+  text-align: center;
+}
+
+.ir-chart-empty b {
+  color: var(--ir-ink2);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ir-chart-empty small {
+  font-size: 11px;
+}
+
+/* ---------- 页脚 ---------- */
+
+.ir-foot {
+  margin-top: 64px;
+  padding-top: 26px;
+  border-top: 1px solid var(--ir-line);
+  color: var(--ir-faint);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.ir-foot-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.ir-foot h3 {
+  margin: 0 0 8px;
+  color: var(--ir-ink2);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.ir-foot p {
+  margin: 0 0 6px;
+}
+
+.ir-sources {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.ir-sources li {
+  margin: 3px 0;
+  word-break: break-word;
+}
+
+.ir-foot-warn {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 2px 8px;
+  border: 1px solid #f3d9b0;
+  border-radius: 6px;
+  background: #fff4e5;
+  color: #b45309;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ir-foot-note {
+  margin: 22px 0 0 !important;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--ir-soft);
+  color: var(--ir-ink2);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* ---------- Tooltip / Toast ---------- */
+
+.ir-tip {
+  position: fixed;
+  z-index: 9500;
+  max-width: 260px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: rgba(11, 18, 32, 0.94);
+  color: #fff;
+  font-family: var(--ir-sans);
+  font-size: 12px;
+  line-height: 1.45;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+  box-shadow: 0 8px 22px -8px rgba(11, 18, 32, 0.55);
+}
+
+.ir-tip.on {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ir-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  z-index: 9600;
+  max-width: calc(100vw - 32px);
+  padding: 9px 14px;
+  border-radius: 9px;
+  background: #0b1220;
+  color: #fff;
+  font-family: var(--ir-sans);
+  font-size: 12.5px;
+  line-height: 1.4;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 10px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  box-shadow: 0 12px 30px -10px rgba(11, 18, 32, 0.6);
+}
+
+.ir-toast.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- 加载 / 错误 ---------- */
+
+.ir-state {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 80px 24px;
+  color: var(--ir-faint);
+  text-align: center;
+}
+
+.ir-spinner {
+  width: 26px;
+  height: 26px;
+  border: 2.5px solid var(--ir-line);
+  border-top-color: var(--ir-accent);
+  border-radius: 50%;
+  animation: ir-spin 0.8s linear infinite;
+}
+
+@keyframes ir-spin {
+  to { transform: rotate(360deg); }
+}
+
+.ir-error {
+  width: 100%;
+  max-width: 540px;
+  padding: 26px 28px;
+  border: 1px solid var(--ir-line);
+  border-radius: 16px;
+  background: #fff;
+  text-align: left;
+  box-shadow: 0 1px 2px rgba(20, 32, 51, 0.05), 0 14px 36px -24px rgba(20, 32, 51, 0.3);
+}
+
+.ir-error h2 {
+  margin: 0 0 10px;
+  color: var(--ir-ink);
+  font-size: 19px;
+  font-weight: 650;
+}
+
+.ir-error p {
+  margin: 0 0 8px;
+  color: var(--ir-ink2);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.ir-error code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--ir-soft);
+  font-family: var(--ir-mono);
+  font-size: 0.92em;
+}
+
+.ir-error-detail {
+  color: var(--ir-faint) !important;
+  font-size: 12px !important;
+}
+
+.ir-error .ir-actions {
+  margin-top: 16px;
+}
+
+/* ---------- 嵌入模式 ---------- */
+
+.ir-root.is-embed {
+  position: static;
+  inset: auto;
+  z-index: auto;
+  display: block;
+  min-height: 0;
+  background: transparent;
+}
+
+.ir-root.is-embed .ir-scroller {
+  overflow: visible;
+  min-height: 0;
+}
+
+.ir-root.is-embed .ir-head {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+
+.ir-root.is-embed .ir-topbar {
+  border-radius: 0;
+}
+
+.ir-root.is-embed .ir-shell {
+  padding-top: 24px;
+}
+
+/* ---------- 响应式 ---------- */
+
+@media (max-width: 1199px) {
+  .ir-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .ir-toc {
+    display: none;
+  }
+
+  .ir-article {
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .ir-subbar {
+    display: flex;
+  }
+}
+
+@media (max-width: 900px) {
+  .ir-topbar {
+    min-height: 56px;
+    height: auto;
+    padding: 9px 14px;
+    gap: 8px;
+  }
+
+  .ir-tb-title {
+    max-width: none;
+    font-size: 13.5px;
+  }
+
+  .ir-back {
+    padding: 7px 9px;
+  }
+
+  .ir-back .lbl {
+    display: none;
+  }
+
+  .ir-topbar .ir-stats {
+    display: none;
+  }
+
+  .ir-shell {
+    padding: 22px 20px 70px;
+  }
+
+  .ir-toc {
+    top: 76px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ir-shell {
+    padding: 18px 16px 60px;
+  }
+
+  .ir-chip {
+    display: none;
+  }
+
+  .ir-actions .lbl {
+    display: none;
+  }
+
+  .ir-btn {
+    padding: 8px;
+    border-radius: 9px;
+  }
+
+  .ir-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .ir-subbar {
+    padding: 8px 14px;
+  }
+
+  .ir-subbar .ir-stats {
+    display: none;
+  }
+
+  .ir-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ir-kpi {
+    padding: 12px 13px;
+  }
+
+  .ir-kpi b {
+    font-size: 22px;
+  }
+
+  .ir-kicker {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+
+  .ir-mast h1 {
+    font-size: 29px;
+    margin-top: 14px;
+  }
+
+  .ir-thesis {
+    margin-top: 16px;
+    padding-left: 13px;
+    font-size: 16.5px;
+    line-height: 1.85;
+  }
+
+  .ir-p {
+    font-size: 16px;
+    line-height: 1.82;
+  }
+
+  .ir-sec {
+    margin-top: 34px;
+    padding-top: 38px;
+  }
+
+  .ir-sec h2 {
+    margin: 10px 0 16px;
+    font-size: 22px;
+  }
+
+  .ir-list {
+    font-size: 15.5px;
+  }
+
+  .ir-chart {
+    margin: 20px 0 24px;
+    padding: 11px 9px 9px;
+    border-radius: 12px;
+  }
+
+  .ir-chart-title {
+    font-size: 12.5px;
+  }
+
+  .ir-chart-note {
+    font-size: 11px;
+  }
+
+  .ir-table {
+    font-size: 12px;
+  }
+
+  .ir-table th,
+  .ir-table td {
+    padding: 8px 9px;
+  }
+
+  .ir-foot-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .ir-foot {
+    margin-top: 48px;
+  }
+}
+
+@media (max-width: 420px) {
+  .ir-topbar {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .ir-actions {
+    gap: 6px;
+  }
+
+  .ir-shell {
+    padding: 16px 12px 56px;
+  }
+
+  .ir-mast h1 {
+    font-size: 27px;
+  }
+
+  .ir-kpi b {
+    font-size: 20px;
+  }
+
+  .ir-thesis {
+    font-size: 16px;
+  }
+
+  .ir-chart-unit {
+    display: none;
+  }
+
+  .ir-chart {
+    padding: 10px 7px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ir-root *,
+  .ir-root *::before,
+  .ir-root *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .ir-scroller {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- 打印 ---------- */
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  html,
+  body,
+  body.ir-overlay-open {
+    background: #fff !important;
+  }
+
+  body.ir-overlay-open {
+    overflow: visible !important;
+  }
+
+  body.ir-overlay-open > *:not(.ir-root) {
+    display: none !important;
+  }
+
+  body.ir-overlay-open {
+    padding-right: 0 !important;
+  }
+
+  .ir-root {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 12pt;
+  }
+
+  .ir-scroller {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  .ir-head,
+  .ir-toc,
+  .ir-subbar,
+  .ir-actions,
+  .ir-back,
+  .ir-toast,
+  .ir-tip,
+  .ir-progress {
+    display: none !important;
+  }
+
+  .ir-shell {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .ir-grid {
+    display: block !important;
+  }
+
+  .ir-article {
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  .ir-tablewrap,
+  .ir-tablewrap.is-tall {
+    overflow: visible !important;
+    max-height: none !important;
+  }
+
+  .ir-table th {
+    position: static !important;
+  }
+
+  .ir-table thead {
+    display: table-header-group;
+  }
+
+  .ir-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .ir-chart,
+  .ir-tableblock,
+  .ir-callout,
+  .ir-kpis,
+  .ir-kpi,
+  .ir-foot {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .ir-sechead {
+    break-after: avoid;
+    page-break-after: avoid;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .ir-sec h2,
+  .ir-sec h1 {
+    break-before: avoid;
+    page-break-before: avoid;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .ir-sec {
+    border-top: 1px solid #ddd !important;
+  }
+
+  .ir-chart {
+    box-shadow: none !important;
+    border-color: #ddd !important;
+  }
+
+  .ir-thesis,
+  .ir-p,
+  .ir-list,
+  .ir-table td,
+  .ir-table th {
+    color: #111 !important;
+  }
+
+  .ir-foot-note {
+    background: #f4f4f4 !important;
+  }
+
+  .ir-root,
+  .ir-root * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+.ir-emp{color:var(--ir-accent-ink);text-decoration:none;border-bottom:1px dashed rgba(37,99,235,.45);font-variant-numeric:tabular-nums}
+.ir-emp:hover{border-bottom-style:solid}
+
+/* 移动端可用性：返回/关闭按钮满足 44px 触控目标 */
+@media(max-width:760px){
+  .ir-back,.ir-close{min-height:44px;min-width:44px;padding:10px 14px}
+  .ir-msel{max-width:100%;min-width:0;text-overflow:ellipsis;font-size:13px;padding:10px 10px;min-height:44px}
+  /* 宽表首列吸附，横滑时不丢「这是谁/哪个月」 */
+  .ir-tablewrap .ir-table th:first-child,
+  .ir-tablewrap .ir-table td:first-child{
+    position:sticky;left:0;z-index:2;background:#fff;
+    box-shadow:1px 0 0 var(--ir-line,rgba(20,35,61,.08));
+  }
+  .ir-tablewrap .ir-table th:first-child{z-index:3;background:#f7f9fc}
+}

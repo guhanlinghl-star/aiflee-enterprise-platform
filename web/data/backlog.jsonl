@@ -1,0 +1,337 @@
+{"id":"F01","status":"existing","name":"会计科目","duty":"维护科目与有效期","doc":"科目、科目版本","acceptance":"已使用科目不可删改历史口径","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F02","status":"existing","name":"会计凭证","duty":"审批并过账分录","doc":"凭证、分录","acceptance":"不平衡或未审批不入账","phase":"P1","risk":"L3","implemented":false,"source":"astra-6.2"}
+{"id":"F03","status":"existing","name":"自动制证","duty":"按版本化规则生成草稿","doc":"制证规则、来源事件","acceptance":"同一来源重放不重复制证","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F04","status":"existing","name":"电子凭证证据","duty":"关联附件与封印锚点","doc":"原件、封印、锚点","acceptance":"原件篡改可检出且定位","phase":"P1","risk":"L3","implemented":false,"source":"astra-6.2"}
+{"id":"F05","status":"existing","name":"账表查询","duty":"生成余额表与三表","doc":"试算表、报表快照","acceptance":"账簿与三表勾稽均通过","phase":"P1","risk":"L3","implemented":false,"source":"astra-6.2"}
+{"id":"F06","status":"existing","name":"月结与反关账","duty":"控制期间状态","doc":"关账清单、反关账申请","acceptance":"关账后禁过账；反关账需双签","phase":"P1","risk":"L3","implemented":false,"source":"astra-6.2"}
+{"id":"F07","status":"existing","name":"损益结转与年结","duty":"生成跨期结转","doc":"结转凭证、期初余额","acceptance":"新年期初与上年期末逐科目衔接","phase":"P1","risk":"L3","implemented":false,"source":"astra-6.2"}
+{"id":"F08","status":"existing","name":"应收立账","duty":"按履约或发票确认债权","doc":"应收单、来源明细","acceptance":"重复账单不形成第二笔债权","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F09","status":"existing","name":"收款认领","duty":"将到账资金分配给客户","doc":"收款单、认领单","acceptance":"分配额不超过实收","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F10","status":"existing","name":"应收核销","duty":"匹配回款、贷项与债权","doc":"核销单","acceptance":"部分核销仅减少对应未清额","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F11","status":"existing","name":"信用与催收","duty":"管理逾期处置","doc":"催收案、承诺付款","acceptance":"逾期分层与试算日一致","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F12","status":"existing","name":"坏账与减值","duty":"评估并生成调整","doc":"减值测算、核销申请","acceptance":"回转可追到原估计及审批","phase":"P1","risk":"L2","implemented":false,"source":"astra-6.2"}
+{"id":"F13","status":"existing","name":"应收账龄与对账","duty":"按时点还原债权","doc":"账龄快照、差异表","acceptance":"跨期回款不污染历史账龄","phase":"P1","risk":"L2","implemented":false,"source":"astra-6.2"}
+{"id":"F14","status":"existing","name":"应付立账","duty":"确认供应商债务","doc":"应付单、发票","acceptance":"同法人供应商发票重复立账为零","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F15","status":"existing","name":"三单匹配","duty":"比对订单、收货、发票","doc":"匹配批次、差异单","acceptance":"超容差不得放行付款","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F16","status":"existing","name":"预付与冲抵","duty":"管理预付款及其核销","doc":"预付单、冲抵单","acceptance":"冲抵额不超过未清预付","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F17","status":"existing","name":"应付核销","duty":"按付款事实清理债务","doc":"核销单、银行回单","acceptance":"无回单或授权凭据不标记已付","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F18","status":"existing","name":"供应商对账","duty":"确认双方往来差额","doc":"对账单、争议单","acceptance":"差额能定位到业务行","phase":"P1","risk":"L2","implemented":false,"source":"astra-6.2"}
+{"id":"F19","status":"existing","name":"应付账龄与总账勾稽","duty":"报告未清负债","doc":"应付账龄、勾稽表","acceptance":"子账控制科目差额为零或显式阻断","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F20","status":"existing","name":"资产卡片","duty":"建卡及资本化","doc":"资产卡、资本化单","acceptance":"同一资本化来源不重复入账","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F21","status":"existing","name":"折旧摊销","duty":"按政策计提","doc":"折旧批、政策版本","acceptance":"账面净值不低于适用残值","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F22","status":"existing","name":"资产调拨","duty":"变更责任人和成本中心","doc":"调拨单","acceptance":"生效前后责任链可还原","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F23","status":"existing","name":"资产盘点与减值","duty":"处置盘差和减值","doc":"盘点单、减值单","acceptance":"未审差异不改变账面值","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F24","status":"existing","name":"资产处置","duty":"计算报废或出售损益","doc":"处置单","acceptance":"处置后停止折旧并保留历史","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F25","status":"existing","name":"成本要素与规则","duty":"定义归集分配口径","doc":"成本要素、分配版本","acceptance":"历史批次使用其冻结版本","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F26","status":"existing","name":"库存计价","duty":"计算入出库金额","doc":"价值层、重算批","acceptance":"库存明细价值等于控制总额","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F27","status":"existing","name":"制造成本归集","duty":"归集工料费","doc":"成本池、归集单","acceptance":"每笔归集能追到来源行","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F28","status":"existing","name":"在制品与完工结算","duty":"分割在制和完工价值","doc":"WIP 明细、结算单","acceptance":"期初加投入等于转出加期末","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F29","status":"existing","name":"标准成本与差异","duty":"拆解价量差","doc":"标准成本版、差异表","acceptance":"分项差异和等于总差异","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F30","status":"existing","name":"银行账户台账","duty":"治理账户启停","doc":"银行账户、授权","acceptance":"停用账户不可新发付款","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F31","status":"existing","name":"银行流水对账","duty":"引入流水并处理未达","doc":"对账单、未达项","acceptance":"重复流水不增加余额","phase":"P1","risk":"L3","implemented":false,"source":"astra-6.2"}
+{"id":"F32","status":"existing","name":"付款计划","duty":"从到期应付提请付款","doc":"付款申请、计划批","acceptance":"冻结或争议项不得入可付清单","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F33","status":"existing","name":"银企支付接入","duty":"提交审批后指令并跟踪回执","doc":"支付指令、回执","acceptance":"超时先查询状态，不盲目重发","phase":"P1","risk":"L2","implemented":false,"source":"astra-6.2"}
+{"id":"F34","status":"existing","name":"现金头寸与预测","duty":"汇总实绩和预测","doc":"头寸快照、预测情景","acceptance":"实际余额与预测显式分列","phase":"P1","risk":"L3","implemented":false,"source":"astra-6.2"}
+{"id":"F35","status":"existing","name":"融资与利息","duty":"维护贷款、还本付息","doc":"融资合同、利息计划","acceptance":"本息计算可由同输入独立复算","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F36","status":"existing","name":"税种税码","duty":"维护生效期与适用条件","doc":"税码、政策版","acceptance":"跨生效日交易命中正确版本","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F37","status":"existing","name":"销项开票与红冲","duty":"跟踪开票结果","doc":"开票申请、红票","acceptance":"红冲金额不超过可冲余额","phase":"P1","risk":"L3","implemented":false,"source":"astra-6.2"}
+{"id":"F38","status":"existing","name":"进项发票与抵扣","duty":"核验并归属抵扣期间","doc":"进项票、抵扣批","acceptance":"重复抵扣在提交前阻断","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F39","status":"existing","name":"增值税申报底稿","duty":"形成可勾稽底稿","doc":"申报底稿、勾稽表","acceptance":"底稿逐项追溯发票或调整单","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F40","status":"existing","name":"所得税与递延税","duty":"记录税会差异","doc":"纳税调整、递延台账","acceptance":"暂时性差异与永久性差异分列","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F41","status":"existing","name":"涉税申报归档","duty":"追踪提交、回执和更正","doc":"申报包、回执","acceptance":"缺官方回执不标为申报成功","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F42","status":"existing","name":"薪酬计提","duty":"将锁定薪资汇总制证","doc":"计提单、分录","acceptance":"分类汇总等于冻结工资批","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F43","status":"existing","name":"工资发放对账","duty":"匹配发薪和退汇","doc":"发薪批、退汇单","acceptance":"退汇不被归为成功发放","phase":"P1","risk":"L2","implemented":false,"source":"astra-6.2"}
+{"id":"F44","status":"existing","name":"个税社保缴款对账","duty":"核对缴款和负债","doc":"缴款回执、差异单","acceptance":"缴款差异可按期间与科目定位","phase":"P1","risk":"L2","implemented":false,"source":"astra-6.2"}
+{"id":"F45","status":"existing","name":"合并范围与权益","duty":"维护控制关系及生效期","doc":"股权关系、合并范围","acceptance":"并购处置仅进入适用期间","phase":"P1","risk":"L3","implemented":false,"source":"astra-6.2"}
+{"id":"F46","status":"existing","name":"法人上报包","duty":"接收映射后的试算与附注","doc":"上报包、科目映射","acceptance":"未映射科目或缺签名阻断","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F47","status":"existing","name":"折算与重述","duty":"按批准汇率及口径转换","doc":"汇率表、折算批","acceptance":"指定汇率版本可重算相同结果","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F48","status":"existing","name":"内部交易核对","duty":"匹配往来和交易双方","doc":"内部对账单、差异","acceptance":"不平差异不可静默冲销","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F49","status":"existing","name":"合并抵销与少数股权","duty":"生成合并调整","doc":"抵销分录、权益底稿","acceptance":"内部交易与少数股权按金样核验","phase":"P1","risk":"L3","implemented":false,"source":"astra-6.2"}
+{"id":"F50","status":"existing","name":"集团报表发布","duty":"输出带版本的合并包","doc":"合并三表、附注、发布版","acceptance":"发布包可追到每个输入及调整","phase":"P1","risk":"L3","implemented":false,"source":"astra-6.2"}
+{"id":"F51","status":"existing","name":"预算编审","duty":"冻结基线和调整版本","doc":"预算案、审批版","acceptance":"已批准基线不可覆盖","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F52","status":"existing","name":"预算占用","duty":"管理承诺、释放与超额","doc":"占用台账、超额单","acceptance":"取消或结算只释放一次","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F53","status":"existing","name":"费用报销","duty":"审校单据并形成应付","doc":"报销单、发票","acceptance":"重复报销阻断","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F54","status":"existing","name":"责任中心损益","duty":"分解部门经营结果","doc":"中心损益、分摊明细","acceptance":"分中心汇总勾稽公司总额","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"F55","status":"existing","name":"产品项目盈利","duty":"按维度呈现收入与成本","doc":"盈利快照、成本桥","acceptance":"可从毛利追到收入与成本行","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S01","status":"existing","name":"采购申请","duty":"汇集需求与审批","doc":"请购单","acceptance":"未授权请购不得转订单","phase":"P1","risk":"L2","implemented":false,"source":"astra-6.2"}
+{"id":"S02","status":"existing","name":"询比价","duty":"收集可比报价","doc":"询价单、供应商报价","acceptance":"对比保留税、币种及单位口径","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S03","status":"existing","name":"定标与采购协议","duty":"确认选商和条款","doc":"定标单、框架协议","acceptance":"非中选下单须有例外授权","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S04","status":"existing","name":"采购订单","duty":"承诺数量、价格、交期","doc":"PO、订单行","acceptance":"生效版本由审批绑定","phase":"P1","risk":"L2","implemented":false,"source":"astra-6.2"}
+{"id":"S05","status":"existing","name":"送货预约","duty":"安排供应商到货","doc":"ASN、预约单","acceptance":"超窗口预约有显式处理结果","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S06","status":"existing","name":"订单变更","duty":"控制变价、变量、交期","doc":"PO 变更单","acceptance":"不能将订量改低于已收量","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S07","status":"existing","name":"采购退货","duty":"管理拒收及退回","doc":"退货单","acceptance":"可退量不超过来源可退余额","phase":"P1","risk":"L3","implemented":false,"source":"astra-6.2"}
+{"id":"S08","status":"existing","name":"委外采购","duty":"跟踪发料和委外完工","doc":"委外单、发料单","acceptance":"发料、回件、损耗守恒","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S09","status":"existing","name":"收货差异处置","duty":"裁决到货数量差","doc":"差异单","acceptance":"未批准超收不能入可用库存","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S10","status":"existing","name":"采购结算与返利","duty":"计算商业折让","doc":"结算单、返利单","acceptance":"同采购行不重复计提返利","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S11","status":"existing","name":"供应商准入","duty":"核验资质并启用","doc":"准入申请、资质件","acceptance":"未批准不可正式下单","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S12","status":"existing","name":"供应商分类及名录","duty":"按品类授权供货","doc":"合格名录、品类","acceptance":"失效品类资格不可下单","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S13","status":"existing","name":"供应商绩效","duty":"评估质量与交付","doc":"评分卡、整改项","acceptance":"评分可追到原始批次","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S14","status":"existing","name":"供应商门户","duty":"提供本方协同单据","doc":"门户账号、确认单","acceptance":"供应商看不到他方订单","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S15","status":"existing","name":"供应商风险与退出","duty":"管理冻结与退出","doc":"风险事件、退出计划","acceptance":"冻结后不能新建采购承诺","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S16","status":"existing","name":"供应商收款信息变更","duty":"校验并生效账户","doc":"账户变更单","acceptance":"未完成独立核验不替换付款账户","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S17","status":"existing","name":"仓网库位","duty":"定义仓库、库区和容量","doc":"仓库、库位","acceptance":"停用库位不可入库","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S18","status":"existing","name":"批次与序列追踪","duty":"查询物品流转谱系","doc":"批次、序列号","acceptance":"客诉批次可双向追至收发","phase":"P1","risk":"L2","implemented":false,"source":"astra-6.2"}
+{"id":"S19","status":"existing","name":"收货与上架","duty":"记收货并分配库位","doc":"收货单、上架单","acceptance":"收货重放不重复增库存","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S20","status":"existing","name":"拣配与出库","duty":"按预留执行出库","doc":"拣货单、出库单","acceptance":"并发拣货不产生超发","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S21","status":"existing","name":"调拨与在途","duty":"跟踪两地库存转移","doc":"调拨单、在途记录","acceptance":"源、在途、目的数量守恒","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S22","status":"existing","name":"永续库存台账","duty":"记库存流水与可用量","doc":"库存流水、库存余额","acceptance":"余额等于期初加有符号流水","phase":"P1","risk":"L3","implemented":false,"source":"astra-6.2"}
+{"id":"S23","status":"existing","name":"盘点与调整","duty":"截面盘点并复核差异","doc":"盘点单、调整单","acceptance":"审批前差异不改库存","phase":"P1","risk":"L2","implemented":false,"source":"astra-6.2"}
+{"id":"S24","status":"existing","name":"预留与可承诺量","duty":"兑现供货承诺","doc":"预留单、ATP 快照","acceptance":"同库存不可超额承诺","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S25","status":"existing","name":"效期与库存状态","duty":"管理隔离、临期和报废","doc":"状态变更单、效期批","acceptance":"冻结过期批不计可用量","phase":"P1","risk":"L2","implemented":false,"source":"astra-6.2"}
+{"id":"S26","status":"existing","name":"包装拆分与换算","duty":"转换包装及库存单位","doc":"包装单、换算记录","acceptance":"换算后基础单位数量守恒","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S27","status":"existing","name":"波次与仓内调度","duty":"组织成批作业","doc":"波次、仓内任务","acceptance":"已分配作业不重复派发","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S28","status":"existing","name":"BOM 管理","duty":"控制物料结构版本","doc":"BOM、版本","acceptance":"工单冻结已发布 BOM","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S29","status":"existing","name":"工艺路线","duty":"维护工序资源和标准工时","doc":"路线、工序","acceptance":"未发布路线不得投产","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S30","status":"existing","name":"生产工单","duty":"发布、暂停和关闭生产任务","doc":"工单","acceptance":"未结领料或返工不静默关单","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S31","status":"existing","name":"工作中心与班次","duty":"定义可用产能","doc":"工作中心、产能日历","acceptance":"停机时段不可用","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S32","status":"existing","name":"车间派工","duty":"将工序分配给资源","doc":"派工单","acceptance":"同资源不得越过硬容量","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S33","status":"existing","name":"生产领退料","duty":"记录实耗与退回","doc":"领料单、退料单","acceptance":"净领料与库存流水一致","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S34","status":"existing","name":"生产报工","duty":"记录产量、工时、损耗","doc":"报工单","acceptance":"良品、废品及待判量勾稽","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S35","status":"existing","name":"完工入库","duty":"将已验产品转入库存","doc":"完工单、入库单","acceptance":"完工事件重放不重复入库","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S36","status":"existing","name":"返工与报废","duty":"授权纠偏并归集损失","doc":"返工单、报废单","acceptance":"不合格品未经处置不转良品","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S37","status":"existing","name":"工程变更","duty":"控制替代料与切换边界","doc":"ECO、生效计划","acceptance":"变更不改写旧工单","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S38","status":"existing","name":"设备维护","duty":"控制维修和设备可用性","doc":"维护单、停机记录","acceptance":"停机同步影响排产容量","phase":"P1","risk":"L2","implemented":false,"source":"astra-6.2"}
+{"id":"S39","status":"existing","name":"检验标准","duty":"管理抽样与合格判据","doc":"检验规范、抽样方案","acceptance":"检验绑定生效规范版本","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S40","status":"existing","name":"来料检验","duty":"判定进料准入","doc":"IQC 单","acceptance":"未放行批次不可领用","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S41","status":"existing","name":"过程与成品检验","duty":"记录关键检点","doc":"过程/终检单","acceptance":"必检项缺失不可判合格","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S42","status":"existing","name":"不合格品处置","duty":"隔离、让步或退回","doc":"NCR、处置单","acceptance":"让步需独立授权","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S43","status":"existing","name":"纠正预防措施","duty":"管理根因与验证","doc":"CAPA 单","acceptance":"缺效果证据不可关闭","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S44","status":"existing","name":"召回批次管理","duty":"圈定并跟踪受影响对象","doc":"召回单、名单","acceptance":"金样受影响批次无漏项","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S45","status":"existing","name":"承运商及运价","duty":"维护服务与费率","doc":"运价协议、运价表","acceptance":"按发运时有效价计算","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S46","status":"existing","name":"运单与调度","duty":"装载并发运","doc":"运单、装载计划","acceptance":"装载量不越承载上限","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S47","status":"existing","name":"物流跟踪","duty":"统一外部轨迹和签收","doc":"轨迹、签收证明","acceptance":"迟到旧事件不回退已签收","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S48","status":"existing","name":"运费结算","duty":"按履约核算费用","doc":"运费账单、差异单","acceptance":"无履约依据的费项挂起","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S49","status":"existing","name":"逆向物流","duty":"管理退件运输","doc":"逆向运单","acceptance":"收回件能追到原发运","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S50","status":"existing","name":"配送异常与索赔","duty":"跟踪损毁和丢件","doc":"异常单、索赔单","acceptance":"同损失不重复确认赔付","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S51","status":"existing","name":"销售定价","duty":"维护价格和折扣权限","doc":"价目表、折扣规则","acceptance":"越权折扣被拦截","phase":"P1","risk":"L3","implemented":false,"source":"astra-6.2"}
+{"id":"S52","status":"existing","name":"销售订单","duty":"接受订单并记录承诺","doc":"SO、订单行","acceptance":"有效价格和条款可重现","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S53","status":"existing","name":"订单分配","duty":"将订单分给仓或渠道","doc":"分配单","acceptance":"分配总量不超过未履约量","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S54","status":"existing","name":"发货履约","duty":"跟踪分批交付","doc":"发货单","acceptance":"不可重复扣减待发量","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S55","status":"existing","name":"销售结算请款","duty":"形成应收来源","doc":"结算单、请款单","acceptance":"分次结算不超过合格履约额","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S56","status":"existing","name":"销售退货与贷项","duty":"冲减原业务","doc":"RMA、贷项请求","acceptance":"超原可退量或金额被拒","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S57","status":"existing","name":"经销补货","duty":"按库存和协议生成补货","doc":"补货建议、订单","acceptance":"建议未经确认不创建承诺","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S58","status":"existing","name":"需求预测","duty":"滚动生成并审定预测","doc":"预测版本","acceptance":"回测只使用预测时点可知数据","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S59","status":"existing","name":"产销协同","duty":"确认供需平衡基线","doc":"S&OP 版本、缺口","acceptance":"冻结版不可被草稿覆盖","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S60","status":"existing","name":"MRP","duty":"展开净需求与计划订单","doc":"运算批、需求追溯","acceptance":"BOM 展开与短缺金样一致","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S61","status":"existing","name":"有限产能排程","duty":"按资源约束安排工序","doc":"排程、约束集","acceptance":"硬约束零冲突；无解给原因","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S62","status":"existing","name":"计划情景与重排","duty":"比较扰动前后影响","doc":"情景、差异报告","acceptance":"情景计算不改生产基线","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S63","status":"existing","name":"集团跨厂调配","duty":"优化供需跨法人分配","doc":"调配建议、法人约束","acceptance":"法人边界和内部结算均可追","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S64","status":"existing","name":"贸易商品归类","duty":"管理申报商品属性","doc":"归类记录、商品编码","acceptance":"缺有效归类不可形成申报包","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S65","status":"existing","name":"进出口单证","duty":"生成商业与运输单证","doc":"箱单、商业发票","acceptance":"各单据数量及金额勾稽","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S66","status":"existing","name":"报关协同","duty":"管理报关与回执","doc":"报关单、回执","acceptance":"未获放行不得标为已放行","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S67","status":"existing","name":"关税与落地成本","duty":"分摊税费运杂费","doc":"税费单、分摊批","acceptance":"分摊金额含尾差等于原费用","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"S68","status":"existing","name":"原产地与贸易许可","duty":"核验有效许可","doc":"证书、许可证","acceptance":"过期或超额许可不能放行","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"H01","status":"existing","name":"组织机构","duty":"维护时态组织树","doc":"部门、组织版本","acceptance":"不允许循环隶属","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"H02","status":"existing","name":"岗位编制","duty":"控制预算岗位数量","doc":"岗位、编制","acceptance":"超编走例外审批","phase":"P1","risk":"L2","implemented":false,"source":"astra-6.2"}
+{"id":"H03","status":"existing","name":"员工档案","duty":"维护人员与雇佣记录","doc":"员工、雇佣关系","acceptance":"同工号不产生冲突在职段","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"H04","status":"existing","name":"人事异动","duty":"办理调岗、调薪和转正","doc":"异动单","acceptance":"生效日前后快照正确","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"H05","status":"existing","name":"集团跨法人调动","duty":"编排两方雇佣变化","doc":"调动单、衔接清单","acceptance":"不重发工资，不丢历史","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"H06","status":"existing","name":"招聘需求","duty":"把空编转为招聘任务","doc":"招聘申请","acceptance":"未批需求不可发布","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"H07","status":"existing","name":"候选人管理","duty":"管理申请、去重、保留期","doc":"候选人、申请","acceptance":"到期个人资料进入受控处置","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"H08","status":"existing","name":"面试管理","duty":"安排与独立提交评估","doc":"面试、评分表","acceptance":"非面试成员不可查看评语","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"H09","status":"existing","name":"录用审批","duty":"审批并追踪 Offer","doc":"Offer、接受记录","acceptance":"超薪级必须加签","phase":"P1","risk":"L2","implemented":false,"source":"astra-6.2"}
+{"id":"H10","status":"existing","name":"招聘渠道结算","duty":"归属招聘来源与费用","doc":"渠道、结算单","acceptance":"同一雇佣不重复结算","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"H11","status":"existing","name":"入职办理","duty":"从接受录用到正式到岗","doc":"入职单、清单","acceptance":"未确认到岗不转为在职","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"H12","status":"existing","name":"劳动合同","duty":"管理签署、续签和变更","doc":"劳动合同、签署件","acceptance":"缺签署证据不标已签","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"H13","status":"existing","name":"账号与设备发放","duty":"交付经批准的资源","doc":"开通工单、领用单","acceptance":"权限不超岗位模板","phase":"P1","risk":"L3","implemented":false,"source":"astra-6.2"}
+{"id":"H14","status":"existing","name":"试用期管理","duty":"跟踪考核和转正决定","doc":"试用计划、转正单","acceptance":"未审批不得变更雇佣状态","phase":"P1","risk":"L2","implemented":false,"source":"astra-6.2"}
+{"id":"H15","status":"existing","name":"排班与工作日历","duty":"管理班组和周期","doc":"班次、排班表","acceptance":"跨午夜班次归属正确","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"H16","status":"existing","name":"打卡与异常","duty":"归并记录和补卡","doc":"打卡、补卡单","acceptance":"同来源打卡去重","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"H17","status":"existing","name":"假勤与假额","duty":"管理请假和额度","doc":"假单、假额台账","acceptance":"并发审批不造成超扣","phase":"P1","risk":"L2","implemented":false,"source":"astra-6.2"}
+{"id":"H18","status":"existing","name":"加班与调休","duty":"确认核准工时","doc":"加班单、调休台账","acceptance":"工时不能重复换算成调休","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"H19","status":"existing","name":"考勤结算","duty":"冻结薪资周期输入","doc":"考勤结算批","acceptance":"更正以差量进入批准周期","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"H20","status":"existing","name":"薪级与薪资规则","duty":"管理构成、生效期","doc":"薪档、规则版本","acceptance":"重算命中冻结版本","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"H21","status":"existing","name":"薪酬计算与封账","duty":"逐人算薪并确认","doc":"工资批、计算明细","acceptance":"逐人到分与独立金样一致","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"H22","status":"existing","name":"社保公积金","duty":"维护基数和缴纳计划","doc":"缴纳计划、差额单","acceptance":"上下限边界符合批准规则","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"H23","status":"existing","name":"工资单","duty":"密送个人工资及更正","doc":"工资单、送达记录","acceptance":"员工只见本人有效工资单","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"H24","status":"new","name":"员工申诉","duty":"受理、调查与反馈","doc":"申诉单/证据","acceptance":"非案件授权人按案号查询也无法读取附件","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"H25","status":"new","name":"劳动关系事件","duty":"处理争议及纪律事项","doc":"事件单/处理决定","acceptance":"缺少复核记录的决定不可生效","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"H26","status":"new","name":"培训计划","duty":"管理课程、预算与报名","doc":"课程/培训计划","acceptance":"满员后的报名进入候补且不占正式名额","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"H27","status":"new","name":"学习考核","duty":"记录学时、成绩与证书","doc":"学习记录/证书","acceptance":"未达到考核阈值不得生成合格证书","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"H28","status":"new","name":"资质续期","duty":"跟踪岗位证书有效期","doc":"岗位资质/续期单","acceptance":"到期资质在岗位资格核验中判为无效","phase":"P1","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"H29","status":"new","name":"离职办理","duty":"发起审批与工作交接","doc":"离职单/交接单","acceptance":"强制交接项未完成时不得办结","phase":"P1","risk":"L2","implemented":false,"source":"astra-6.2"}
+{"id":"H30","status":"new","name":"离职结清","duty":"核对资产、薪资与账号状态","doc":"结清单/回执","acceptance":"资产、薪资、账号任一回执缺失即不得结清","phase":"P1","risk":"L2","implemented":false,"source":"astra-6.2"}
+{"id":"C01","status":"new","name":"客户主档","duty":"统一客户身份与归属","doc":"客户/联系点","acceptance":"同主体重复建档被拦截并进入复核","phase":"P2","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"C02","status":"new","name":"线索管理","duty":"接收、去重与分配线索","doc":"线索/分配规则","acceptance":"相同来源键重放不生成第二条线索","phase":"P2","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"C03","status":"new","name":"商机管理","duty":"跟踪阶段、金额与预计成交","doc":"商机/阶段记录","acceptance":"缺少必填成交依据时不得转为赢单","phase":"P2","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"C04","status":"new","name":"客户活动","duty":"记录拜访、沟通与承诺","doc":"活动/跟进项","acceptance":"活动可追溯到客户、记录人和时间","phase":"P2","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"C05","status":"new","name":"客群分层","duty":"按版本化规则计算分群","doc":"标签/分群规则","acceptance":"同数据快照和同规则版本产出同一名单","phase":"P2","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"C06","status":"new","name":"营销活动","duty":"管理活动预算、渠道与名单","doc":"活动单/触达名单","acceptance":"超预算活动未获加签不得发布","phase":"P2","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"C07","status":"external","name":"渠道触达","duty":"对接邮件、短信等通道","doc":"触达任务/退订回执","acceptance":"发送前实时排除已退订联系人","phase":"P2","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"C08","status":"new","name":"报价管理","duty":"管理版本、折扣及有效期","doc":"报价单/价目表","acceptance":"超权限折扣报价不允许对外发布","phase":"P2","risk":"L3","implemented":false,"source":"astra-6.2"}
+{"id":"C09","status":"new","name":"销售订单","duty":"将已确认报价转为履约需求","doc":"销售订单/订单行","acceptance":"已批准报价按行转单且重复提交不重复建单","phase":"P2","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"C10","status":"new","name":"销售预测","duty":"汇总周期内商机加权金额","doc":"预测快照/商机","acceptance":"按已发布口径重算与归档快照一致","phase":"P2","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"C11","status":"new","name":"客服工单","duty":"接收问题并跟踪响应与解决","doc":"工单/SLA","acceptance":"超时工单按同一规则周期只升级一次","phase":"P2","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"C12","status":"new","name":"退换与客诉","duty":"核对原交易并处理补偿","doc":"退换单/客诉单","acceptance":"累计退货量不得超过原单可退数量","phase":"P2","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"C13","status":"new","name":"营销归因","duty":"按版本化规则分配转化贡献","doc":"触点/转化/归因结果","acceptance":"单笔已归因转化的渠道权重合计为100%","phase":"P2","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"P01","status":"new","name":"项目立项","duty":"确认范围、责任人及投入口径","doc":"立项单/项目","acceptance":"缺少负责人或预算审批时不得立项","phase":"P2","risk":"L2","implemented":false,"source":"astra-6.2"}
+{"id":"P02","status":"new","name":"工作分解","duty":"维护任务、依赖与计划版本","doc":"WBS/计划基线","acceptance":"循环依赖无法保存且返回冲突任务","phase":"P2","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"P03","status":"new","name":"资源排程","duty":"分配人员、设备和容量","doc":"资源预订/产能","acceptance":"超容量预订须经授权批准后才生效","phase":"P2","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"P04","status":"new","name":"工时管理","duty":"归集工时并提交审核","doc":"工时单/任务","acceptance":"锁定期间工时只能经更正单调整","phase":"P2","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"P05","status":"new","name":"项目成本","duty":"归集预算、承诺和实际","doc":"成本台账/预算","acceptance":"汇总金额可下钻并按口径与来源单据对平","phase":"P2","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"P06","status":"new","name":"里程碑","duty":"跟踪交付节点及完成证据","doc":"里程碑/证据","acceptance":"缺少验收证据的强制节点不得标记完成","phase":"P2","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"P07","status":"new","name":"范围变更","duty":"审批范围、工期与成本变化","doc":"变更单/基线","acceptance":"变更获批后生成新基线且保留旧版","phase":"P2","risk":"L2","implemented":false,"source":"astra-6.2"}
+{"id":"P08","status":"new","name":"风险与问题","duty":"分配责任并跟踪处置","doc":"风险项/问题单","acceptance":"未填写处置结论的问题不得关闭","phase":"P2","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"P09","status":"new","name":"交付验收","duty":"记录交付物、签收和整改","doc":"交付包/验收单","acceptance":"存在未关闭的阻断缺陷时不得通过整体验收","phase":"P2","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"P10","status":"new","name":"结算协同","duty":"按合同条件生成请款申请","doc":"结算申请/里程碑","acceptance":"未达到合同约定的请款条件不得提交","phase":"P2","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"P11","status":"new","name":"项目收尾","duty":"确认结清并归档交付证据","doc":"收尾单/归档包","acceptance":"未结事项未关闭或未获授权豁免时不得关项","phase":"P2","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"L01","status":"new","name":"合同台账","duty":"维护主体、版本和履约义务","doc":"合同/义务项","acceptance":"未生效版本不能作为下游履约依据","phase":"P2","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"L02","status":"new","name":"法务审查","duty":"分派条款审查并保存意见","doc":"审查单/条款批注","acceptance":"高风险条款未处置不得送签","phase":"P2","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"L03","status":"external","name":"电子签署","duty":"接收签署结果并核验完整性","doc":"签署任务/签署证据","acceptance":"签回文件与签署证据中的摘要不符时拒绝入档","phase":"P2","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"L04","status":"new","name":"授权与用印","duty":"校验印章、用途及权限","doc":"用印申请/授权书","acceptance":"过期授权不能完成盖章确认","phase":"P2","risk":"L3","implemented":false,"source":"astra-6.2"}
+{"id":"L05","status":"new","name":"证照管理","duty":"跟踪法人资质与到期提醒","doc":"证照/续期任务","acceptance":"到期提醒按规则生成且重复运行不重复派单","phase":"P2","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"L06","status":"new","name":"合规义务","duty":"分派检查并保存履责证据","doc":"义务清单/自查单","acceptance":"未附证据的强制义务不得标记已履行","phase":"P2","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"L07","status":"new","name":"隐私请求","duty":"处理访问、更正与删除申请","doc":"权利请求/处理记录","acceptance":"存在有效保全冻结的数据不执行删除且记录原因","phase":"P2","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"L08","status":"new","name":"争议案件","duty":"管理时限、材料和外部律师协作","doc":"案件/证据清单","acceptance":"未获案件授权的外部协作者不能下载材料","phase":"P2","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"L09","status":"new","name":"整改销项","duty":"跟踪缺陷、整改与独立复核","doc":"整改项/复核单","acceptance":"整改执行人不能批准本项销项","phase":"P2","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"I01","status":"external","name":"身份认证","duty":"对接单点登录及多因素认证","doc":"身份/登录事件","acceptance":"停用身份在约定时限内失去登录与会话访问能力","phase":"P0.5","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"I02","status":"new","name":"权限治理","duty":"管理角色、数据范围与职责分离","doc":"角色/授权记录","acceptance":"互斥角色授予被拒并生成审计事件","phase":"P0.5","risk":"L3","implemented":false,"source":"astra-6.2"}
+{"id":"I03","status":"new","name":"组织主数据","duty":"维护法人、部门与上下级关系","doc":"法人/组织版本","acceptance":"历史单据仍可按业务日查到当时的组织版本","phase":"P0.5","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"I04","status":"new","name":"主数据治理","duty":"维护统一编码与跨系统映射","doc":"主数据/映射表","acceptance":"未批准映射不得用于正式同步","phase":"P0.5","risk":"L2","implemented":false,"source":"astra-6.2"}
+{"id":"I05","status":"new","name":"API 集成","duty":"管理契约、版本和接口调用","doc":"API 契约/请求日志","acceptance":"同幂等键重试不重复写入且可追溯原结果","phase":"P0.5","risk":"L2","implemented":false,"source":"astra-6.2"}
+{"id":"I06","status":"new","name":"事件总线","duty":"投递并追踪跨域业务事件","doc":"事件/消费记录","acceptance":"同一事件重复投递不产生第二笔业务动作","phase":"P0.5","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"I07","status":"new","name":"数据质量","duty":"校验完整性与一致性","doc":"质量规则/异常单","acceptance":"缺少必填外键的记录进入隔离区而非正式库","phase":"P0.5","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"I08","status":"new","name":"数据目录与血缘","duty":"登记数据资产及来源","doc":"数据集/血缘关系","acceptance":"指定报表字段可追溯至源字段和转换版本","phase":"P0.5","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"I09","status":"new","name":"指标与报表","duty":"发布指标口径和数据快照","doc":"指标定义/快照","acceptance":"同快照、同口径、同权限范围重跑结果一致","phase":"P0.5","risk":"L3","implemented":false,"source":"astra-6.2"}
+{"id":"I10","status":"new","name":"审计留痕","duty":"记录关键操作并防篡改","doc":"审计事件/归档","acceptance":"应用管理员不能改写已归档审计事件","phase":"P0.5","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"I11","status":"external","name":"监控告警","duty":"采集指标、日志与链路","doc":"告警/链路记录","acceptance":"注入测试故障后在约定时限内告警并关联链路","phase":"P0.5","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"I12","status":"external","name":"备份恢复","duty":"编排备份并实际验证还原","doc":"备份集/恢复报告","acceptance":"隔离环境恢复实测满足约定RPO、RTO且关键表对账一致","phase":"P0.5","risk":"L2","implemented":false,"source":"astra-6.2"}
+{"id":"I13","status":"new","name":"数据生命周期","duty":"按分类执行保留、冻结与清理","doc":"保留策略/销毁记录","acceptance":"到期且未冻结的测试样本清理后不可按业务接口检索","phase":"P0.5","risk":"L2","implemented":false,"source":"astra-6.2"}
+{"id":"O01","status":"new","name":"流程引擎","duty":"执行审批、加签与退回","doc":"流程定义/实例","acceptance":"发布新版后运行中实例按绑定版本继续","phase":"P0.5","risk":"L2","implemented":false,"source":"astra-6.2"}
+{"id":"O02","status":"new","name":"表单配置","duty":"定义字段、校验与呈现","doc":"表单/字段版本","acceptance":"绕过页面直传非法字段值仍被服务端拒绝","phase":"P0.5","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"O03","status":"new","name":"待办中心","duty":"汇聚并分派待办","doc":"待办/处理记录","acceptance":"转办后原处理人无权提交处理结果","phase":"P0.5","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"O04","status":"external","name":"消息通知","duty":"接入站内、邮件和企业通信","doc":"消息/送达回执","acceptance":"失败重试不为同一通知产生第二条站内记录","phase":"P0.5","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"O05","status":"new","name":"文档协作","duty":"管理文件版本和共享范围","doc":"文档/共享授权","acceptance":"撤销共享后旧链接无法访问受限文件","phase":"P0.5","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"O06","status":"new","name":"知识库","duty":"发布制度、指南与已批准知识","doc":"知识条目/发布版本","acceptance":"草稿不进入普通读者的搜索结果","phase":"P0.5","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"O07","status":"new","name":"会议管理","duty":"预约资源并保存议程与记录","doc":"会议/会议室预订","acceptance":"同一会议室的冲突时段不可重复确认","phase":"P0.5","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"O08","status":"external","name":"AI会议纪要","duty":"生成带原文引用的待审草稿","doc":"转写/纪要/行动项","acceptance":"人工确认前不得发布纪要或创建正式待办","phase":"P0.5","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"O09","status":"new","name":"公告发布","duty":"按生效期和可见范围发布","doc":"公告/阅读回执","acceptance":"范围外用户按公告ID也无法读取内容","phase":"P0.5","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"O10","status":"new","name":"行政服务","duty":"办理访客、物品与场地申请","doc":"服务单/资源","acceptance":"取消已确认的资源申请后释放对应时段","phase":"P0.5","risk":"L1","implemented":false,"source":"astra-6.2"}
+{"id":"GL-02","status":"existing","name":"凭证","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L3","implemented":true,"source":"catalog"}
+{"id":"GL-03","status":"existing","name":"分录","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"GL-04","status":"existing","name":"凭证模板","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L3","implemented":true,"source":"catalog"}
+{"id":"GL-05","status":"existing","name":"辅助核算维度","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"GL-06","status":"existing","name":"辅助核算值","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"GL-07","status":"existing","name":"总账","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"GL-08","status":"existing","name":"明细账","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"GL-09","status":"existing","name":"试算平衡","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"GL-10","status":"existing","name":"科目余额表","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L3","implemented":true,"source":"catalog"}
+{"id":"GL-11","status":"existing","name":"资产负债表","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"GL-12","status":"existing","name":"利润表","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"GL-13","status":"existing","name":"现金流量表","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"GL-14","status":"existing","name":"报表模板","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"GL-15","status":"existing","name":"期间","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"GL-16","status":"existing","name":"关账日志","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L3","implemented":true,"source":"catalog"}
+{"id":"GL-17","status":"existing","name":"年结","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"GL-18","status":"existing","name":"汇率","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"GL-19","status":"existing","name":"币种","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"GL-20","status":"existing","name":"外币折算","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"AR-01","status":"existing","name":"客户主数据","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"AR-02","status":"existing","name":"销售发票","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"AR-03","status":"existing","name":"应收项","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"AR-04","status":"existing","name":"收款单","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"AR-05","status":"existing","name":"核销","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"AR-06","status":"existing","name":"账龄","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"AR-07","status":"existing","name":"坏账准备","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"AR-08","status":"existing","name":"坏账核销","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"AR-09","status":"existing","name":"预收款","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"AR-10","status":"existing","name":"递延收入","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"AR-11","status":"existing","name":"对账单","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L2","implemented":true,"source":"catalog"}
+{"id":"AR-12","status":"existing","name":"催收计划","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"AP-01","status":"existing","name":"供应商主数据","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"AP-02","status":"existing","name":"采购发票","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"AP-03","status":"existing","name":"应付项","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"AP-04","status":"existing","name":"付款申请","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"AP-05","status":"existing","name":"付款单","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"AP-07","status":"existing","name":"预付账款","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"AP-08","status":"existing","name":"暂估入库","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"AP-09","status":"existing","name":"应付账龄","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"FA-02","status":"existing","name":"资产类别","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"FA-03","status":"existing","name":"折旧","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"FA-04","status":"existing","name":"领用/归还","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"FA-05","status":"existing","name":"资产减值","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"FA-07","status":"existing","name":"资产盘点","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"FA-08","status":"existing","name":"在建工程","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"CO-02","status":"existing","name":"预算","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"CO-03","status":"existing","name":"预算占用/释放","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"CO-04","status":"existing","name":"成本中心","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"CO-05","status":"existing","name":"成本分摊","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"CO-06","status":"existing","name":"分摊规则","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"CO-07","status":"existing","name":"标准成本","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"CO-08","status":"existing","name":"成本差异","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"CO-09","status":"existing","name":"产品成本","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"CO-10","status":"existing","name":"内部结算","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"TR-01","status":"existing","name":"银行账户","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"TR-02","status":"existing","name":"银行流水","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"TR-03","status":"existing","name":"银行对账","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L2","implemented":true,"source":"catalog"}
+{"id":"TR-04","status":"existing","name":"资金计划","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"TR-05","status":"existing","name":"票据","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"TR-06","status":"existing","name":"借款","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"TX-01","status":"existing","name":"税种","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"TX-02","status":"existing","name":"销项税","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"TX-03","status":"existing","name":"进项税","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"TX-04","status":"existing","name":"增值税申报","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"TX-05","status":"existing","name":"个税代扣","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"TX-07","status":"existing","name":"企业所得税","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"TX-08","status":"existing","name":"印花税/附加","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"PR-01","status":"existing","name":"薪酬批次","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"PR-02","status":"existing","name":"薪酬明细","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"PR-03","status":"existing","name":"奖金","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"PR-04","status":"existing","name":"个税汇算","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"IC-01","status":"existing","name":"审批流","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L2","implemented":true,"source":"catalog"}
+{"id":"IC-02","status":"existing","name":"审批任务","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L2","implemented":true,"source":"catalog"}
+{"id":"IC-03","status":"existing","name":"职责分离矩阵","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L3","implemented":true,"source":"catalog"}
+{"id":"IC-04","status":"existing","name":"审计日志","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"IC-05","status":"existing","name":"锚点","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"IC-06","status":"existing","name":"权限策略","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L3","implemented":true,"source":"catalog"}
+{"id":"IC-07","status":"existing","name":"数据分级","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"IC-08","status":"existing","name":"凭证附件","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L3","implemented":true,"source":"catalog"}
+{"id":"SC-01","status":"existing","name":"物料主数据","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"SC-02","status":"existing","name":"物料类别","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"SC-06","status":"existing","name":"询价比价","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"SC-08","status":"existing","name":"收货单","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"SC-09","status":"existing","name":"质检单","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"SC-10","status":"existing","name":"退货折让","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"SC-11","status":"existing","name":"库存余额","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L3","implemented":true,"source":"catalog"}
+{"id":"SC-12","status":"existing","name":"库存流水","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"SC-13","status":"existing","name":"仓库","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"SC-14","status":"existing","name":"库位","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"SC-15","status":"existing","name":"批次/序列号","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"SC-16","status":"existing","name":"调拨","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"SC-17","status":"existing","name":"盘点","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"SC-18","status":"existing","name":"安全库存","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"SC-19","status":"existing","name":"库存预警","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"SC-21","status":"existing","name":"MRP运算","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"SC-23","status":"existing","name":"领料","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"SC-24","status":"existing","name":"委外加工","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"SC-26","status":"existing","name":"发货单","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"SC-27","status":"existing","name":"销售退货","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"SC-28","status":"existing","name":"信用额度","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"SC-29","status":"existing","name":"价格策略","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"SC-30","status":"existing","name":"供应商协同","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"HR-01","status":"existing","name":"组织","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"HR-02","status":"existing","name":"岗位","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"HR-03","status":"existing","name":"员工","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"HR-05","status":"existing","name":"候选人","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"HR-06","status":"existing","name":"Offer","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"HR-07","status":"existing","name":"入职","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"HR-08","status":"existing","name":"离职","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"HR-09","status":"existing","name":"考勤","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"HR-10","status":"existing","name":"假勤额度","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"HR-11","status":"existing","name":"请假","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"HR-12","status":"existing","name":"绩效目标","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"HR-13","status":"existing","name":"绩效评审","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"HR-14","status":"existing","name":"OKR","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"HR-15","status":"existing","name":"培训","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"KB-01","status":"existing","name":"文档","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"KB-02","status":"existing","name":"分块","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"KB-03","status":"existing","name":"向量","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"KB-04","status":"existing","name":"检索评测","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"KB-05","status":"existing","name":"数据契约","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"KB-06","status":"existing","name":"数据地图","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"KB-07","status":"existing","name":"血缘","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"KB-08","status":"existing","name":"ETL 任务","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"KB-09","status":"existing","name":"连接器","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"KB-10","status":"existing","name":"动作","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"KB-11","status":"existing","name":"事件","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}
+{"id":"KB-12","status":"existing","name":"主数据","duty":"已建（目录中的模块）","doc":"","acceptance":"见 module-completeness 报告","phase":"P1","risk":"L1","implemented":true,"source":"catalog"}

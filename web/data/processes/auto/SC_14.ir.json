@@ -1,0 +1,88 @@
+{
+ "id": "AUTO_SC_14",
+ "name": "库位",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "supply"
+ ],
+ "objects": [
+  {
+   "id": "SC-14",
+   "name": "库位",
+   "layer": "business",
+   "states": [
+    "draft",
+    "active",
+    "retired"
+   ],
+   "fields": [
+    "bin_id",
+    "warehouse_id",
+    "code",
+    "capacity"
+   ],
+   "transitions": [
+    {
+     "from": "draft",
+     "to": "active"
+    },
+    {
+     "from": "draft",
+     "to": "retired"
+    },
+    {
+     "from": "active",
+     "to": "retired"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "SC-14",
+   "verb": "create",
+   "actor": "supply",
+   "title": "新建库位",
+   "consumes": [
+    "bin_id",
+    "warehouse_id",
+    "code"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "SC-14",
+   "verb": "transition",
+   "actor": "supply",
+   "title": "库位状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "库位 状态必须在目录声明内：draft/active/retired",
+   "check": "status IN ('draft','active','retired')"
+  }
+ ]
+}

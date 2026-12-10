@@ -1,0 +1,121 @@
+{
+  "dataset": "hr.employee",
+  "objectType": "Employee",
+  "ownerDomain": "hr",
+  "systemOfRecord": "hr",
+  "grain": "one row per employee",
+  "primaryKey": [
+    "employee_id"
+  ],
+  "schemaVersion": "1.0.0",
+  "source": {
+    "system": "HRIS",
+    "tables": [
+      "PPL01_dim_employee",
+      "PPL09_fact_employment"
+    ],
+    "mode": "cdc"
+  },
+  "fields": [
+    {
+      "name": "employee_id",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "nullable": false,
+      "pii": "name"
+    },
+    {
+      "name": "org_id",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "manager_id",
+      "type": "string",
+      "nullable": true,
+      "pii": "none"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "hire_date",
+      "type": "date",
+      "nullable": false,
+      "pii": "none"
+    }
+  ],
+  "quality": [
+    {
+      "rule": "unique",
+      "fields": [
+        "employee_id"
+      ]
+    },
+    {
+      "rule": "not_null",
+      "fields": [
+        "employee_id",
+        "name",
+        "org_id"
+      ]
+    },
+    {
+      "rule": "enum",
+      "fields": [
+        "status"
+      ],
+      "values": [
+        "active",
+        "probation",
+        "left"
+      ]
+    }
+  ],
+  "sla": {
+    "freshnessMinutes": 60
+  },
+  "access": {
+    "roles": [
+      "hr",
+      "manager"
+    ]
+  },
+  "lineage": {
+    "upstream": [
+      "PPL01",
+      "PPL09"
+    ],
+    "downstream": [
+      "dwd_employee"
+    ]
+  },
+  "storage": {
+    "tier": "hot",
+    "retentionDays": 3650,
+    "partitionBy": [
+      "month"
+    ],
+    "format": "postgres",
+    "engine": [
+      "postgres",
+      "starrocks"
+    ],
+    "objectLock": false,
+    "rebuildable": true,
+    "retentionYears": 20,
+    "disposal": "never",
+    "legalHold": true,
+    "archiveMedia": "ssd",
+    "restoreSla": "即时"
+  }
+}

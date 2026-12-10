@@ -1,0 +1,88 @@
+{
+ "id": "AUTO_CO_04",
+ "name": "成本中心",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "CO-04",
+   "name": "成本中心",
+   "layer": "business",
+   "states": [
+    "draft",
+    "active",
+    "retired"
+   ],
+   "fields": [
+    "cc_code",
+    "name",
+    "org_id",
+    "owner"
+   ],
+   "transitions": [
+    {
+     "from": "draft",
+     "to": "active"
+    },
+    {
+     "from": "draft",
+     "to": "retired"
+    },
+    {
+     "from": "active",
+     "to": "retired"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "CO-04",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建成本中心",
+   "consumes": [
+    "cc_code",
+    "name",
+    "org_id"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "CO-04",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "成本中心状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "成本中心 状态必须在目录声明内：draft/active/retired",
+   "check": "status IN ('draft','active','retired')"
+  }
+ ]
+}

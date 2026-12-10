@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>会议纪要 · aiflee.top</title><link rel="stylesheet" href="/enterprise.css">
+<style>
+.mt-hero{background:linear-gradient(135deg,#101d33,#1d3453);color:#fff;border-radius:22px;padding:24px 28px}
+.mt-hero h1{font-size:clamp(22px,2.8vw,34px);margin:6px 0;letter-spacing:-.03em}
+.mt-hero p{color:#c3d0e2;margin:0;font-size:13px}
+.g2{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+textarea{width:100%;min-height:220px;border:1px solid #dfe3e9;border-radius:10px;padding:10px;font:13px/1.6 inherit;resize:vertical}
+.btn{border:0;border-radius:9px;padding:9px 14px;font:600 12px/1 inherit;cursor:pointer;background:#0a84ff;color:#fff}
+.btn.ghost{background:#f1f5f9;color:#0b1424}
+.row{display:flex;gap:8px;align-items:center;margin:8px 0}
+.item{border-left:3px solid #0a84ff;background:#f7faff;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:12.5px}
+.item.dec{border-color:#30d158;background:#f3fcf6}
+.item.pend{border-color:#ff9f0a;background:#fff9ef}
+.tag{font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;background:#0a84ff;color:#fff;margin-right:6px}
+.tag.dec{background:#30d158}.tag.pend{background:#ff9f0a}
+.meta{font-size:11px;color:#6b7280;margin-top:4px}
+.chk{width:16px;height:16px}
+.empty{color:#8a94a6;font-size:12px}
+@media(max-width:900px){.g2{grid-template-columns:1fr}}
+</style></head><body>
+<header class="nav"><a class="brand" href="/enterprise"><span class="dot"></span>aiflee<em>.top</em></a>
+<nav class="nav-links"><a href="/enterprise">企业门户</a><a href="/ai">AI 助手</a><a href="/meeting" class="on">会议纪要</a><a href="/process">流程画布</a></nav>
+<div class="nav-right"><span class="pill">人审后落库</span></div></header>
+<main class="wrap">
+<section class="mt-hero"><div class="eyebrow">会议纪要 · 转写 → 决议 → 任务</div>
+<h1>会开完了，活也分完了。</h1>
+<p>贴入转写文本，系统标出决议、行动项与待确认；只有你勾选的行动项才会变成任务。</p></section>
+<div class="g2">
+  <section class="panel">
+    <h2 style="font-size:14px;margin:0 0 8px">会议转写</h2>
+    <div class="row"><input id="title" placeholder="会议标题" style="flex:1;border:1px solid #dfe3e9;border-radius:9px;padding:9px;font:13px inherit" value="经营分析会"></div>
+    <textarea id="tr" placeholder="每行一句，例如：&#10;决定下月起采购超 5 万走财务复核。&#10;李强负责整理超标清单，本周五提交。&#10;外包方案下次讨论再议。"></textarea>
+    <div class="row"><button class="btn" id="go">抽取</button><button class="btn ghost" id="demo">示例</button><span class="meta" id="stat"></span></div>
+    <div class="row" style="border-top:1px dashed #e6e9ef;padding-top:10px;margin-top:6px">
+      <select id="recent" style="flex:1;border:1px solid #dfe3e9;border-radius:9px;padding:8px;font:12px inherit"><option value="">最近会议…</option></select>
+      <button class="btn ghost" id="load">载入</button>
+      <button class="btn ghost" id="audios">音频</button>
+    </div>
+    <div class="row" style="border-top:1px dashed #e6e9ef;padding-top:10px;margin-top:6px">
+      <button class="btn ghost" id="btn-rec">● 录音</button>
+      <span class="meta" id="rec-stat">未录音。录音会直接上传留证（本机未配 ASR 时不会自动转写）。</span>
+    </div>
+  </section>
+  <section class="panel">
+    <h2 style="font-size:14px;margin:0 0 8px">抽取结果</h2>
+    <div id="out"><div class="empty">还没有结果。左边贴文本，点「抽取」。</div></div>
+    <div class="row"><button class="btn" id="confirm">确认勾选项 → 生成任务</button><span class="meta" id="cstat"></span></div>
+  </section>
+</div></main><script src="/meeting.js"></script></body></html>

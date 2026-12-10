@@ -1,0 +1,78 @@
+{
+ "id": "AUTO_AR_05",
+ "name": "核销",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "AR-05",
+   "name": "核销",
+   "layer": "business",
+   "states": [
+    "applied",
+    "reversed"
+   ],
+   "fields": [
+    "receipt_id",
+    "ar_item_id",
+    "amount"
+   ],
+   "transitions": [
+    {
+     "from": "applied",
+     "to": "reversed"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "AR-05",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建核销",
+   "consumes": [
+    "receipt_id",
+    "ar_item_id",
+    "amount"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "AR-05",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "核销状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "核销 状态必须在目录声明内：applied/reversed",
+   "check": "status IN ('applied','reversed')"
+  }
+ ]
+}

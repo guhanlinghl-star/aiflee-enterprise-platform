@@ -1,0 +1,79 @@
+{
+ "id": "AUTO_IC_05",
+ "name": "锚点",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "platform"
+ ],
+ "objects": [
+  {
+   "id": "IC-05",
+   "name": "锚点",
+   "layer": "business",
+   "states": [
+    "anchored",
+    "archived"
+   ],
+   "fields": [
+    "at",
+    "head_hash",
+    "signature",
+    "entries"
+   ],
+   "transitions": [
+    {
+     "from": "anchored",
+     "to": "archived"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "IC-05",
+   "verb": "create",
+   "actor": "platform",
+   "title": "新建锚点",
+   "consumes": [
+    "at",
+    "head_hash",
+    "signature"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "IC-05",
+   "verb": "transition",
+   "actor": "platform",
+   "title": "锚点状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "锚点 状态必须在目录声明内：anchored/archived",
+   "check": "status IN ('anchored','archived')"
+  }
+ ]
+}

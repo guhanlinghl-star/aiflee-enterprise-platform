@@ -1,0 +1,88 @@
+{
+ "id": "AUTO_TX_03",
+ "name": "进项税",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "TX-03",
+   "name": "进项税",
+   "layer": "business",
+   "states": [
+    "calculated",
+    "declared",
+    "transferred_out"
+   ],
+   "fields": [
+    "period",
+    "tax_code",
+    "base",
+    "amount"
+   ],
+   "transitions": [
+    {
+     "from": "calculated",
+     "to": "declared"
+    },
+    {
+     "from": "calculated",
+     "to": "transferred_out"
+    },
+    {
+     "from": "declared",
+     "to": "transferred_out"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "TX-03",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建进项税",
+   "consumes": [
+    "period",
+    "tax_code",
+    "base"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "TX-03",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "进项税状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "进项税 状态必须在目录声明内：calculated/declared/transferred_out",
+   "check": "status IN ('calculated','declared','transferred_out')"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "product": "aiflee-enterprise-platform",
+  "version": "1.0.0",
+  "schemaVersion": "2026-12-05",
+  "components": {
+    "portal": "1.0.0",
+    "objectModel": "1.0.0",
+    "workflow": "1.0.0",
+    "datasets": "1.0.0",
+    "storage": "1.0.0",
+    "retention": "1.0.0",
+    "operations": "1.0.0",
+    "chassis": "0.1.0"
+  },
+  "requires": { "node": ">=24", "chassisBin": "wb-chassis >=0.1.0" },
+  "releaseNotes": "首版：对象/流程/权限/连接器/契约/存储分层/20年保留/运营闭环"
+}

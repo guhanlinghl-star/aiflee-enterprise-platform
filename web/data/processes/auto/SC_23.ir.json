@@ -1,0 +1,80 @@
+{
+ "id": "AUTO_SC_23",
+ "name": "领料",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "supply"
+ ],
+ "objects": [
+  {
+   "id": "SC-23",
+   "name": "领料",
+   "layer": "business",
+   "states": [
+    "issued",
+    "returned"
+   ],
+   "fields": [
+    "issue_id",
+    "wo_id",
+    "item",
+    "qty",
+    "cost"
+   ],
+   "transitions": [
+    {
+     "from": "issued",
+     "to": "returned"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "SC-23",
+   "verb": "create",
+   "actor": "supply",
+   "title": "新建领料",
+   "consumes": [
+    "issue_id",
+    "wo_id",
+    "item"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "SC-23",
+   "verb": "transition",
+   "actor": "supply",
+   "title": "领料状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "领料 状态必须在目录声明内：issued/returned",
+   "check": "status IN ('issued','returned')"
+  }
+ ]
+}

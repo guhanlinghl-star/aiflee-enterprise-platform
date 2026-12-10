@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1a2e"><link rel="manifest" href="/m/manifest.webmanifest">
+<title>aiflee · 请假</title><link rel="stylesheet" href="/m/style.css"></head><body>
+<div class="hd"><h1>请假</h1><p>提交后按天数自动走审批路线</p></div>
+<div class="wrap">
+  <div class="card"><div class="sub">年假余额</div><div class="big" id="bal">—</div></div>
+  <div class="card">
+    <label>类型</label><select id="type"><option value="annual">年假</option><option value="sick">病假</option><option value="personal">事假</option></select>
+    <label>开始</label><input id="start" type="date"><label>结束</label><input id="end" type="date">
+    <label>事由</label><textarea id="reason" rows="2" placeholder="简短说明"></textarea>
+    <button class="btn" id="submit">提交请假</button>
+  </div>
+  <div class="card"><div class="sub">我的申请</div><div id="mine" style="margin-top:8px"></div></div>
+</div>
+<div class="toast" id="toast"></div>
+<nav class="tabs"><a href="/m"><b>⌂</b>待办</a><a href="/m/attendance"><b>◷</b>打卡</a><a href="/m/leave" class="on"><b>▤</b>请假</a><a href="/m/approve"><b>✓</b>审批</a><a href="/m/me"><b>☺</b>我的</a></nav>
+<script type="module" src="/m/leave.js"></script></body></html>

@@ -1,0 +1,87 @@
+{
+ "id": "AUTO_FA_02",
+ "name": "资产类别",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "FA-02",
+   "name": "资产类别",
+   "layer": "business",
+   "states": [
+    "draft",
+    "active",
+    "retired"
+   ],
+   "fields": [
+    "category",
+    "depreciation_method",
+    "useful_life"
+   ],
+   "transitions": [
+    {
+     "from": "draft",
+     "to": "active"
+    },
+    {
+     "from": "draft",
+     "to": "retired"
+    },
+    {
+     "from": "active",
+     "to": "retired"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "FA-02",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建资产类别",
+   "consumes": [
+    "category",
+    "depreciation_method",
+    "useful_life"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "FA-02",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "资产类别状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "资产类别 状态必须在目录声明内：draft/active/retired",
+   "check": "status IN ('draft','active','retired')"
+  }
+ ]
+}

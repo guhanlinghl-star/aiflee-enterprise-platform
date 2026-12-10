@@ -1,0 +1,139 @@
+{
+ "id": "AUTO_HR_05",
+ "name": "候选人",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "hr"
+ ],
+ "objects": [
+  {
+   "id": "HR-05",
+   "name": "候选人",
+   "layer": "business",
+   "states": [
+    "applied",
+    "screened",
+    "interview",
+    "offer",
+    "hired",
+    "rejected"
+   ],
+   "fields": [
+    "candidate_id",
+    "req_id",
+    "stage",
+    "score"
+   ],
+   "transitions": [
+    {
+     "from": "applied",
+     "to": "screened"
+    },
+    {
+     "from": "applied",
+     "to": "interview"
+    },
+    {
+     "from": "applied",
+     "to": "offer"
+    },
+    {
+     "from": "applied",
+     "to": "hired"
+    },
+    {
+     "from": "applied",
+     "to": "rejected"
+    },
+    {
+     "from": "screened",
+     "to": "interview"
+    },
+    {
+     "from": "screened",
+     "to": "offer"
+    },
+    {
+     "from": "screened",
+     "to": "hired"
+    },
+    {
+     "from": "screened",
+     "to": "rejected"
+    },
+    {
+     "from": "interview",
+     "to": "offer"
+    },
+    {
+     "from": "interview",
+     "to": "hired"
+    },
+    {
+     "from": "interview",
+     "to": "rejected"
+    },
+    {
+     "from": "offer",
+     "to": "hired"
+    },
+    {
+     "from": "offer",
+     "to": "rejected"
+    },
+    {
+     "from": "hired",
+     "to": "rejected"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "HR-05",
+   "verb": "create",
+   "actor": "hr",
+   "title": "新建候选人",
+   "consumes": [
+    "candidate_id",
+    "req_id",
+    "stage"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "HR-05",
+   "verb": "transition",
+   "actor": "hr",
+   "title": "候选人状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "候选人 状态必须在目录声明内：applied/screened/interview/offer/hired/rejected",
+   "check": "status IN ('applied','screened','interview','offer','hired','rejected')"
+  }
+ ]
+}

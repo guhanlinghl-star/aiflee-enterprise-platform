@@ -1,0 +1,101 @@
+{
+ "id": "AUTO_SC_03",
+ "name": "供应商准入",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "supply"
+ ],
+ "objects": [
+  {
+   "id": "SC-03",
+   "name": "供应商准入",
+   "layer": "business",
+   "states": [
+    "applied",
+    "reviewed",
+    "approved",
+    "rejected"
+   ],
+   "fields": [
+    "supplier_id",
+    "docs_json",
+    "reviewer",
+    "at"
+   ],
+   "transitions": [
+    {
+     "from": "applied",
+     "to": "reviewed"
+    },
+    {
+     "from": "applied",
+     "to": "approved"
+    },
+    {
+     "from": "applied",
+     "to": "rejected"
+    },
+    {
+     "from": "reviewed",
+     "to": "approved"
+    },
+    {
+     "from": "reviewed",
+     "to": "rejected"
+    },
+    {
+     "from": "approved",
+     "to": "rejected"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "SC-03",
+   "verb": "create",
+   "actor": "supply",
+   "title": "新建供应商准入",
+   "consumes": [
+    "supplier_id",
+    "docs_json",
+    "reviewer"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "event_sourced",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "SC-03",
+   "verb": "transition",
+   "actor": "supply",
+   "title": "供应商准入状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "event_sourced",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "供应商准入 状态必须在目录声明内：applied/reviewed/approved/rejected",
+   "check": "status IN ('applied','reviewed','approved','rejected')"
+  }
+ ]
+}

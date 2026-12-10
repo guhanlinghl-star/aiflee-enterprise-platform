@@ -1,0 +1,18 @@
+{
+  "version": "1.0.0",
+  "principle": "只接端口，不搬整套；AGPL 一律进程隔离，仅 HTTP 调用",
+  "items": [
+    { "id": "postiz", "name": "Postiz", "repo": "https://github.com/gitroomhq/postiz-app", "license": "AGPL-3.0", "use": "社交发布与排期", "wiring": "http-adapter", "isolation": "独立部署", "status": "skeleton" },
+    { "id": "zulip", "name": "Zulip", "repo": "https://github.com/zulip/zulip", "license": "Apache-2.0", "use": "团队 IM", "wiring": "rest-api", "isolation": "可同机", "status": "skeleton" },
+    { "id": "jitsi", "name": "Jitsi Meet", "repo": "https://github.com/jitsi/jitsi-meet", "license": "Apache-2.0", "use": "视频会议", "wiring": "webrtc-embed", "isolation": "独立部署", "status": "skeleton" },
+    { "id": "keycloak", "name": "Keycloak", "repo": "https://github.com/keycloak/keycloak", "license": "Apache-2.0", "use": "身份联邦 OIDC", "wiring": "oidc", "isolation": "独立服务", "status": "pending" },
+    { "id": "openfga", "name": "OpenFGA", "repo": "https://github.com/openfga/openfga", "license": "Apache-2.0", "use": "对象授权（旁路比对）", "wiring": "rest-api", "isolation": "独立服务", "status": "pending" },
+    { "id": "opa", "name": "Open Policy Agent", "repo": "https://github.com/open-policy-agent/opa", "license": "Apache-2.0", "use": "策略即代码", "wiring": "bundle-eval", "isolation": "可同机", "status": "skeleton" },
+    { "id": "openmetadata", "name": "OpenMetadata", "repo": "https://github.com/open-metadata/OpenMetadata", "license": "Apache-2.0", "use": "术语/责任人/分类标签", "wiring": "model-borrow", "isolation": "不引入", "status": "reference" },
+    { "id": "openlineage", "name": "OpenLineage", "repo": "https://github.com/OpenLineage/OpenLineage", "license": "Apache-2.0", "use": "列级血缘", "wiring": "event-schema", "isolation": "不引入", "status": "reference" },
+    { "id": "immudb", "name": "immudb", "repo": "https://github.com/codenotary/immudb", "license": "Apache-2.0", "use": "可验证日志", "wiring": "anchor-store", "isolation": "独立服务", "status": "skeleton" },
+    { "id": "axon", "name": "Axon Framework", "repo": "https://github.com/AxonFramework/AxonFramework", "license": "Apache-2.0", "use": "事件升级/投影重放模式", "wiring": "pattern-borrow", "isolation": "不引入", "status": "reference" },
+    { "id": "kimai", "name": "Kimai", "repo": "https://github.com/kimai/kimai", "license": "AGPL-3.0", "use": "项目工时", "wiring": "http-adapter", "isolation": "独立部署", "status": "skeleton" },
+    { "id": "frappe-hr", "name": "Frappe HR", "repo": "https://github.com/frappe/hrms", "license": "GPL-3.0", "use": "排班/假勤参照", "wiring": "reference-only", "isolation": "不引入", "status": "reference" }
+  ]
+}

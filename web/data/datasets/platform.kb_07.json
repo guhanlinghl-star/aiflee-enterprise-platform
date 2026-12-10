@@ -1,0 +1,83 @@
+{
+  "dataset": "platform.kb_07",
+  "objectType": "KB-07",
+  "ownerDomain": "platform",
+  "systemOfRecord": "platform",
+  "grain": "derived row per report line",
+  "primaryKey": [
+    "id"
+  ],
+  "schemaVersion": "1.0.0",
+  "access": {
+    "roles": [
+      "admin",
+      "auditor"
+    ]
+  },
+  "sla": {
+    "freshnessMinutes": 60,
+    "qualityRules": []
+  },
+  "source": {
+    "system": "platform",
+    "tables": [
+      "m_kb_07"
+    ],
+    "mode": "api"
+  },
+  "fields": [
+    {
+      "name": "id",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "from",
+      "type": "string",
+      "nullable": true,
+      "pii": "none"
+    },
+    {
+      "name": "to",
+      "type": "string",
+      "nullable": true,
+      "pii": "none"
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "nullable": true,
+      "pii": "none"
+    },
+    {
+      "name": "run_id",
+      "type": "string",
+      "nullable": true,
+      "pii": "none"
+    }
+  ],
+  "quality": [],
+  "lineage": {
+    "upstream": [],
+    "downstream": []
+  },
+  "storage": {
+    "tier": "warm",
+    "retentionDays": 7300,
+    "retentionYears": 20,
+    "partitionBy": [
+      "id"
+    ],
+    "format": "parquet",
+    "engine": [
+      "trino"
+    ],
+    "objectLock": false,
+    "rebuildable": true,
+    "disposal": "never",
+    "legalHold": true,
+    "archiveMedia": "object",
+    "restoreSla": "4h"
+  }
+}

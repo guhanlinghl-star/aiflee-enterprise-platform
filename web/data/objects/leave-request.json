@@ -1,0 +1,86 @@
+{
+  "objectType": "LeaveRequest",
+  "name": "请假申请",
+  "ownerDomain": "hr",
+  "systemOfRecord": "hr",
+  "schemaVersion": "1.0.0",
+  "lifecycle": [
+    "draft",
+    "pending",
+    "approved",
+    "rejected",
+    "cancelled"
+  ],
+  "fields": [
+    {
+      "name": "leave_id",
+      "label": "申请 ID",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "employee_id",
+      "label": "员工",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "leave_type",
+      "label": "类型",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "start_date",
+      "label": "开始",
+      "type": "date",
+      "required": true
+    },
+    {
+      "name": "end_date",
+      "label": "结束",
+      "type": "date",
+      "required": true
+    },
+    {
+      "name": "days",
+      "label": "天数",
+      "type": "number",
+      "required": true
+    },
+    {
+      "name": "reason",
+      "label": "原因",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "status",
+      "label": "状态",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "relations": [
+    {
+      "name": "employee",
+      "target": "Employee",
+      "cardinality": "many-to-one"
+    },
+    {
+      "name": "approval",
+      "target": "ApprovalInstance",
+      "cardinality": "one-to-one"
+    }
+  ],
+  "access": {
+    "read": [
+      "employee",
+      "manager",
+      "hr"
+    ],
+    "write": [
+      "hr"
+    ]
+  }
+}

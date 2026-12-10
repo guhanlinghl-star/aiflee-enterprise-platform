@@ -1,0 +1,128 @@
+{
+  "dataset": "hr.leave_request",
+  "objectType": "LeaveRequest",
+  "ownerDomain": "hr",
+  "systemOfRecord": "hr",
+  "grain": "one row per leave request",
+  "primaryKey": [
+    "leave_id"
+  ],
+  "schemaVersion": "1.0.0",
+  "source": {
+    "system": "HRIS",
+    "tables": [
+      "POP08_fact_leave_request"
+    ],
+    "mode": "cdc"
+  },
+  "fields": [
+    {
+      "name": "leave_id",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "employee_id",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "leave_type",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "start_date",
+      "type": "date",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "end_date",
+      "type": "date",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "days",
+      "type": "number",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "reason",
+      "type": "string",
+      "nullable": true,
+      "pii": "none"
+    }
+  ],
+  "quality": [
+    {
+      "rule": "unique",
+      "fields": [
+        "leave_id"
+      ]
+    },
+    {
+      "rule": "not_null",
+      "fields": [
+        "leave_id",
+        "employee_id",
+        "days"
+      ]
+    },
+    {
+      "rule": "range",
+      "fields": [
+        "days"
+      ],
+      "min": 1
+    }
+  ],
+  "sla": {
+    "freshnessMinutes": 30
+  },
+  "access": {
+    "roles": [
+      "employee",
+      "manager",
+      "hr"
+    ]
+  },
+  "lineage": {
+    "upstream": [
+      "POP08"
+    ],
+    "downstream": [
+      "dwd_leave_request"
+    ]
+  },
+  "storage": {
+    "tier": "hot",
+    "retentionDays": 2555,
+    "partitionBy": [
+      "month"
+    ],
+    "format": "postgres",
+    "engine": [
+      "postgres",
+      "starrocks"
+    ],
+    "objectLock": false,
+    "rebuildable": true,
+    "retentionYears": 20,
+    "disposal": "never",
+    "legalHold": true,
+    "archiveMedia": "ssd",
+    "restoreSla": "即时"
+  }
+}

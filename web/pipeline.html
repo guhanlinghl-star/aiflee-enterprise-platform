@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>aiflee · 数据加工与检索流水线</title><link rel="stylesheet" href="/enterprise.css">
+<style>
+body{background:#070f1c;color:#dbe6f5}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:rgba(10,18,32,.92);border-bottom:1px solid #1b2a44}
+.top a{color:#9fb2cc;text-decoration:none;margin-left:16px;font-size:13px}.top a.on{color:#5aa9ff}
+.wrap{max-width:1500px;margin:0 auto;padding:16px 22px 40px}
+h1{font-size:clamp(20px,2.2vw,28px);margin:0 0 4px;letter-spacing:-.02em}p.sub{color:#8fa7c6;font-size:12px;margin:0 0 12px}
+.row{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.stage{background:#0b1524;border:1px solid #172742;border-radius:14px;padding:11px;position:relative}
+.stage b{display:block;font-size:11px;color:#cfe0f5}.stage .n{font-size:20px;margin:4px 0}.stage .ms{font-size:10px;color:#7f95b3}
+.stage.on{border-color:#3b7bd4;box-shadow:0 0 0 1px #3b7bd4 inset}
+.flow{display:flex;align-items:center;gap:6px;color:#3f6ea8;font-size:10px;margin:10px 0}
+.panel{background:#0d1728;border:1px solid #1b2a44;border-radius:16px;padding:14px;margin-top:12px}
+.panel h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8fa7c6;margin:0 0 8px}
+input{width:100%;background:#0b1524;border:1px solid #1b2a44;border-radius:10px;color:#dbe6f5;padding:11px;font:13px inherit}
+.btn{border:0;border-radius:10px;padding:10px 14px;background:#2f6bff;color:#fff;font-weight:600;cursor:pointer}
+.search{display:grid;grid-template-columns:1fr 120px;gap:8px}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cand{background:#0b1524;border:1px solid #14233a;border-radius:9px;padding:8px;margin:6px 0;font-size:11px}
+.cand .id{color:#7bd1ff;font-size:10px}.cand .sn{color:#a9bcd6;margin-top:3px}
+.cand.top{border-color:#2f8cff;background:#0f2036}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:11px}
+.verdict{margin-top:10px;padding:10px 12px;border-radius:10px;background:#0f2036;border:1px solid #24406a;font-size:12px;color:#cfe0f5}
+.kpi{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}
+.chip{display:inline-block;font-size:10px;padding:2px 8px;border-radius:999px;background:#122238;color:#9fd0ff;margin:3px 4px 0 0}
+.kpi div{background:#0b1524;border:1px solid #172742;border-radius:12px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:18px}.kpi span{font-size:10px;color:#7f95b3}
+table{width:100%;border-collapse:collapse;font-size:11px}td,th{padding:5px 7px;border-bottom:1px solid #14233a;text-align:left;color:#c7d6ea}
+</style></head><body>
+<div class="top"><div><b>aiflee<span style="color:#2f6bff">.top</span></b> · 数据加工与检索流水线</div>
+<nav><a href="/roadmap">路线图</a><a href="/future">未来界面</a><a href="/pipeline" class="on">流水线</a></nav></div>
+<div class="wrap">
+<h1>一条查询，走完六个阶段。</h1><p class="sub">加工 → 分块 → 向量 → 索引 → 召回(BM25/向量) → RRF 融合 → late interaction 重排 → 证据；每一段的候选与耗时都看得见。</p>
+<div class="panel"><h2>数据侧存量</h2><div class="kpi" id="kpis"></div></div>
+<div class="panel"><h2>加工台 · 文档进 → 知识/向量出</h2>
+<div style="display:grid;grid-template-columns:1fr 180px;gap:8px"><textarea id="doc" style="min-height:96px;background:#0b1524;border:1px solid #1b2a44;border-radius:10px;color:#dbe6f5;padding:10px;font:12px/1.6 inherit"># 费用报销
+员工张三在研发中心提交报销，金额 1,200 元。
+负责人李四属于财务部。
+供应商 京华有限公司 签署合同 HT-2026-0012。
+张三负责项目 PRJ-0123。</textarea>
+<div><input id="docId" value="DOC-DEMO-1" style="margin-bottom:6px"><button class="btn" id="ingest" style="width:100%">加工这篇</button></div></div>
+<div id="ingestOut" style="margin-top:8px;font-size:11px;color:#a9bcd6">尚未加工</div></div>
+<div class="panel"><h2>查询</h2><div class="search"><input id="q" value="报销 费用 审批 流程" placeholder="输入要让系统检索的问题"><button class="btn" id="go">运行</button></div></div>
+<div class="panel"><h2>阶段轨迹</h2><div class="row" id="stages"></div><div class="flow" id="flow"></div><div class="verdict" id="verdict">尚未运行</div></div>
+<div class="panel"><h2>路由与额外通道</h2><div id="route" style="font-size:11px;color:#a9bcd6">尚未运行</div></div>
+<div class="panel"><h2>逐阶段候选</h2><div class="cols" id="cols"></div></div>
+<div class="panel"><h2>证据（可回指原文）</h2><table><thead><tr><th>chunk</th><th>文档</th><th>late 分</th></tr></thead><tbody id="ev"></tbody></table></div>
+</div><script src="/pipeline.js"></script></body></html>

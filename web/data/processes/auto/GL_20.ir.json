@@ -1,0 +1,54 @@
+{
+ "id": "AUTO_GL_20",
+ "name": "外币折算",
+ "generated": true,
+ "kind": "view",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "GL-20",
+   "name": "外币折算",
+   "layer": "business",
+   "states": [
+    "view"
+   ],
+   "fields": [
+    "voucher_id",
+    "currency",
+    "rate",
+    "local_amount"
+   ],
+   "transitions": []
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "GL-20",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建外币折算",
+   "consumes": [
+    "voucher_id",
+    "currency",
+    "rate"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "外币折算 状态必须在目录声明内：view",
+   "check": "status IN ('view')"
+  }
+ ]
+}

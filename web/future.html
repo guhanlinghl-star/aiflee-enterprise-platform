@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>aiflee · AI 原生界面形态</title><link rel="stylesheet" href="/enterprise.css">
+<style>
+:root{--ink:#0b1424;--sub:#66748c;--line:#e3e8ef;--bg:#f6f8fb;--blue:#2f6bff;--green:#0f7a45;--amber:#a35d00;--red:#b4233c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,"PingFang SC",system-ui,sans-serif}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:#fff;border-bottom:1px solid var(--line)}
+.brand{font-weight:700;letter-spacing:-.02em}.brand em{color:var(--blue);font-style:normal}
+.top nav a{color:var(--sub);text-decoration:none;margin-left:18px;font-size:13px}.top nav a.on{color:var(--ink);font-weight:600}
+.shell{display:grid;grid-template-columns:340px minmax(0,1fr) 320px;gap:14px;padding:14px 22px 40px;max-width:1560px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h3{margin:0 0 10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
+label{display:block;font-size:11px;color:var(--sub);margin:10px 0 4px}
+input,select,textarea,button{font:13px inherit}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px;background:#fff}
+textarea{resize:vertical;min-height:84px}
+.btn{border:0;border-radius:9px;padding:9px 13px;background:var(--blue);color:#fff;font-weight:600;cursor:pointer}
+.btn.ghost{background:#f1f4f9;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:11px;padding:3px 9px;border-radius:999px;background:#eef2f8;color:#4c5a72}
+.chip.b{background:#eaf0ff;color:#2a4bb8}.chip.ok{background:#e8f8ef;color:var(--green)}.chip.warn{background:#fff4e5;color:var(--amber)}.chip.bad{background:#fdecef;color:var(--red)}
+.auto{display:flex;align-items:center;gap:10px;margin-top:6px}
+.auto input[type=range]{flex:1}
+.q{font-size:12px;color:var(--sub)}
+.answer{font-size:15px;line-height:1.7}
+.claim{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed #eef1f6}
+.claim:last-child{border-bottom:0}
+.claim .tag{flex:0 0 auto;font-size:10px;padding:2px 7px;border-radius:6px}
+.claim .tag.ok{background:#e8f8ef;color:var(--green)}.claim .tag.no{background:#fff4e5;color:var(--amber)}
+.art{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;background:#fbfcfe}
+.art h4{margin:0 0 6px;font-size:13px}.art p{margin:0;font-size:12px;color:#3b4a61}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px}
+.trace{font-size:12px}
+.step{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #f1f4f9}.step:last-child{border:0}
+.dot{flex:0 0 8px;height:8px;border-radius:50%;background:#c9d4e6;margin-top:6px}.dot.ok{background:var(--green)}.dot.warn{background:var(--amber)}.dot.bad{background:var(--red)}
+.receipt{margin-top:12px;background:#0b1424;color:#cfdcf1;border-radius:14px;padding:14px 16px;font-size:12px}
+.receipt b{color:#fff}
+.gate{display:flex;gap:8px;align-items:center;margin-top:14px;padding:10px 12px;border:1px solid #ffd8a8;background:#fff9ef;border-radius:12px;font-size:12px;color:#7a4a00}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.flowbar{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--sub);flex-wrap:wrap}
+.flowbar i{width:18px;height:1px;background:#c9d4e6}
+@media(max-width:1180px){.shell{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
+</style></head><body>
+<div class="top"><div class="brand">aiflee<em>.top</em> · AI 原生形态</div>
+<nav><a href="/enterprise">门户</a><a href="/company">示例公司</a><a href="/ai-org">AI 组织</a><a href="/future" class="on">未来界面</a></nav></div>
+<div class="shell">
+  <!-- 输入端 -->
+  <section class="card">
+    <h3>输入端 · 意图</h3>
+    <label>我要什么（自然语言）</label>
+    <textarea id="ask">本月经管会要我回答：钱花在哪、哪些项目要延期、以及该不该继续招人。</textarea>
+    <div class="grid2">
+      <div><label>对象</label><select id="obj"><option>全公司</option><option>研发中心</option><option>采购域</option></select></div>
+      <div><label>期间</label><select id="period"><option>2026-11</option><option>2026-12</option><option>2025 年</option></select></div>
+    </div>
+    <label>风险偏好 / 自治级别 <span id="autoTxt" class="chip b">L1 只建议</span></label>
+    <div class="auto"><span class="q">L0</span><input id="auto" type="range" min="0" max="4" value="1"><span class="q">L4</span></div>
+    <label>可用工具（白名单）</label>
+    <div class="chips" id="tools"></div>
+    <label>已带入的上下文</label>
+    <div class="chips" id="ctx"></div>
+    <button class="btn" id="run" style="width:100%;margin-top:14px">运行（会先预览影响）</button>
+    <div class="q" style="margin-top:8px">输入不另存原文；敏感字段先脱敏再送模型。</div>
+  </section>
+  <!-- 输出端 -->
+  <section class="card">
+    <h3>输出端 · 答案 / 证据 / 交付物</h3>
+    <div class="flowbar"><span>意图</span><i></i><span>取数</span><i></i><span>校验</span><i></i><span>草稿</span><i></i><span>确认</span><i></i><span>回执</span></div>
+    <div class="answer" id="answer" style="margin-top:10px">等待运行…</div>
+    <div id="claims"></div>
+    <div id="arts"></div>
+    <div class="gate" id="gate"><span>⚠</span><span>该输出含建议动作，需人工确认后才会生效（L1）。</span><button class="btn ghost" style="margin-left:auto" id="confirm">确认</button></div>
+    <div class="receipt" id="receipt">回执会显示：谁、何时、对什么、用了哪些证据、哈希、能否回滚。</div>
+  </section>
+  <!-- 观测端 -->
+  <section class="card">
+    <h3>观测端 · 运行轨迹</h3>
+    <div class="trace" id="trace"><div class="q">运行后显示：每一步、工具调用、被拒项、成本与额度。</div></div>
+    <div style="margin-top:12px" class="grid2">
+      <div class="card" style="padding:10px"><div class="q">额度</div><div class="mono" id="quota">— / —</div></div>
+      <div class="card" style="padding:10px"><div class="q">耗时</div><div class="mono" id="lat">—</div></div>
+    </div>
+    <div class="q" style="margin-top:12px">被拒也会出现在这里：缺权限、超额度、数据等级不允许。</div>
+  </section>
+</div>
+<script src="/future.js"></script></body></html>

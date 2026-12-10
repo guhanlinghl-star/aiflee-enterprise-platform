@@ -1,0 +1,53 @@
+{
+ "id": "AUTO_GL_12",
+ "name": "利润表",
+ "generated": true,
+ "kind": "view",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "GL-12",
+   "name": "利润表",
+   "layer": "business",
+   "states": [
+    "view"
+   ],
+   "fields": [
+    "period",
+    "line",
+    "amount"
+   ],
+   "transitions": []
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "GL-12",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建利润表",
+   "consumes": [
+    "period",
+    "line",
+    "amount"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "利润表 状态必须在目录声明内：view",
+   "check": "status IN ('view')"
+  }
+ ]
+}

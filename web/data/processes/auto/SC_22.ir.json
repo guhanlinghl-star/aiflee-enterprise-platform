@@ -1,0 +1,120 @@
+{
+ "id": "AUTO_SC_22",
+ "name": "生产工单",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "supply"
+ ],
+ "objects": [
+  {
+   "id": "SC-22",
+   "name": "生产工单",
+   "layer": "business",
+   "states": [
+    "planned",
+    "released",
+    "in_progress",
+    "completed",
+    "closed"
+   ],
+   "fields": [
+    "wo_id",
+    "item",
+    "qty",
+    "start",
+    "end",
+    "status"
+   ],
+   "transitions": [
+    {
+     "from": "planned",
+     "to": "released"
+    },
+    {
+     "from": "planned",
+     "to": "in_progress"
+    },
+    {
+     "from": "planned",
+     "to": "completed"
+    },
+    {
+     "from": "planned",
+     "to": "closed"
+    },
+    {
+     "from": "released",
+     "to": "in_progress"
+    },
+    {
+     "from": "released",
+     "to": "completed"
+    },
+    {
+     "from": "released",
+     "to": "closed"
+    },
+    {
+     "from": "in_progress",
+     "to": "completed"
+    },
+    {
+     "from": "in_progress",
+     "to": "closed"
+    },
+    {
+     "from": "completed",
+     "to": "closed"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "SC-22",
+   "verb": "create",
+   "actor": "supply",
+   "title": "新建生产工单",
+   "consumes": [
+    "wo_id",
+    "item",
+    "qty"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "SC-22",
+   "verb": "transition",
+   "actor": "supply",
+   "title": "生产工单状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "生产工单 状态必须在目录声明内：planned/released/in_progress/completed/closed",
+   "check": "status IN ('planned','released','in_progress','completed','closed')"
+  }
+ ]
+}

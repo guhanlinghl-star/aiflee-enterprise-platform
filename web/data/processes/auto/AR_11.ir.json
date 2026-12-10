@@ -1,0 +1,101 @@
+{
+ "id": "AUTO_AR_11",
+ "name": "对账单",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "AR-11",
+   "name": "对账单",
+   "layer": "business",
+   "states": [
+    "draft",
+    "sent",
+    "confirmed",
+    "disputed"
+   ],
+   "fields": [
+    "customer",
+    "period",
+    "amount",
+    "confirmed_at"
+   ],
+   "transitions": [
+    {
+     "from": "draft",
+     "to": "sent"
+    },
+    {
+     "from": "draft",
+     "to": "confirmed"
+    },
+    {
+     "from": "draft",
+     "to": "disputed"
+    },
+    {
+     "from": "sent",
+     "to": "confirmed"
+    },
+    {
+     "from": "sent",
+     "to": "disputed"
+    },
+    {
+     "from": "confirmed",
+     "to": "disputed"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "AR-11",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建对账单",
+   "consumes": [
+    "customer",
+    "period",
+    "amount"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "AR-11",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "对账单状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "对账单 状态必须在目录声明内：draft/sent/confirmed/disputed",
+   "check": "status IN ('draft','sent','confirmed','disputed')"
+  }
+ ]
+}

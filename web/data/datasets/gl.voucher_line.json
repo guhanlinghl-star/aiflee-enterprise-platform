@@ -1,0 +1,91 @@
+{
+  "ownerDomain": "finance",
+  "systemOfRecord": "platform",
+  "grain": "one row per document",
+  "schemaVersion": "1.0.0",
+  "access": {
+    "roles": [
+      "finance",
+      "admin",
+      "auditor"
+    ]
+  },
+  "sla": {
+    "freshnessMinutes": 60,
+    "qualityRules": []
+  },
+  "dataset": "gl.voucher_line",
+  "objectType": "VoucherLine",
+  "primaryKey": [
+    "line_id"
+  ],
+  "source": {
+    "system": "platform",
+    "tables": [
+      "voucher_line"
+    ],
+    "mode": "api"
+  },
+  "fields": [
+    {
+      "name": "line_id",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "voucher_id",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "account_code",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "direction",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "amount_cents",
+      "type": "integer",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "memo",
+      "type": "string",
+      "nullable": true,
+      "pii": "none"
+    }
+  ],
+  "storage": {
+    "tier": "hot",
+    "retentionDays": 7300,
+    "retentionYears": 20,
+    "partitionBy": [
+      "voucher_id"
+    ],
+    "format": "iceberg",
+    "engine": [
+      "postgres",
+      "starrocks"
+    ],
+    "objectLock": false,
+    "rebuildable": false,
+    "disposal": "never",
+    "legalHold": true,
+    "archiveMedia": "ssd",
+    "restoreSla": "4h"
+  },
+  "quality": [],
+  "lineage": {
+    "upstream": [],
+    "downstream": []
+  }
+}

@@ -1,0 +1,88 @@
+{
+ "id": "AUTO_TX_07",
+ "name": "企业所得税",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "TX-07",
+   "name": "企业所得税",
+   "layer": "business",
+   "states": [
+    "calculated",
+    "declared",
+    "paid"
+   ],
+   "fields": [
+    "period",
+    "taxable",
+    "rate",
+    "tax"
+   ],
+   "transitions": [
+    {
+     "from": "calculated",
+     "to": "declared"
+    },
+    {
+     "from": "calculated",
+     "to": "paid"
+    },
+    {
+     "from": "declared",
+     "to": "paid"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "TX-07",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建企业所得税",
+   "consumes": [
+    "period",
+    "taxable",
+    "rate"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "TX-07",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "企业所得税状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "企业所得税 状态必须在目录声明内：calculated/declared/paid",
+   "check": "status IN ('calculated','declared','paid')"
+  }
+ ]
+}

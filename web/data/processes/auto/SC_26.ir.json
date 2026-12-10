@@ -1,0 +1,102 @@
+{
+ "id": "AUTO_SC_26",
+ "name": "发货单",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "supply"
+ ],
+ "objects": [
+  {
+   "id": "SC-26",
+   "name": "发货单",
+   "layer": "business",
+   "states": [
+    "picked",
+    "shipped",
+    "delivered",
+    "returned"
+   ],
+   "fields": [
+    "ship_id",
+    "order_id",
+    "carrier",
+    "tracking",
+    "at"
+   ],
+   "transitions": [
+    {
+     "from": "picked",
+     "to": "shipped"
+    },
+    {
+     "from": "picked",
+     "to": "delivered"
+    },
+    {
+     "from": "picked",
+     "to": "returned"
+    },
+    {
+     "from": "shipped",
+     "to": "delivered"
+    },
+    {
+     "from": "shipped",
+     "to": "returned"
+    },
+    {
+     "from": "delivered",
+     "to": "returned"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "SC-26",
+   "verb": "create",
+   "actor": "supply",
+   "title": "新建发货单",
+   "consumes": [
+    "ship_id",
+    "order_id",
+    "carrier"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "SC-26",
+   "verb": "transition",
+   "actor": "supply",
+   "title": "发货单状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "发货单 状态必须在目录声明内：picked/shipped/delivered/returned",
+   "check": "status IN ('picked','shipped','delivered','returned')"
+  }
+ ]
+}

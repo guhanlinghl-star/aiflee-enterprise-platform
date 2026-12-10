@@ -1,0 +1,1 @@
+{"provider":"remote","url":"http://127.0.0.1:8900/v1","model":"bge-m3","dim":1024,"note":"本地 bge-m3 ONNX（scripts/ops/embed-server.py）；换模型必须整库重算并重建 ANN"}

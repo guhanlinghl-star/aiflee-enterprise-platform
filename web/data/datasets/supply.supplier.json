@@ -1,0 +1,95 @@
+{
+  "dataset": "supply.supplier",
+  "objectType": "Supplier",
+  "ownerDomain": "supply",
+  "systemOfRecord": "supply",
+  "grain": "one row per supplier",
+  "primaryKey": [
+    "supplier_id"
+  ],
+  "schemaVersion": "1.0.0",
+  "source": {
+    "system": "ERP",
+    "tables": [
+      "FIN08_dim_supplier"
+    ],
+    "mode": "cdc"
+  },
+  "fields": [
+    {
+      "name": "supplier_id",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "category",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    }
+  ],
+  "quality": [
+    {
+      "rule": "unique",
+      "fields": [
+        "supplier_id"
+      ]
+    },
+    {
+      "rule": "not_null",
+      "fields": [
+        "supplier_id",
+        "name"
+      ]
+    }
+  ],
+  "sla": {
+    "freshnessMinutes": 1440
+  },
+  "access": {
+    "roles": [
+      "procurement",
+      "finance"
+    ]
+  },
+  "lineage": {
+    "upstream": [
+      "FIN08"
+    ],
+    "downstream": [
+      "dwd_supplier"
+    ]
+  },
+  "storage": {
+    "tier": "warm",
+    "retentionDays": 3650,
+    "partitionBy": [
+      "category"
+    ],
+    "format": "iceberg",
+    "engine": [
+      "starrocks",
+      "spark"
+    ],
+    "objectLock": false,
+    "rebuildable": true,
+    "retentionYears": 20,
+    "disposal": "never",
+    "legalHold": true,
+    "archiveMedia": "object-standard",
+    "restoreSla": "分钟级"
+  }
+}

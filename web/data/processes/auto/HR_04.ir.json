@@ -1,0 +1,88 @@
+{
+ "id": "AUTO_HR_04",
+ "name": "招聘需求",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "hr"
+ ],
+ "objects": [
+  {
+   "id": "HR-04",
+   "name": "招聘需求",
+   "layer": "business",
+   "states": [
+    "open",
+    "filled",
+    "closed"
+   ],
+   "fields": [
+    "req_id",
+    "title",
+    "org_id",
+    "headcount"
+   ],
+   "transitions": [
+    {
+     "from": "open",
+     "to": "filled"
+    },
+    {
+     "from": "open",
+     "to": "closed"
+    },
+    {
+     "from": "filled",
+     "to": "closed"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "HR-04",
+   "verb": "create",
+   "actor": "hr",
+   "title": "新建招聘需求",
+   "consumes": [
+    "req_id",
+    "title",
+    "org_id"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "HR-04",
+   "verb": "transition",
+   "actor": "hr",
+   "title": "招聘需求状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "招聘需求 状态必须在目录声明内：open/filled/closed",
+   "check": "status IN ('open','filled','closed')"
+  }
+ ]
+}

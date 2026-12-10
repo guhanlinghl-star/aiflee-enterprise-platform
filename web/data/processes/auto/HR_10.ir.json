@@ -1,0 +1,89 @@
+{
+ "id": "AUTO_HR_10",
+ "name": "假勤额度",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "hr"
+ ],
+ "objects": [
+  {
+   "id": "HR-10",
+   "name": "假勤额度",
+   "layer": "business",
+   "states": [
+    "active",
+    "closed",
+    "archived"
+   ],
+   "fields": [
+    "employee",
+    "type",
+    "year",
+    "entitled",
+    "used"
+   ],
+   "transitions": [
+    {
+     "from": "active",
+     "to": "closed"
+    },
+    {
+     "from": "active",
+     "to": "archived"
+    },
+    {
+     "from": "closed",
+     "to": "archived"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "HR-10",
+   "verb": "create",
+   "actor": "hr",
+   "title": "新建假勤额度",
+   "consumes": [
+    "employee",
+    "type",
+    "year"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "HR-10",
+   "verb": "transition",
+   "actor": "hr",
+   "title": "假勤额度状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "假勤额度 状态必须在目录声明内：active/closed/archived",
+   "check": "status IN ('active','closed','archived')"
+  }
+ ]
+}

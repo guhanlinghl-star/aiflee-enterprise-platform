@@ -1,0 +1,19 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 单元测试（需要 node:sqlite，Node 22+）
+        run: node --test web/tests/*.test.mjs
+      - name: 检索质量基准（120+ 题，nDCG 阈值）
+        run: node scripts/qa/retrieval-gate.mjs

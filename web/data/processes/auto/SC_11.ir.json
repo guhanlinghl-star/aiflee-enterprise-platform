@@ -1,0 +1,54 @@
+{
+ "id": "AUTO_SC_11",
+ "name": "库存余额",
+ "generated": true,
+ "kind": "view",
+ "actors": [
+  "supply"
+ ],
+ "objects": [
+  {
+   "id": "SC-11",
+   "name": "库存余额",
+   "layer": "business",
+   "states": [
+    "view"
+   ],
+   "fields": [
+    "item",
+    "warehouse",
+    "qty",
+    "avg_cost"
+   ],
+   "transitions": []
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "SC-11",
+   "verb": "create",
+   "actor": "supply",
+   "title": "新建库存余额",
+   "consumes": [
+    "item",
+    "warehouse",
+    "qty"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "库存余额 状态必须在目录声明内：view",
+   "check": "status IN ('view')"
+  }
+ ]
+}

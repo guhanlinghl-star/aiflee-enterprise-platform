@@ -1,0 +1,78 @@
+{
+  "dataset": "finance.co_03",
+  "objectType": "CO-03",
+  "ownerDomain": "finance",
+  "systemOfRecord": "platform",
+  "grain": "one row per record",
+  "primaryKey": [
+    "id"
+  ],
+  "schemaVersion": "1.0.0",
+  "access": {
+    "roles": [
+      "finance",
+      "admin",
+      "auditor"
+    ]
+  },
+  "sla": {
+    "freshnessMinutes": 60,
+    "qualityRules": []
+  },
+  "source": {
+    "system": "platform",
+    "tables": [
+      "m_co_03"
+    ],
+    "mode": "api"
+  },
+  "fields": [
+    {
+      "name": "id",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "budget_code",
+      "type": "string",
+      "nullable": true,
+      "pii": "none"
+    },
+    {
+      "name": "amount",
+      "type": "number",
+      "nullable": true,
+      "pii": "none"
+    },
+    {
+      "name": "source_id",
+      "type": "string",
+      "nullable": true,
+      "pii": "none"
+    }
+  ],
+  "quality": [],
+  "lineage": {
+    "upstream": [],
+    "downstream": []
+  },
+  "storage": {
+    "tier": "hot",
+    "retentionDays": 7300,
+    "retentionYears": 20,
+    "partitionBy": [
+      "id"
+    ],
+    "format": "iceberg",
+    "engine": [
+      "postgres"
+    ],
+    "objectLock": false,
+    "rebuildable": false,
+    "disposal": "never",
+    "legalHold": true,
+    "archiveMedia": "ssd",
+    "restoreSla": "4h"
+  }
+}

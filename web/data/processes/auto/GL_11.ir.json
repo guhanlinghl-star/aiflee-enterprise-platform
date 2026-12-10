@@ -1,0 +1,53 @@
+{
+ "id": "AUTO_GL_11",
+ "name": "资产负债表",
+ "generated": true,
+ "kind": "view",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "GL-11",
+   "name": "资产负债表",
+   "layer": "business",
+   "states": [
+    "view"
+   ],
+   "fields": [
+    "period",
+    "line",
+    "amount"
+   ],
+   "transitions": []
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "GL-11",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建资产负债表",
+   "consumes": [
+    "period",
+    "line",
+    "amount"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "资产负债表 状态必须在目录声明内：view",
+   "check": "status IN ('view')"
+  }
+ ]
+}

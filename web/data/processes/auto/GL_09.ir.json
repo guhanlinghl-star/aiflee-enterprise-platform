@@ -1,0 +1,54 @@
+{
+ "id": "AUTO_GL_09",
+ "name": "试算平衡",
+ "generated": true,
+ "kind": "view",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "GL-09",
+   "name": "试算平衡",
+   "layer": "business",
+   "states": [
+    "view"
+   ],
+   "fields": [
+    "period",
+    "total_debit",
+    "total_credit",
+    "balanced"
+   ],
+   "transitions": []
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "GL-09",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建试算平衡",
+   "consumes": [
+    "period",
+    "total_debit",
+    "total_credit"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "试算平衡 状态必须在目录声明内：view",
+   "check": "status IN ('view')"
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "id": "AUTO_AP_08",
+ "name": "暂估入库",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "AP-08",
+   "name": "暂估入库",
+   "layer": "business",
+   "states": [
+    "estimated",
+    "reversed",
+    "posted"
+   ],
+   "fields": [
+    "gr_id",
+    "amount",
+    "period"
+   ],
+   "transitions": [
+    {
+     "from": "estimated",
+     "to": "reversed"
+    },
+    {
+     "from": "estimated",
+     "to": "posted"
+    },
+    {
+     "from": "reversed",
+     "to": "posted"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "AP-08",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建暂估入库",
+   "consumes": [
+    "gr_id",
+    "amount",
+    "period"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "AP-08",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "暂估入库状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "暂估入库 状态必须在目录声明内：estimated/reversed/posted",
+   "check": "status IN ('estimated','reversed','posted')"
+  }
+ ]
+}

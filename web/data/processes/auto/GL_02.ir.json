@@ -1,0 +1,90 @@
+{
+ "id": "AUTO_GL_02",
+ "name": "凭证",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "GL-02",
+   "name": "凭证",
+   "layer": "business",
+   "states": [
+    "draft",
+    "posted",
+    "reversed"
+   ],
+   "fields": [
+    "voucher_no",
+    "period",
+    "date",
+    "source_type",
+    "source_id",
+    "memo"
+   ],
+   "transitions": [
+    {
+     "from": "draft",
+     "to": "posted"
+    },
+    {
+     "from": "draft",
+     "to": "reversed"
+    },
+    {
+     "from": "posted",
+     "to": "reversed"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "GL-02",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建凭证",
+   "consumes": [
+    "voucher_no",
+    "period",
+    "date"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "event_sourced",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "GL-02",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "凭证状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "event_sourced",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "凭证 状态必须在目录声明内：draft/posted/reversed",
+   "check": "status IN ('draft','posted','reversed')"
+  }
+ ]
+}

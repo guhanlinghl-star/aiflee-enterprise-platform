@@ -1,0 +1,110 @@
+{
+  "dataset": "knowledge.document",
+  "objectType": "Document",
+  "ownerDomain": "knowledge",
+  "systemOfRecord": "knowledge",
+  "grain": "one row per document",
+  "primaryKey": [
+    "document_id"
+  ],
+  "schemaVersion": "1.0.0",
+  "source": {
+    "system": "platform",
+    "tables": [
+      "document"
+    ],
+    "mode": "api"
+  },
+  "fields": [
+    {
+      "name": "document_id",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "mime",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "owner",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "acl",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "version",
+      "type": "integer",
+      "nullable": false,
+      "pii": "none"
+    }
+  ],
+  "quality": [
+    {
+      "rule": "unique",
+      "fields": [
+        "document_id"
+      ]
+    },
+    {
+      "rule": "not_null",
+      "fields": [
+        "document_id",
+        "title",
+        "mime",
+        "owner"
+      ]
+    }
+  ],
+  "sla": {
+    "freshnessMinutes": 60
+  },
+  "access": {
+    "roles": [
+      "employee",
+      "manager",
+      "hr",
+      "finance"
+    ]
+  },
+  "lineage": {
+    "upstream": [
+      "documents"
+    ],
+    "downstream": [
+      "vec_document_chunk"
+    ]
+  },
+  "storage": {
+    "tier": "cold",
+    "retentionDays": 3650,
+    "partitionBy": [
+      "year"
+    ],
+    "format": "iceberg",
+    "engine": [
+      "spark"
+    ],
+    "objectLock": true,
+    "rebuildable": true,
+    "retentionYears": 20,
+    "disposal": "never",
+    "legalHold": true,
+    "archiveMedia": "local-hdd",
+    "restoreSla": "小时级"
+  }
+}

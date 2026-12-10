@@ -1,0 +1,118 @@
+{
+ "id": "AUTO_HR_12",
+ "name": "绩效目标",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "hr"
+ ],
+ "objects": [
+  {
+   "id": "HR-12",
+   "name": "绩效目标",
+   "layer": "business",
+   "states": [
+    "draft",
+    "submitted",
+    "self_reviewed",
+    "manager_reviewed",
+    "calibrated"
+   ],
+   "fields": [
+    "goal_id",
+    "employee",
+    "cycle",
+    "weight"
+   ],
+   "transitions": [
+    {
+     "from": "draft",
+     "to": "submitted"
+    },
+    {
+     "from": "draft",
+     "to": "self_reviewed"
+    },
+    {
+     "from": "draft",
+     "to": "manager_reviewed"
+    },
+    {
+     "from": "draft",
+     "to": "calibrated"
+    },
+    {
+     "from": "submitted",
+     "to": "self_reviewed"
+    },
+    {
+     "from": "submitted",
+     "to": "manager_reviewed"
+    },
+    {
+     "from": "submitted",
+     "to": "calibrated"
+    },
+    {
+     "from": "self_reviewed",
+     "to": "manager_reviewed"
+    },
+    {
+     "from": "self_reviewed",
+     "to": "calibrated"
+    },
+    {
+     "from": "manager_reviewed",
+     "to": "calibrated"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "HR-12",
+   "verb": "create",
+   "actor": "hr",
+   "title": "新建绩效目标",
+   "consumes": [
+    "goal_id",
+    "employee",
+    "cycle"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "HR-12",
+   "verb": "transition",
+   "actor": "hr",
+   "title": "绩效目标状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "绩效目标 状态必须在目录声明内：draft/submitted/self_reviewed/manager_reviewed/calibrated",
+   "check": "status IN ('draft','submitted','self_reviewed','manager_reviewed','calibrated')"
+  }
+ ]
+}

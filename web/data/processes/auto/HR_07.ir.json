@@ -1,0 +1,100 @@
+{
+ "id": "AUTO_HR_07",
+ "name": "入职",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "hr"
+ ],
+ "objects": [
+  {
+   "id": "HR-07",
+   "name": "入职",
+   "layer": "business",
+   "states": [
+    "in_progress",
+    "probation",
+    "confirmed",
+    "cancelled"
+   ],
+   "fields": [
+    "case_id",
+    "employee_id",
+    "tasks_json"
+   ],
+   "transitions": [
+    {
+     "from": "in_progress",
+     "to": "probation"
+    },
+    {
+     "from": "in_progress",
+     "to": "confirmed"
+    },
+    {
+     "from": "in_progress",
+     "to": "cancelled"
+    },
+    {
+     "from": "probation",
+     "to": "confirmed"
+    },
+    {
+     "from": "probation",
+     "to": "cancelled"
+    },
+    {
+     "from": "confirmed",
+     "to": "cancelled"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "HR-07",
+   "verb": "create",
+   "actor": "hr",
+   "title": "新建入职",
+   "consumes": [
+    "case_id",
+    "employee_id",
+    "tasks_json"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "HR-07",
+   "verb": "transition",
+   "actor": "hr",
+   "title": "入职状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "入职 状态必须在目录声明内：in_progress/probation/confirmed/cancelled",
+   "check": "status IN ('in_progress','probation','confirmed','cancelled')"
+  }
+ ]
+}

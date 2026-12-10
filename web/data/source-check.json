@@ -1,0 +1,2332 @@
+{
+  "schema": "wb.source-check.v1",
+  "generatedAt": "2026-12-10T09:03:55.805Z",
+  "source": {
+    "hr": "output/sim_data/yunqi_hr.db",
+    "platform": "web/data/platform.db",
+    "tables": 514
+  },
+  "datasets": [
+    {
+      "dataset": "asset.asset",
+      "objectType": "Asset",
+      "tables": [
+        {
+          "table": "asset",
+          "exists": true,
+          "rows": 12,
+          "columns": 9,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.ap_02",
+      "objectType": "AP-02",
+      "tables": [
+        {
+          "table": "m_ap_02",
+          "exists": true,
+          "rows": 3,
+          "columns": 11,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.ap_03",
+      "objectType": "AP-03",
+      "tables": [
+        {
+          "table": "m_ap_03",
+          "exists": true,
+          "rows": 3,
+          "columns": 11,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.ap_04",
+      "objectType": "AP-04",
+      "tables": [
+        {
+          "table": "m_ap_04",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.ap_05",
+      "objectType": "AP-05",
+      "tables": [
+        {
+          "table": "m_ap_05",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.ap_06",
+      "objectType": "AP-06",
+      "tables": [
+        {
+          "table": "m_ap_06",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.ap_07",
+      "objectType": "AP-07",
+      "tables": [
+        {
+          "table": "m_ap_07",
+          "exists": true,
+          "rows": 3,
+          "columns": 9,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 4,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.ap_08",
+      "objectType": "AP-08",
+      "tables": [
+        {
+          "table": "m_ap_08",
+          "exists": true,
+          "rows": 3,
+          "columns": 9,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 4,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.ap_09",
+      "objectType": "AP-09",
+      "tables": [
+        {
+          "table": "m_ap_09",
+          "exists": true,
+          "rows": 3,
+          "columns": 9,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 4,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.ar_01",
+      "objectType": "AR-01",
+      "tables": [
+        {
+          "table": "m_ar_01",
+          "exists": true,
+          "rows": 3,
+          "columns": 11,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.ar_03",
+      "objectType": "AR-03",
+      "tables": [
+        {
+          "table": "m_ar_03",
+          "exists": true,
+          "rows": 3,
+          "columns": 11,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.ar_04",
+      "objectType": "AR-04",
+      "tables": [
+        {
+          "table": "m_ar_04",
+          "exists": true,
+          "rows": 3,
+          "columns": 11,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.ar_05",
+      "objectType": "AR-05",
+      "tables": [
+        {
+          "table": "m_ar_05",
+          "exists": true,
+          "rows": 3,
+          "columns": 9,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 4,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.ar_06",
+      "objectType": "AR-06",
+      "tables": [
+        {
+          "table": "m_ar_06",
+          "exists": true,
+          "rows": 3,
+          "columns": 9,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 4,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.ar_07",
+      "objectType": "AR-07",
+      "tables": [
+        {
+          "table": "m_ar_07",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.ar_08",
+      "objectType": "AR-08",
+      "tables": [
+        {
+          "table": "m_ar_08",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.ar_09",
+      "objectType": "AR-09",
+      "tables": [
+        {
+          "table": "m_ar_09",
+          "exists": true,
+          "rows": 3,
+          "columns": 9,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 4,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.ar_10",
+      "objectType": "AR-10",
+      "tables": [
+        {
+          "table": "m_ar_10",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.ar_11",
+      "objectType": "AR-11",
+      "tables": [
+        {
+          "table": "m_ar_11",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.ar_12",
+      "objectType": "AR-12",
+      "tables": [
+        {
+          "table": "m_ar_12",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.co_01",
+      "objectType": "CO-01",
+      "tables": [
+        {
+          "table": "m_co_01",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.co_02",
+      "objectType": "CO-02",
+      "tables": [
+        {
+          "table": "m_co_02",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.co_03",
+      "objectType": "CO-03",
+      "tables": [
+        {
+          "table": "m_co_03",
+          "exists": true,
+          "rows": 3,
+          "columns": 9,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 4,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.co_04",
+      "objectType": "CO-04",
+      "tables": [
+        {
+          "table": "m_co_04",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.co_05",
+      "objectType": "CO-05",
+      "tables": [
+        {
+          "table": "m_co_05",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.co_06",
+      "objectType": "CO-06",
+      "tables": [
+        {
+          "table": "m_co_06",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.co_07",
+      "objectType": "CO-07",
+      "tables": [
+        {
+          "table": "m_co_07",
+          "exists": true,
+          "rows": 3,
+          "columns": 11,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.co_08",
+      "objectType": "CO-08",
+      "tables": [
+        {
+          "table": "m_co_08",
+          "exists": true,
+          "rows": 3,
+          "columns": 11,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.co_09",
+      "objectType": "CO-09",
+      "tables": [
+        {
+          "table": "m_co_09",
+          "exists": true,
+          "rows": 3,
+          "columns": 12,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 7,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.co_10",
+      "objectType": "CO-10",
+      "tables": [
+        {
+          "table": "m_co_10",
+          "exists": true,
+          "rows": 3,
+          "columns": 11,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.fa_02",
+      "objectType": "FA-02",
+      "tables": [
+        {
+          "table": "m_fa_02",
+          "exists": true,
+          "rows": 3,
+          "columns": 9,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 4,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.fa_03",
+      "objectType": "FA-03",
+      "tables": [
+        {
+          "table": "m_fa_03",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.fa_04",
+      "objectType": "FA-04",
+      "tables": [
+        {
+          "table": "m_fa_04",
+          "exists": true,
+          "rows": 3,
+          "columns": 9,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.fa_05",
+      "objectType": "FA-05",
+      "tables": [
+        {
+          "table": "m_fa_05",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.fa_07",
+      "objectType": "FA-07",
+      "tables": [
+        {
+          "table": "m_fa_07",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.fa_08",
+      "objectType": "FA-08",
+      "tables": [
+        {
+          "table": "m_fa_08",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.gl_01",
+      "objectType": "GL-01",
+      "tables": [
+        {
+          "table": "m_gl_01",
+          "exists": true,
+          "rows": 3,
+          "columns": 12,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 7,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.gl_04",
+      "objectType": "GL-04",
+      "tables": [
+        {
+          "table": "m_gl_04",
+          "exists": true,
+          "rows": 3,
+          "columns": 9,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 4,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.gl_05",
+      "objectType": "GL-05",
+      "tables": [
+        {
+          "table": "m_gl_05",
+          "exists": true,
+          "rows": 3,
+          "columns": 9,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 4,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.gl_06",
+      "objectType": "GL-06",
+      "tables": [
+        {
+          "table": "m_gl_06",
+          "exists": true,
+          "rows": 3,
+          "columns": 9,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 4,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.gl_07",
+      "objectType": "GL-07",
+      "tables": [
+        {
+          "table": "m_gl_07",
+          "exists": true,
+          "rows": 3,
+          "columns": 12,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 7,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.gl_08",
+      "objectType": "GL-08",
+      "tables": [
+        {
+          "table": "m_gl_08",
+          "exists": true,
+          "rows": 3,
+          "columns": 11,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.gl_09",
+      "objectType": "GL-09",
+      "tables": [
+        {
+          "table": "m_gl_09",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.gl_10",
+      "objectType": "GL-10",
+      "tables": [
+        {
+          "table": "m_gl_10",
+          "exists": true,
+          "rows": 3,
+          "columns": 12,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 7,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.gl_11",
+      "objectType": "GL-11",
+      "tables": [
+        {
+          "table": "m_gl_11",
+          "exists": true,
+          "rows": 3,
+          "columns": 9,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 4,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.gl_12",
+      "objectType": "GL-12",
+      "tables": [
+        {
+          "table": "m_gl_12",
+          "exists": true,
+          "rows": 3,
+          "columns": 9,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 4,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.gl_13",
+      "objectType": "GL-13",
+      "tables": [
+        {
+          "table": "m_gl_13",
+          "exists": true,
+          "rows": 3,
+          "columns": 9,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 4,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.gl_14",
+      "objectType": "GL-14",
+      "tables": [
+        {
+          "table": "m_gl_14",
+          "exists": true,
+          "rows": 3,
+          "columns": 9,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 4,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.gl_15",
+      "objectType": "GL-15",
+      "tables": [
+        {
+          "table": "m_gl_15",
+          "exists": true,
+          "rows": 3,
+          "columns": 9,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.gl_16",
+      "objectType": "GL-16",
+      "tables": [
+        {
+          "table": "m_gl_16",
+          "exists": true,
+          "rows": 3,
+          "columns": 11,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.gl_17",
+      "objectType": "GL-17",
+      "tables": [
+        {
+          "table": "m_gl_17",
+          "exists": true,
+          "rows": 3,
+          "columns": 9,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 4,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.gl_18",
+      "objectType": "GL-18",
+      "tables": [
+        {
+          "table": "m_gl_18",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.gl_19",
+      "objectType": "GL-19",
+      "tables": [
+        {
+          "table": "m_gl_19",
+          "exists": true,
+          "rows": 3,
+          "columns": 9,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 4,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.gl_20",
+      "objectType": "GL-20",
+      "tables": [
+        {
+          "table": "m_gl_20",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.invoice",
+      "objectType": "Invoice",
+      "tables": [
+        {
+          "table": "FIN16_fact_invoice",
+          "exists": true,
+          "rows": 15488,
+          "columns": 26,
+          "db": "hr"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.pr_01",
+      "objectType": "PR-01",
+      "tables": [
+        {
+          "table": "m_pr_01",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.pr_02",
+      "objectType": "PR-02",
+      "tables": [
+        {
+          "table": "m_pr_02",
+          "exists": true,
+          "rows": 3,
+          "columns": 12,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 7,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.pr_03",
+      "objectType": "PR-03",
+      "tables": [
+        {
+          "table": "m_pr_03",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.pr_04",
+      "objectType": "PR-04",
+      "tables": [
+        {
+          "table": "m_pr_04",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.tr_01",
+      "objectType": "TR-01",
+      "tables": [
+        {
+          "table": "m_tr_01",
+          "exists": true,
+          "rows": 3,
+          "columns": 11,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.tr_02",
+      "objectType": "TR-02",
+      "tables": [
+        {
+          "table": "m_tr_02",
+          "exists": true,
+          "rows": 3,
+          "columns": 12,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 7,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.tr_03",
+      "objectType": "TR-03",
+      "tables": [
+        {
+          "table": "m_tr_03",
+          "exists": true,
+          "rows": 3,
+          "columns": 11,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.tr_04",
+      "objectType": "TR-04",
+      "tables": [
+        {
+          "table": "m_tr_04",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.tr_05",
+      "objectType": "TR-05",
+      "tables": [
+        {
+          "table": "m_tr_05",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.tr_06",
+      "objectType": "TR-06",
+      "tables": [
+        {
+          "table": "m_tr_06",
+          "exists": true,
+          "rows": 3,
+          "columns": 11,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.tx_01",
+      "objectType": "TX-01",
+      "tables": [
+        {
+          "table": "m_tx_01",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.tx_02",
+      "objectType": "TX-02",
+      "tables": [
+        {
+          "table": "m_tx_02",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.tx_03",
+      "objectType": "TX-03",
+      "tables": [
+        {
+          "table": "m_tx_03",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.tx_04",
+      "objectType": "TX-04",
+      "tables": [
+        {
+          "table": "m_tx_04",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.tx_05",
+      "objectType": "TX-05",
+      "tables": [
+        {
+          "table": "m_tx_05",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.tx_06",
+      "objectType": "TX-06",
+      "tables": [
+        {
+          "table": "m_tx_06",
+          "exists": true,
+          "rows": 3,
+          "columns": 11,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.tx_07",
+      "objectType": "TX-07",
+      "tables": [
+        {
+          "table": "m_tx_07",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "finance.tx_08",
+      "objectType": "TX-08",
+      "tables": [
+        {
+          "table": "m_tx_08",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "gl.voucher",
+      "objectType": "Voucher",
+      "tables": [
+        {
+          "table": "voucher",
+          "exists": true,
+          "rows": 273,
+          "columns": 12,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 7,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "gl.voucher_line",
+      "objectType": "VoucherLine",
+      "tables": [
+        {
+          "table": "voucher_line",
+          "exists": true,
+          "rows": 683,
+          "columns": 12,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "hr.employee",
+      "objectType": "Employee",
+      "tables": [
+        {
+          "table": "PPL01_dim_employee",
+          "exists": true,
+          "rows": 4500,
+          "columns": 42,
+          "db": "hr"
+        },
+        {
+          "table": "PPL09_fact_employment",
+          "exists": true,
+          "rows": 10111,
+          "columns": 20,
+          "db": "hr"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [
+        "employee_id",
+        "name",
+        "manager_id",
+        "status"
+      ],
+      "ready": true
+    },
+    {
+      "dataset": "hr.hr_01",
+      "objectType": "HR-01",
+      "tables": [
+        {
+          "table": "m_hr_01",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "hr.hr_02",
+      "objectType": "HR-02",
+      "tables": [
+        {
+          "table": "m_hr_02",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "hr.hr_04",
+      "objectType": "HR-04",
+      "tables": [
+        {
+          "table": "m_hr_04",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "hr.hr_05",
+      "objectType": "HR-05",
+      "tables": [
+        {
+          "table": "m_hr_05",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "hr.hr_06",
+      "objectType": "HR-06",
+      "tables": [
+        {
+          "table": "m_hr_06",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "hr.hr_07",
+      "objectType": "HR-07",
+      "tables": [
+        {
+          "table": "m_hr_07",
+          "exists": true,
+          "rows": 3,
+          "columns": 9,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 4,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "hr.hr_08",
+      "objectType": "HR-08",
+      "tables": [
+        {
+          "table": "m_hr_08",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "hr.hr_09",
+      "objectType": "HR-09",
+      "tables": [
+        {
+          "table": "m_hr_09",
+          "exists": true,
+          "rows": 3,
+          "columns": 12,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 7,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "hr.hr_10",
+      "objectType": "HR-10",
+      "tables": [
+        {
+          "table": "m_hr_10",
+          "exists": true,
+          "rows": 3,
+          "columns": 11,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "hr.hr_12",
+      "objectType": "HR-12",
+      "tables": [
+        {
+          "table": "m_hr_12",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "hr.hr_13",
+      "objectType": "HR-13",
+      "tables": [
+        {
+          "table": "m_hr_13",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "hr.hr_15",
+      "objectType": "HR-15",
+      "tables": [
+        {
+          "table": "m_hr_15",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "hr.leave_request",
+      "objectType": "LeaveRequest",
+      "tables": [
+        {
+          "table": "POP08_fact_leave_request",
+          "exists": true,
+          "rows": 5381,
+          "columns": 21,
+          "db": "hr"
+        }
+      ],
+      "declaredFields": 8,
+      "unmappedFields": [
+        "leave_id",
+        "employee_id",
+        "leave_type",
+        "start_date",
+        "end_date",
+        "days",
+        "status",
+        "reason"
+      ],
+      "ready": true
+    },
+    {
+      "dataset": "knowledge.document",
+      "objectType": "Document",
+      "tables": [
+        {
+          "table": "document",
+          "exists": true,
+          "rows": 218,
+          "columns": 9,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "knowledge.kb_02",
+      "objectType": "KB-02",
+      "tables": [
+        {
+          "table": "m_kb_02",
+          "exists": true,
+          "rows": 3,
+          "columns": 11,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "knowledge.kb_03",
+      "objectType": "KB-03",
+      "tables": [
+        {
+          "table": "m_kb_03",
+          "exists": true,
+          "rows": 3,
+          "columns": 9,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 4,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "knowledge.kb_04",
+      "objectType": "KB-04",
+      "tables": [
+        {
+          "table": "m_kb_04",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "legal.contract",
+      "objectType": "Contract",
+      "tables": [
+        {
+          "table": "contract",
+          "exists": true,
+          "rows": 8,
+          "columns": 7,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "platform.ic_02",
+      "objectType": "IC-02",
+      "tables": [
+        {
+          "table": "m_ic_02",
+          "exists": true,
+          "rows": 3,
+          "columns": 11,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "platform.ic_03",
+      "objectType": "IC-03",
+      "tables": [
+        {
+          "table": "m_ic_03",
+          "exists": true,
+          "rows": 3,
+          "columns": 9,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 4,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "platform.ic_04",
+      "objectType": "IC-04",
+      "tables": [
+        {
+          "table": "m_ic_04",
+          "exists": true,
+          "rows": 3,
+          "columns": 15,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 7,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "platform.ic_05",
+      "objectType": "IC-05",
+      "tables": [
+        {
+          "table": "m_ic_05",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "platform.ic_06",
+      "objectType": "IC-06",
+      "tables": [
+        {
+          "table": "m_ic_06",
+          "exists": true,
+          "rows": 3,
+          "columns": 11,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "platform.ic_07",
+      "objectType": "IC-07",
+      "tables": [
+        {
+          "table": "m_ic_07",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "platform.ic_08",
+      "objectType": "IC-08",
+      "tables": [
+        {
+          "table": "m_ic_08",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "platform.kb_05",
+      "objectType": "KB-05",
+      "tables": [
+        {
+          "table": "m_kb_05",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "platform.kb_06",
+      "objectType": "KB-06",
+      "tables": [
+        {
+          "table": "m_kb_06",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "platform.kb_07",
+      "objectType": "KB-07",
+      "tables": [
+        {
+          "table": "m_kb_07",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "platform.kb_08",
+      "objectType": "KB-08",
+      "tables": [
+        {
+          "table": "m_kb_08",
+          "exists": true,
+          "rows": 3,
+          "columns": 11,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "platform.kb_09",
+      "objectType": "KB-09",
+      "tables": [
+        {
+          "table": "m_kb_09",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "platform.kb_10",
+      "objectType": "KB-10",
+      "tables": [
+        {
+          "table": "m_kb_10",
+          "exists": true,
+          "rows": 3,
+          "columns": 11,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "platform.kb_11",
+      "objectType": "KB-11",
+      "tables": [
+        {
+          "table": "m_kb_11",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "platform.kb_12",
+      "objectType": "KB-12",
+      "tables": [
+        {
+          "table": "m_kb_12",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "procurement.purchase_request",
+      "objectType": "PurchaseRequest",
+      "tables": [
+        {
+          "table": "purchase_request",
+          "exists": true,
+          "rows": 80,
+          "columns": 12,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 7,
+      "unmappedFields": [
+        "supplier"
+      ],
+      "ready": true
+    },
+    {
+      "dataset": "product.requirement",
+      "objectType": "Requirement",
+      "tables": [
+        {
+          "table": "PDT14_fact_product_requirement",
+          "exists": true,
+          "rows": 2299,
+          "columns": 30,
+          "db": "hr"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [
+        "title",
+        "status",
+        "created_at"
+      ],
+      "ready": true
+    },
+    {
+      "dataset": "project.project",
+      "objectType": "Project",
+      "tables": [
+        {
+          "table": "PRJ01_dim_project",
+          "exists": true,
+          "rows": 176,
+          "columns": 30,
+          "db": "hr"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "sales.order",
+      "objectType": "SalesOrder",
+      "tables": [
+        {
+          "table": "BIZ13_fact_order",
+          "exists": true,
+          "rows": 5670,
+          "columns": 24,
+          "db": "hr"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [
+        "customer",
+        "amount",
+        "status"
+      ],
+      "ready": true
+    },
+    {
+      "dataset": "strategy.okr",
+      "objectType": "Objective",
+      "tables": [
+        {
+          "table": "OKR02_dim_okr_objective",
+          "exists": true,
+          "rows": 206,
+          "columns": 24,
+          "db": "hr"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [
+        "objective",
+        "progress"
+      ],
+      "ready": true
+    },
+    {
+      "dataset": "supply.goods_receipt",
+      "objectType": "GoodsReceipt",
+      "tables": [
+        {
+          "table": "goods_receipt",
+          "exists": true,
+          "rows": 76,
+          "columns": 6,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "supply.purchase_order",
+      "objectType": "PurchaseOrder",
+      "tables": [
+        {
+          "table": "purchase_order",
+          "exists": true,
+          "rows": 76,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "supply.sc_02",
+      "objectType": "SC-02",
+      "tables": [
+        {
+          "table": "m_sc_02",
+          "exists": true,
+          "rows": 3,
+          "columns": 9,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 4,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "supply.sc_03",
+      "objectType": "SC-03",
+      "tables": [
+        {
+          "table": "m_sc_03",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "supply.sc_04",
+      "objectType": "SC-04",
+      "tables": [
+        {
+          "table": "m_sc_04",
+          "exists": true,
+          "rows": 3,
+          "columns": 11,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "supply.sc_06",
+      "objectType": "SC-06",
+      "tables": [
+        {
+          "table": "m_sc_06",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "supply.sc_09",
+      "objectType": "SC-09",
+      "tables": [
+        {
+          "table": "m_sc_09",
+          "exists": true,
+          "rows": 3,
+          "columns": 11,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "supply.sc_10",
+      "objectType": "SC-10",
+      "tables": [
+        {
+          "table": "m_sc_10",
+          "exists": true,
+          "rows": 3,
+          "columns": 11,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "supply.sc_11",
+      "objectType": "SC-11",
+      "tables": [
+        {
+          "table": "m_sc_11",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "supply.sc_12",
+      "objectType": "SC-12",
+      "tables": [
+        {
+          "table": "m_sc_12",
+          "exists": true,
+          "rows": 3,
+          "columns": 12,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 7,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "supply.sc_13",
+      "objectType": "SC-13",
+      "tables": [
+        {
+          "table": "m_sc_13",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "supply.sc_14",
+      "objectType": "SC-14",
+      "tables": [
+        {
+          "table": "m_sc_14",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "supply.sc_15",
+      "objectType": "SC-15",
+      "tables": [
+        {
+          "table": "m_sc_15",
+          "exists": true,
+          "rows": 3,
+          "columns": 11,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "supply.sc_16",
+      "objectType": "SC-16",
+      "tables": [
+        {
+          "table": "m_sc_16",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "supply.sc_17",
+      "objectType": "SC-17",
+      "tables": [
+        {
+          "table": "m_sc_17",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "supply.sc_18",
+      "objectType": "SC-18",
+      "tables": [
+        {
+          "table": "m_sc_18",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "supply.sc_19",
+      "objectType": "SC-19",
+      "tables": [
+        {
+          "table": "m_sc_19",
+          "exists": true,
+          "rows": 3,
+          "columns": 11,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "supply.sc_20",
+      "objectType": "SC-20",
+      "tables": [
+        {
+          "table": "m_sc_20",
+          "exists": true,
+          "rows": 3,
+          "columns": 11,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "supply.sc_21",
+      "objectType": "SC-21",
+      "tables": [
+        {
+          "table": "m_sc_21",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "supply.sc_23",
+      "objectType": "SC-23",
+      "tables": [
+        {
+          "table": "m_sc_23",
+          "exists": true,
+          "rows": 3,
+          "columns": 11,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "supply.sc_24",
+      "objectType": "SC-24",
+      "tables": [
+        {
+          "table": "m_sc_24",
+          "exists": true,
+          "rows": 3,
+          "columns": 11,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "supply.sc_26",
+      "objectType": "SC-26",
+      "tables": [
+        {
+          "table": "m_sc_26",
+          "exists": true,
+          "rows": 3,
+          "columns": 11,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "supply.sc_27",
+      "objectType": "SC-27",
+      "tables": [
+        {
+          "table": "m_sc_27",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "supply.sc_28",
+      "objectType": "SC-28",
+      "tables": [
+        {
+          "table": "m_sc_28",
+          "exists": true,
+          "rows": 3,
+          "columns": 10,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "supply.sc_29",
+      "objectType": "SC-29",
+      "tables": [
+        {
+          "table": "m_sc_29",
+          "exists": true,
+          "rows": 3,
+          "columns": 11,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 6,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "supply.sc_30",
+      "objectType": "SC-30",
+      "tables": [
+        {
+          "table": "m_sc_30",
+          "exists": true,
+          "rows": 3,
+          "columns": 9,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 4,
+      "unmappedFields": [],
+      "ready": true
+    },
+    {
+      "dataset": "supply.supplier",
+      "objectType": "Supplier",
+      "tables": [
+        {
+          "table": "FIN08_dim_supplier",
+          "exists": true,
+          "rows": 600,
+          "columns": 21,
+          "db": "hr"
+        }
+      ],
+      "declaredFields": 4,
+      "unmappedFields": [
+        "name",
+        "category",
+        "status"
+      ],
+      "ready": true
+    },
+    {
+      "dataset": "workflow.instance",
+      "objectType": "ApprovalInstance",
+      "tables": [
+        {
+          "table": "action_run",
+          "exists": true,
+          "rows": 0,
+          "columns": 13,
+          "db": "platform"
+        }
+      ],
+      "declaredFields": 5,
+      "unmappedFields": [
+        "instance_id",
+        "workflow_key",
+        "current_node",
+        "assignee"
+      ],
+      "ready": false
+    }
+  ],
+  "summary": {
+    "datasets": 142,
+    "ready": 141,
+    "blocked": 1,
+    "unmappedFieldTotal": 28
+  }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>板块 · aiflee.top</title>
+<link rel="stylesheet" href="/enterprise.css">
+<style>
+.mod-hero{background:linear-gradient(135deg,#0b1424,#14233d);color:#fff;border-radius:28px;padding:38px 40px;position:relative;overflow:hidden}
+.mod-hero:after{content:"";position:absolute;right:-80px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(10,132,255,.30),transparent 65%)}
+.mod-hero h1{font-size:clamp(30px,4vw,50px);letter-spacing:-.04em;margin:10px 0 8px}
+.mod-hero p{color:#c7d2e3;max-width:720px;margin:0 0 18px}
+.mod-metrics{display:flex;gap:10px;flex-wrap:wrap}
+.mod-metrics div{min-width:130px;padding:12px 14px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.05)}
+.mod-metrics b{display:block;font-size:23px}.mod-metrics span{font-size:11px;color:#93a4bd}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:18px}
+.panel h2{font-size:16px;margin:0 0 12px;letter-spacing:-.01em}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #f0f2f5;white-space:nowrap}
+th{color:#6b7280;font-weight:600;background:#fafbfc;position:sticky;top:0}
+tr:hover td{background:#f8fbff}
+.note{font-size:12px;color:#6b7280;margin:8px 0 0}
+.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.roadmap div{background:#f8fafc;border:1px solid #eef2f7;border-radius:12px;padding:12px;font-size:12px;color:#4b5563}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#6b7280;margin-bottom:14px}
+@media(max-width:720px){.mod-hero{padding:26px 20px}.roadmap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/enterprise"><span class="dot"></span>aiflee<em>.top</em></a>
+  <nav class="nav-links"><a href="/enterprise">企业门户</a><a href="/">AI 人力资源</a><a href="/module?m=finance">财务</a><a href="/module?m=sales">销售</a></nav>
+  <div class="nav-right"><span class="pill">演示数据</span><a class="quiet" href="/api/logout">退出</a></div>
+</header>
+<main class="wrap">
+  <a class="back" href="/enterprise">← 返回企业门户</a>
+  <section class="mod-hero" id="mod-hero">
+    <div class="eyebrow" id="mod-en">MODULE</div>
+    <h1 id="mod-name">加载中…</h1>
+    <p id="mod-tagline"></p>
+    <div class="mod-metrics" id="mod-metrics"></div>
+  </section>
+  <section id="mod-detail"></section>
+  <footer class="foot"><span>aiflee.top · 企业工作台</span><span>模拟数据 · 只读 · 不指向真实个人</span></footer>
+</main>
+<script src="/module.js"></script>
+</body>
+</html>

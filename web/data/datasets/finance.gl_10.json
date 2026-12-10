@@ -1,0 +1,96 @@
+{
+  "dataset": "finance.gl_10",
+  "objectType": "GL-10",
+  "ownerDomain": "finance",
+  "systemOfRecord": "platform",
+  "grain": "derived row per report line",
+  "primaryKey": [
+    "id"
+  ],
+  "schemaVersion": "1.0.0",
+  "access": {
+    "roles": [
+      "finance",
+      "admin",
+      "auditor"
+    ]
+  },
+  "sla": {
+    "freshnessMinutes": 60,
+    "qualityRules": []
+  },
+  "source": {
+    "system": "platform",
+    "tables": [
+      "m_gl_10"
+    ],
+    "mode": "api"
+  },
+  "fields": [
+    {
+      "name": "id",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "account_code",
+      "type": "integer",
+      "nullable": true,
+      "pii": "none"
+    },
+    {
+      "name": "period",
+      "type": "date",
+      "nullable": true,
+      "pii": "none"
+    },
+    {
+      "name": "opening",
+      "type": "string",
+      "nullable": true,
+      "pii": "none"
+    },
+    {
+      "name": "period_debit",
+      "type": "date",
+      "nullable": true,
+      "pii": "none"
+    },
+    {
+      "name": "period_credit",
+      "type": "date",
+      "nullable": true,
+      "pii": "none"
+    },
+    {
+      "name": "closing",
+      "type": "string",
+      "nullable": true,
+      "pii": "none"
+    }
+  ],
+  "quality": [],
+  "lineage": {
+    "upstream": [],
+    "downstream": []
+  },
+  "storage": {
+    "tier": "warm",
+    "retentionDays": 7300,
+    "retentionYears": 20,
+    "partitionBy": [
+      "id"
+    ],
+    "format": "parquet",
+    "engine": [
+      "trino"
+    ],
+    "objectLock": false,
+    "rebuildable": true,
+    "disposal": "never",
+    "legalHold": true,
+    "archiveMedia": "object",
+    "restoreSla": "4h"
+  }
+}

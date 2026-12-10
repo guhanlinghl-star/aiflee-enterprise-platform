@@ -1,0 +1,107 @@
+{
+  "dataset": "project.project",
+  "objectType": "Project",
+  "ownerDomain": "project",
+  "systemOfRecord": "project",
+  "grain": "one row per project",
+  "primaryKey": [
+    "project_code"
+  ],
+  "schemaVersion": "1.0.0",
+  "source": {
+    "system": "PMO",
+    "tables": [
+      "PRJ01_dim_project"
+    ],
+    "mode": "batch"
+  },
+  "fields": [
+    {
+      "name": "project_code",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "project_name",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "lifecycle_status",
+      "type": "string",
+      "nullable": false,
+      "pii": "none"
+    },
+    {
+      "name": "budget_total_amount",
+      "type": "number",
+      "nullable": true,
+      "pii": "none"
+    },
+    {
+      "name": "planned_start_date",
+      "type": "date",
+      "nullable": true,
+      "pii": "none"
+    },
+    {
+      "name": "planned_end_date",
+      "type": "date",
+      "nullable": true,
+      "pii": "none"
+    }
+  ],
+  "quality": [
+    {
+      "rule": "unique",
+      "fields": [
+        "project_code"
+      ]
+    },
+    {
+      "rule": "not_null",
+      "fields": [
+        "project_code",
+        "project_name"
+      ]
+    }
+  ],
+  "sla": {
+    "freshnessMinutes": 1440
+  },
+  "access": {
+    "roles": [
+      "employee",
+      "manager"
+    ]
+  },
+  "lineage": {
+    "upstream": [
+      "PRJ01"
+    ],
+    "downstream": [
+      "dwd_project"
+    ]
+  },
+  "storage": {
+    "tier": "warm",
+    "retentionDays": 2555,
+    "partitionBy": [
+      "year"
+    ],
+    "format": "iceberg",
+    "engine": [
+      "starrocks",
+      "spark"
+    ],
+    "objectLock": false,
+    "rebuildable": true,
+    "retentionYears": 20,
+    "disposal": "never",
+    "legalHold": true,
+    "archiveMedia": "object-standard",
+    "restoreSla": "分钟级"
+  }
+}

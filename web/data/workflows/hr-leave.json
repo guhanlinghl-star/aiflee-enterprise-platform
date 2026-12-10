@@ -1,0 +1,130 @@
+{
+  "workflowKey": "hr.leave.approval",
+  "version": "1.0.0",
+  "status": "published",
+  "title": "请假审批",
+  "description": "员工请假；3 天以上加 HRBP 审批；驳回直接结束",
+  "form": {
+    "key": "hr.leave.request",
+    "fields": [
+      {
+        "name": "leave_type",
+        "label": "类型",
+        "type": "select",
+        "options": [
+          "annual",
+          "sick",
+          "personal"
+        ],
+        "required": true
+      },
+      {
+        "name": "start_date",
+        "label": "开始",
+        "type": "date",
+        "required": true
+      },
+      {
+        "name": "end_date",
+        "label": "结束",
+        "type": "date",
+        "required": true
+      },
+      {
+        "name": "days",
+        "label": "天数",
+        "type": "number",
+        "required": true
+      },
+      {
+        "name": "reason",
+        "label": "原因",
+        "type": "text",
+        "required": false
+      }
+    ]
+  },
+  "actors": {
+    "manager": "E002",
+    "hrbp": "E003"
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "name": "发起请假"
+    },
+    {
+      "id": "manager",
+      "type": "approval",
+      "name": "直属经理审批",
+      "assignee": {
+        "type": "manager"
+      },
+      "timeoutSec": 172800
+    },
+    {
+      "id": "over3",
+      "type": "condition",
+      "name": "是否超过 3 天"
+    },
+    {
+      "id": "hrbp",
+      "type": "approval",
+      "name": "HRBP 审批",
+      "assignee": {
+        "type": "hrbp"
+      },
+      "timeoutSec": 172800
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "name": "结束"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "start",
+      "to": "manager"
+    },
+    {
+      "id": "e2",
+      "from": "manager",
+      "to": "end",
+      "condition": "reject"
+    },
+    {
+      "id": "e3",
+      "from": "manager",
+      "to": "over3",
+      "condition": "approve"
+    },
+    {
+      "id": "e4",
+      "from": "over3",
+      "to": "hrbp",
+      "condition": "days > 3"
+    },
+    {
+      "id": "e5",
+      "from": "over3",
+      "to": "end",
+      "condition": "days <= 3"
+    },
+    {
+      "id": "e6",
+      "from": "hrbp",
+      "to": "end",
+      "condition": "approve"
+    },
+    {
+      "id": "e7",
+      "from": "hrbp",
+      "to": "end",
+      "condition": "reject"
+    }
+  ],
+  "objectType": "LeaveRequest"
+}

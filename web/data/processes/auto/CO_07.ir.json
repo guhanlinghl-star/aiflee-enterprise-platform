@@ -1,0 +1,80 @@
+{
+ "id": "AUTO_CO_07",
+ "name": "标准成本",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "CO-07",
+   "name": "标准成本",
+   "layer": "business",
+   "states": [
+    "active",
+    "revised"
+   ],
+   "fields": [
+    "item",
+    "version",
+    "material",
+    "labor",
+    "overhead"
+   ],
+   "transitions": [
+    {
+     "from": "active",
+     "to": "revised"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "CO-07",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建标准成本",
+   "consumes": [
+    "item",
+    "version",
+    "material"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "CO-07",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "标准成本状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "标准成本 状态必须在目录声明内：active/revised",
+   "check": "status IN ('active','revised')"
+  }
+ ]
+}

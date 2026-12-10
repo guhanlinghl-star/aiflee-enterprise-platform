@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>流程与审批 · aiflee.top</title>
+<link rel="stylesheet" href="/enterprise.css">
+<style>
+.back{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#6b7280;margin-bottom:14px}
+.wf-hero{background:linear-gradient(135deg,#0b1424,#14233d);color:#fff;border-radius:28px;padding:36px 40px;position:relative;overflow:hidden}
+.wf-hero:after{content:"";position:absolute;right:-80px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(10,132,255,.3),transparent 65%)}
+.wf-hero h1{font-size:clamp(30px,4vw,50px);letter-spacing:-.04em;margin:10px 0 8px}
+.wf-hero p{color:#c7d2e3;max-width:760px;margin:0}
+.wf-hero .mod-metrics{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.mod-metrics div{min-width:120px;padding:10px 12px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.05)}
+.mod-metrics b{display:block;font-size:22px}.mod-metrics span{font-size:11px;color:#93a4bd}
+.wf-grid{display:grid;grid-template-columns:380px 1fr;gap:16px;margin-top:18px}
+.card2{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}
+.card2 h2{font-size:15px;margin:0 0 12px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.field label{font-size:12px;color:#6b7280}
+.field input,.field select,.field textarea{border:1px solid #dfe3e9;border-radius:10px;padding:9px 10px;font:13px/1.4 inherit;background:#fff;color:#0b1424}
+.btn{border:0;border-radius:10px;padding:9px 14px;font:600 12px/1 inherit;cursor:pointer;background:#0a84ff;color:#fff}
+.btn.ghost{background:#f1f5f9;color:#0b1424}.btn.bad{background:#ff375f}.btn.ok{background:#30d158;color:#052e16}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.inst{border:1px solid #e5e7eb;border-radius:14px;padding:14px;margin-bottom:10px}
+.inst-head{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.inst h3{font-size:14px;margin:0}
+.badge{font-size:11px;padding:3px 8px;border-radius:999px;background:#eef2ff;color:#4f46e5}
+.badge.pending{background:#fff7e0;color:#a16207}.badge.completed{background:#e8f8ef;color:#0f7a45}.badge.rejected{background:#ffe9ee;color:#b4234a}
+.meta{font-size:12px;color:#6b7280;margin:6px 0}
+.hist{font-size:11px;color:#6b7280;border-top:1px dashed #e5e7eb;padding-top:8px;margin-top:8px}
+.hist div{padding:2px 0}
+.flow{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.flow span{font-size:11px;padding:5px 8px;border-radius:8px;background:#f8fafc;border:1px solid #e5e7eb;color:#4b5563}
+.flow span.on{background:#e8f1ff;border-color:#bfdbfe;color:#0a5bd3;font-weight:600}
+.empty{color:#9ca3af;font-size:12px;padding:12px 0}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(10px);opacity:0;background:#0b1424;color:#fff;padding:10px 16px;border-radius:10px;font-size:12px;transition:.2s;z-index:99}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:900px){.wf-grid{grid-template-columns:1fr}.wf-hero{padding:26px 20px}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/enterprise"><span class="dot"></span>aiflee<em>.top</em></a>
+  <nav class="nav-links"><a href="/enterprise">企业门户</a><a href="/">AI 人力资源</a><a href="/module?m=finance">财务</a><a href="/workflow" class="on">流程与审批</a></nav>
+  <div class="nav-right"><span class="pill">演示数据</span><a class="quiet" href="/api/logout">退出</a></div>
+</header>
+<main class="wrap">
+  <a class="back" href="/enterprise">← 返回企业门户</a>
+  <section class="wf-hero">
+    <div class="eyebrow">流程与审批</div>
+    <h1>把流程画出来，<br>就能发起和审批。</h1>
+    <p>同一引擎已跑通请假审批与采购申请：表单由流程定义动态渲染；5 万以上采购自动加财务审批。生产将接 Flowable + Keycloak。</p>
+    <div class="mod-metrics">
+      <div><b id="wf-defs">—</b><span>已发布流程</span></div>
+      <div><b id="wf-pending">—</b><span>待审批</span></div>
+      <div><b id="wf-done">—</b><span>已完成</span></div>
+    </div>
+  </section>
+
+  <div class="wf-grid">
+    <section class="card2">
+      <h2>发起流程</h2>
+      <div class="field"><label>当前操作人（演示）</label>
+        <select id="actor">
+          <option value="E004">E004 赵磊 · 员工</option>
+          <option value="E002">E002 李强 · 经理</option>
+          <option value="E010">E010 孙磊 · 财务</option>
+          <option value="E003">E003 张敏 · HRBP</option>
+        </select>
+      </div>
+      <div class="field"><label>流程</label><select id="workflow-select"></select></div>
+      <form id="start-form">
+        <div id="form-fields"></div>
+        <button class="btn" type="submit" id="start-btn">发起</button>
+      </form>
+      <div class="flow" id="flow-preview"></div>
+    </section>
+
+    <section class="card2">
+      <div class="inst-head"><h2 style="margin:0">流程实例</h2><button class="btn ghost" id="refresh">刷新</button></div>
+      <div id="instances" class="empty">加载中…</div>
+    </section>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+<script src="/workflow.js"></script>
+</body>
+</html>

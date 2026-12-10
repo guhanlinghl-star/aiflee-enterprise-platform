@@ -1,0 +1,113 @@
+{
+ "asOf": "2026-10-31",
+ "companyAttrition": 14.6,
+ "rdAttrition": 21.3,
+ "algAttrition": 16,
+ "deptAttrition": {
+  "RD": 21.3,
+  "ALG": 16,
+  "PRD": 10.8,
+  "BIZ": 10.5,
+  "OPS": 7.6,
+  "CHN": 11.5
+ },
+ "coreShare": 70.9,
+ "rdExitCount": 285,
+ "coreExitCount": 202,
+ "reqDays": {
+  "algo": 62,
+  "backend": 41,
+  "frontend": 47,
+  "biz": 35,
+  "all": 52
+ },
+ "openHeads": 57,
+ "openPositions": 7,
+ "costYi": 6.81,
+ "costPerHeadWan": 22.7,
+ "revenueYi": 55.84,
+ "revenuePerHeadWan": 186,
+ "channelRevenuePerHeadWan": 152,
+ "channelYoY": -2.3,
+ "bizYoY": 9.2,
+ "headcount": 3000,
+ "managers": 214,
+ "spanMedian": 6.4,
+ "projects": [
+  {
+   "code": "PRJ-SX-01",
+   "name": "星图推荐重构",
+   "demand": 64,
+   "ready": 38,
+   "gap": 26,
+   "deadline": "2026-Q1"
+  },
+  {
+   "code": "PRJ-KF-02",
+   "name": "智能客服 2.0",
+   "demand": 42,
+   "ready": 22,
+   "gap": 20,
+   "deadline": "2026-Q2"
+  },
+  {
+   "code": "PRJ-EM-03",
+   "name": "具身智能预研",
+   "demand": 18,
+   "ready": 6,
+   "gap": 12,
+   "deadline": "2026-Q3"
+  },
+  {
+   "code": "PRJ-DP-04",
+   "name": "数据中台升级",
+   "demand": 36,
+   "ready": 30,
+   "gap": 6,
+   "deadline": "2026-Q1"
+  },
+  {
+   "code": "PRJ-OV-05",
+   "name": "海外渠道拓展",
+   "demand": 52,
+   "ready": 12,
+   "gap": 40,
+   "deadline": "2026-Q2"
+  }
+ ],
+ "projectGap": 104,
+ "costByDept": [
+  {
+   "dept": "RD",
+   "cost": 2.68
+  },
+  {
+   "dept": "ALG",
+   "cost": 0.48
+  },
+  {
+   "dept": "PRD",
+   "cost": 0.42
+  },
+  {
+   "dept": "BIZ",
+   "cost": 1.45
+  },
+  {
+   "dept": "OPS",
+   "cost": 1.32
+  },
+  {
+   "dept": "CHN",
+   "cost": 0.45
+  }
+ ],
+ "sources": [
+  "PPL01 dim_employee",
+  "PPL11 fact_reporting_line",
+  "ORG05 fact_headcount_budget",
+  "PTL01 fact_hc_requisition",
+  "PRJ08 fact_project_staffing",
+  "STR06 fact_strategy_initiative"
+ ]
+}

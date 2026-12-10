@@ -1,0 +1,102 @@
+{
+ "id": "AUTO_AP_02",
+ "name": "采购发票",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "AP-02",
+   "name": "采购发票",
+   "layer": "business",
+   "states": [
+    "draft",
+    "matched",
+    "approved",
+    "posted"
+   ],
+   "fields": [
+    "invoice_no",
+    "supplier",
+    "amount",
+    "tax",
+    "po_id"
+   ],
+   "transitions": [
+    {
+     "from": "draft",
+     "to": "matched"
+    },
+    {
+     "from": "draft",
+     "to": "approved"
+    },
+    {
+     "from": "draft",
+     "to": "posted"
+    },
+    {
+     "from": "matched",
+     "to": "approved"
+    },
+    {
+     "from": "matched",
+     "to": "posted"
+    },
+    {
+     "from": "approved",
+     "to": "posted"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "AP-02",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建采购发票",
+   "consumes": [
+    "invoice_no",
+    "supplier",
+    "amount"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "AP-02",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "采购发票状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "采购发票 状态必须在目录声明内：draft/matched/approved/posted",
+   "check": "status IN ('draft','matched','approved','posted')"
+  }
+ ]
+}

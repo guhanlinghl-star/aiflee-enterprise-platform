@@ -1,0 +1,102 @@
+{
+ "id": "AUTO_IC_02",
+ "name": "审批任务",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "platform"
+ ],
+ "objects": [
+  {
+   "id": "IC-02",
+   "name": "审批任务",
+   "layer": "business",
+   "states": [
+    "pending",
+    "done",
+    "delegated",
+    "escalated"
+   ],
+   "fields": [
+    "task_id",
+    "instance_id",
+    "assignee",
+    "action",
+    "at"
+   ],
+   "transitions": [
+    {
+     "from": "pending",
+     "to": "done"
+    },
+    {
+     "from": "pending",
+     "to": "delegated"
+    },
+    {
+     "from": "pending",
+     "to": "escalated"
+    },
+    {
+     "from": "done",
+     "to": "delegated"
+    },
+    {
+     "from": "done",
+     "to": "escalated"
+    },
+    {
+     "from": "delegated",
+     "to": "escalated"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "IC-02",
+   "verb": "create",
+   "actor": "platform",
+   "title": "新建审批任务",
+   "consumes": [
+    "task_id",
+    "instance_id",
+    "assignee"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "IC-02",
+   "verb": "transition",
+   "actor": "platform",
+   "title": "审批任务状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "审批任务 状态必须在目录声明内：pending/done/delegated/escalated",
+   "check": "status IN ('pending','done','delegated','escalated')"
+  }
+ ]
+}

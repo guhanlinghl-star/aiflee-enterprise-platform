@@ -1,0 +1,88 @@
+{
+ "id": "AUTO_AP_06",
+ "name": "三单匹配",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "AP-06",
+   "name": "三单匹配",
+   "layer": "business",
+   "states": [
+    "pending",
+    "matched",
+    "exception"
+   ],
+   "fields": [
+    "po_id",
+    "gr_id",
+    "invoice_id",
+    "diff_amount"
+   ],
+   "transitions": [
+    {
+     "from": "pending",
+     "to": "matched"
+    },
+    {
+     "from": "pending",
+     "to": "exception"
+    },
+    {
+     "from": "matched",
+     "to": "exception"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "AP-06",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建三单匹配",
+   "consumes": [
+    "po_id",
+    "gr_id",
+    "invoice_id"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "AP-06",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "三单匹配状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "三单匹配 状态必须在目录声明内：pending/matched/exception",
+   "check": "status IN ('pending','matched','exception')"
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "id": "AUTO_HR_13",
+ "name": "绩效评审",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "hr"
+ ],
+ "objects": [
+  {
+   "id": "HR-13",
+   "name": "绩效评审",
+   "layer": "business",
+   "states": [
+    "self",
+    "manager",
+    "calibration"
+   ],
+   "fields": [
+    "goal_id",
+    "stage",
+    "score",
+    "reviewer"
+   ],
+   "transitions": [
+    {
+     "from": "self",
+     "to": "manager"
+    },
+    {
+     "from": "self",
+     "to": "calibration"
+    },
+    {
+     "from": "manager",
+     "to": "calibration"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "HR-13",
+   "verb": "create",
+   "actor": "hr",
+   "title": "新建绩效评审",
+   "consumes": [
+    "goal_id",
+    "stage",
+    "score"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "HR-13",
+   "verb": "transition",
+   "actor": "hr",
+   "title": "绩效评审状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "绩效评审 状态必须在目录声明内：self/manager/calibration",
+   "check": "status IN ('self','manager','calibration')"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "id": "AUTO_FA_03",
+ "name": "折旧",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "FA-03",
+   "name": "折旧",
+   "layer": "business",
+   "states": [
+    "calculated",
+    "posted"
+   ],
+   "fields": [
+    "asset_id",
+    "period",
+    "amount",
+    "book_after"
+   ],
+   "transitions": [
+    {
+     "from": "calculated",
+     "to": "posted"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "FA-03",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建折旧",
+   "consumes": [
+    "asset_id",
+    "period",
+    "amount"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "FA-03",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "折旧状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "折旧 状态必须在目录声明内：calculated/posted",
+   "check": "status IN ('calculated','posted')"
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "source": "demo identity (生产替换为 Keycloak + PPL01/PPL09/ORG02)",
+  "employees": {
+    "E001": {
+      "name": "王芳",
+      "org": "OU001",
+      "roles": [
+        "hr"
+      ],
+      "manager": null
+    },
+    "E002": {
+      "name": "李强",
+      "org": "OU002",
+      "roles": [
+        "manager"
+      ],
+      "manager": null
+    },
+    "E003": {
+      "name": "张敏",
+      "org": "OU003",
+      "roles": [
+        "hrbp",
+        "manager"
+      ],
+      "manager": null
+    },
+    "E004": {
+      "name": "赵磊",
+      "org": "OU001",
+      "roles": [
+        "employee"
+      ],
+      "manager": "E002"
+    },
+    "E005": {
+      "name": "陈静",
+      "org": "OU001",
+      "roles": [
+        "employee"
+      ],
+      "manager": "E002"
+    },
+    "E006": {
+      "name": "刘洋",
+      "org": "OU001",
+      "roles": [
+        "employee"
+      ],
+      "manager": "E002"
+    },
+    "E007": {
+      "name": "周婷",
+      "org": "OU003",
+      "roles": [
+        "employee"
+      ],
+      "manager": "E003"
+    },
+    "E008": {
+      "name": "吴昊",
+      "org": "OU003",
+      "roles": [
+        "employee"
+      ],
+      "manager": "E003"
+    },
+    "E009": {
+      "name": "郑欣",
+      "org": "OU003",
+      "roles": [
+        "employee"
+      ],
+      "manager": "E003"
+    },
+    "E010": {
+      "name": "孙磊",
+      "org": "OU001",
+      "roles": [
+        "finance"
+      ],
+      "manager": "E002"
+    }
+  },
+  "roles": {
+    "employee": [
+      "workflow.start"
+    ],
+    "manager": [
+      "workflow.start",
+      "workflow.approve"
+    ],
+    "hrbp": [
+      "workflow.approve"
+    ],
+    "hr": [
+      "workflow.start",
+      "workflow.approve",
+      "admin"
+    ],
+    "finance": [
+      "workflow.start",
+      "workflow.approve"
+    ]
+  }
+}

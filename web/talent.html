@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人才与组织洞察 · aiflee.top</title><link rel="stylesheet" href="/enterprise.css">
+<style>
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.panel h2{font-size:13px;margin:0 0 10px;color:#5b6472;letter-spacing:.06em;text-transform:uppercase}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:6px 8px;border-bottom:1px solid #f1f3f6;text-align:left}
+th{color:#6b7280;background:#fafbfc}
+.bar{height:8px;background:#eef2f7;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:#0a84ff}
+.tags span{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#eef2f7;color:#5b6472;margin:2px}
+.big{font-size:24px;font-weight:700;letter-spacing:-.02em}
+</style></head><body>
+<header class="nav"><a class="brand" href="/enterprise"><span class="dot"></span>aiflee<em>.top</em></a>
+<nav class="nav-links"><a href="/company">示例公司</a><a href="/strategy">战略沙盘</a><a href="/talent" class="on">人才洞察</a><a href="/ai-governance">AI 治理</a></nav>
+<div class="nav-right"><span class="pill">技能 57 · 画像 11,500</span></div></header>
+<main class="wrap">
+<section class="hero" style="padding:24px 26px"><div class="eyebrow">人才 · 组织 · 心理测量</div>
+<h1 style="font-size:clamp(22px,2.6vw,32px);margin:8px 0">把"人"变成可查询的画像。</h1>
+<p style="max-width:70ch">技能供给、项目经验、MBTI/血型/星座、管理者跨度、团队风险——全部聚合，不指向个人隐私判定。</p></section>
+<div class="grid3" id="top"></div>
+<div class="grid3">
+  <section class="panel"><h2>稀缺技能（持有者最少）</h2><table><thead><tr><th>技能</th><th>类</th><th>持有</th><th>均级</th></tr></thead><tbody id="skills"></tbody></table></section>
+  <section class="panel"><h2>团队画像（最大 8 个）</h2><table><thead><tr><th>团队</th><th>规模</th><th>多样性</th><th>风险</th></tr></thead><tbody id="teams"></tbody></table></section>
+  <section class="panel"><h2>管理者（跨度最大）</h2><table><thead><tr><th>管理者</th><th>跨度</th><th>团队</th><th>流失</th></tr></thead><tbody id="mgrs"></tbody></table></section>
+</div>
+<div class="grid3">
+  <section class="panel"><h2>MBTI 分布</h2><div id="mbti"></div></section>
+  <section class="panel"><h2>血型 / 星座 / DISC</h2><div id="misc"></div></section>
+  <section class="panel"><h2>工时估算准确度</h2><table><thead><tr><th>任务</th><th>样本</th><th>MAPE</th></tr></thead><tbody id="est"></tbody></table></section>
+</div>
+</main><script src="/talent.js"></script></body></html>

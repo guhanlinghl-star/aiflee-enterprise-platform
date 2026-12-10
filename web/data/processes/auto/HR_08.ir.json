@@ -1,0 +1,101 @@
+{
+ "id": "AUTO_HR_08",
+ "name": "离职",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "hr"
+ ],
+ "objects": [
+  {
+   "id": "HR-08",
+   "name": "离职",
+   "layer": "business",
+   "states": [
+    "requested",
+    "approved",
+    "handover",
+    "done"
+   ],
+   "fields": [
+    "case_id",
+    "employee_id",
+    "last_day",
+    "handover"
+   ],
+   "transitions": [
+    {
+     "from": "requested",
+     "to": "approved"
+    },
+    {
+     "from": "requested",
+     "to": "handover"
+    },
+    {
+     "from": "requested",
+     "to": "done"
+    },
+    {
+     "from": "approved",
+     "to": "handover"
+    },
+    {
+     "from": "approved",
+     "to": "done"
+    },
+    {
+     "from": "handover",
+     "to": "done"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "HR-08",
+   "verb": "create",
+   "actor": "hr",
+   "title": "新建离职",
+   "consumes": [
+    "case_id",
+    "employee_id",
+    "last_day"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "HR-08",
+   "verb": "transition",
+   "actor": "hr",
+   "title": "离职状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "离职 状态必须在目录声明内：requested/approved/handover/done",
+   "check": "status IN ('requested','approved','handover','done')"
+  }
+ ]
+}

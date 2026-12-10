@@ -1,0 +1,80 @@
+{
+ "id": "AUTO_KB_10",
+ "name": "动作",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "platform"
+ ],
+ "objects": [
+  {
+   "id": "KB-10",
+   "name": "动作",
+   "layer": "business",
+   "states": [
+    "succeeded",
+    "failed"
+   ],
+   "fields": [
+    "action",
+    "object_type",
+    "object_id",
+    "actor",
+    "state"
+   ],
+   "transitions": [
+    {
+     "from": "succeeded",
+     "to": "failed"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "KB-10",
+   "verb": "create",
+   "actor": "platform",
+   "title": "新建动作",
+   "consumes": [
+    "action",
+    "object_type",
+    "object_id"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "KB-10",
+   "verb": "transition",
+   "actor": "platform",
+   "title": "动作状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "动作 状态必须在目录声明内：succeeded/failed",
+   "check": "status IN ('succeeded','failed')"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "id": "AUTO_SC_21",
+ "name": "MRP运算",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "supply"
+ ],
+ "objects": [
+  {
+   "id": "SC-21",
+   "name": "MRP运算",
+   "layer": "business",
+   "states": [
+    "planned",
+    "released"
+   ],
+   "fields": [
+    "run_id",
+    "period",
+    "demands_json",
+    "supplies_json"
+   ],
+   "transitions": [
+    {
+     "from": "planned",
+     "to": "released"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "SC-21",
+   "verb": "create",
+   "actor": "supply",
+   "title": "新建MRP运算",
+   "consumes": [
+    "run_id",
+    "period",
+    "demands_json"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "SC-21",
+   "verb": "transition",
+   "actor": "supply",
+   "title": "MRP运算状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "MRP运算 状态必须在目录声明内：planned/released",
+   "check": "status IN ('planned','released')"
+  }
+ ]
+}

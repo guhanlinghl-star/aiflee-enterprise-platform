@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%230071e3'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AIFLEE · 登录</title>
+<meta name="robots" content="noindex">
+<style>
+:root{
+  --bg:#fbfbfd; --ink:#1d1d1f; --ink2:#424245; --sub:#6e6e73; --faint:#86868b;
+  --line:#d2d2d7; --accent:#0071e3; --accent-ink:#0066cc; --bad:#d70015;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(70% 50% at 50% 0%,rgba(0,113,227,.10),rgba(251,251,253,0) 70%),
+    radial-gradient(50% 40% at 85% 100%,rgba(111,75,255,.07),rgba(251,251,253,0) 70%),
+    var(--bg);
+  display:grid;place-items:center;padding:32px 22px;min-height:100vh;
+}
+.card{width:100%;max-width:400px}
+.brand{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600;letter-spacing:-.01em;margin-bottom:40px;text-decoration:none;color:inherit}
+.brand i{width:8px;height:8px;border-radius:50%;background:#1d1d1f}
+.brand span{color:var(--faint);font-weight:500}
+h1{font-size:34px;line-height:1.12;letter-spacing:-.028em;font-weight:600;margin:0 0 12px}
+.sub{font-size:15px;line-height:1.5;color:var(--sub);margin:0 0 34px}
+form{margin:0}
+label{display:block;font-size:12.5px;color:var(--sub);margin:0 0 8px;letter-spacing:.01em}
+input{
+  width:100%;height:50px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.9);
+  padding:0 16px;font-size:17px;letter-spacing:.06em;color:var(--ink);outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+input:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(0,113,227,.12)}
+button{
+  width:100%;height:50px;margin-top:16px;border:0;border-radius:14px;background:var(--accent);color:#fff;
+  font-size:16px;font-weight:500;cursor:pointer;transition:background .2s,transform .1s;
+}
+button:hover{background:#0077ed}
+button:active{transform:scale(.99)}
+.err{display:none;margin-top:14px;font-size:13.5px;color:var(--bad)}
+.err.on{display:block}
+.foot{margin-top:40px;font-size:12px;line-height:1.6;color:var(--faint)}
+.foot b{color:var(--sub);font-weight:500}
+@media (max-width:420px){h1{font-size:29px}.brand{margin-bottom:32px}}
+</style>
+</head>
+<body>
+<main class="card">
+  <a class="brand" href="/"><i></i><b>aiflee</b><span>.top</span></a>
+  <h1>人力资源<br>AI 工作台</h1>
+  <p class="sub">用证据回答问题。输入工作台口令进入。</p>
+  <form method="POST" action="/api/login">
+    <label for="p">工作台口令</label>
+    <input id="p" name="password" type="password" autocomplete="current-password" autofocus required>
+    <button type="submit">进入工作台</button>
+    <div class="err" id="err">口令不正确，请重试。</div>
+  </form>
+  <div class="foot">工作台口令由站点维护者设置，忘记请向维护者索取。<br>演示环境 · 数据为模拟数据，不代表真实企业。</div>
+</main>
+<script>
+const errBox = document.getElementById('err');
+if (location.search.includes('e=1')) errBox.classList.add('on');
+if (location.search.includes('e=2')) { errBox.textContent = '尝试次数过多，请 5 分钟后再试。'; errBox.classList.add('on'); }
+</script>
+</body>
+</html>

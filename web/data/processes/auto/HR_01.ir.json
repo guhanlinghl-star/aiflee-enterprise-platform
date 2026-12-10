@@ -1,0 +1,79 @@
+{
+ "id": "AUTO_HR_01",
+ "name": "组织",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "hr"
+ ],
+ "objects": [
+  {
+   "id": "HR-01",
+   "name": "组织",
+   "layer": "business",
+   "states": [
+    "active",
+    "archived"
+   ],
+   "fields": [
+    "org_id",
+    "name",
+    "parent_id",
+    "type"
+   ],
+   "transitions": [
+    {
+     "from": "active",
+     "to": "archived"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "HR-01",
+   "verb": "create",
+   "actor": "hr",
+   "title": "新建组织",
+   "consumes": [
+    "org_id",
+    "name",
+    "parent_id"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "HR-01",
+   "verb": "transition",
+   "actor": "hr",
+   "title": "组织状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "组织 状态必须在目录声明内：active/archived",
+   "check": "status IN ('active','archived')"
+  }
+ ]
+}

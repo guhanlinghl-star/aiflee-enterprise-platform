@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%230071e3'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>某互联网科技公司 · 组织与人才数据洞察报告</title>
+<meta name="description" content="基于 3,000 人模拟组织的成长性、技能图谱、AI 技能盘点、技能迁移与岗位画像洞察报告。">
+<style>
+:root{
+  --bg:#f2f5fa; --panel:#ffffff; --soft:#f7f9fc; --ink:#0f1b2d; --ink2:#33445c;
+  --muted:#64748b; --faint:#94a3b8; --line:#e2e8f0; --line2:#cbd5e1;
+  --brand:#2457e6; --brand-ink:#1d46c4; --brand-soft:#eaf0ff;
+  --green:#0f7a55; --green-soft:#e6f6ef;
+  --orange:#a85a08; --orange-soft:#fff3e2;
+  --red:#b83246; --red-soft:#fdecef;
+  --purple:#6a46c2; --purple-soft:#f0eafb;
+  --navy:#0a1424; --navy2:#111f35; --navy-line:#26374f;
+  --radius:18px; --shadow:0 1px 2px rgba(15,27,45,.04),0 18px 40px -28px rgba(15,27,45,.28);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.62;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:rgba(36,87,230,.16)}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+h1,h2,h3,h4,p{margin:0}
+table{border-collapse:collapse;width:100%}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ---------- layout ---------- */
+.app{display:grid;grid-template-columns:252px minmax(0,1fr);max-width:1500px;margin:0 auto;min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;overflow:auto;padding:24px 16px 28px;background:rgba(255,255,255,.78);border-right:1px solid var(--line);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);z-index:40}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px 18px;border-bottom:1px solid var(--line)}
+.brand .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#2457e6,#0ea5a4);display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;letter-spacing:-.04em;box-shadow:0 8px 18px -8px rgba(36,87,230,.8)}
+.brand b{display:block;font-size:14px;letter-spacing:-.01em;line-height:1.2}
+.brand small{display:block;color:var(--faint);font-size:10px;letter-spacing:.08em;margin-top:3px}
+.nav{margin-top:18px}
+.nav-top{display:flex;align-items:center;justify-content:space-between;padding:0 8px 10px}
+.nav-top span{font-size:10px;letter-spacing:.14em;color:var(--faint);font-weight:600}
+.nav-top button{border:0;background:none;color:var(--muted);font-size:10.5px;padding:2px 4px;border-radius:4px}
+.nav-top button:hover{color:var(--brand);background:var(--brand-soft)}
+.nav details{border-radius:10px;margin-bottom:2px}
+.nav summary{list-style:none;display:flex;align-items:center;gap:8px;padding:9px 9px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer;user-select:none}
+.nav summary::-webkit-details-marker{display:none}
+.nav summary:hover{background:var(--soft)}
+.nav summary .no{font-family:var(--mono);font-size:10px;color:var(--faint);width:18px;flex:0 0 auto}
+.nav summary .chev{margin-left:auto;color:var(--faint);font-size:10px;transition:transform .2s}
+.nav details[open] summary .chev{transform:rotate(90deg)}
+.nav details[open] summary{color:var(--ink)}
+.nav-links{padding:2px 0 6px 26px;display:grid;gap:1px}
+.nav-links a{display:block;text-decoration:none;color:var(--muted);font-size:11.5px;padding:5px 8px;border-radius:6px;border-left:2px solid transparent;line-height:1.35}
+.nav-links a:hover{color:var(--brand-ink);background:var(--brand-soft)}
+.nav-links a.on{color:var(--brand-ink);background:var(--brand-soft);border-left-color:var(--brand);font-weight:600}
+.side-foot{margin-top:18px;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--soft);font-size:10.5px;color:var(--muted);line-height:1.55}
+.side-foot b{display:block;color:var(--ink2);font-size:11px;margin-bottom:4px}
+.main{min-width:0;padding-bottom:40px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:var(--navy);color:#f5f8ff;padding:30px 44px 34px;border-radius:0 0 30px 30px}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(70% 90% at 20% 0%,#000,transparent 78%);pointer-events:none}
+.hero:after{content:"";position:absolute;width:520px;height:520px;right:-120px;top:-200px;background:radial-gradient(closest-side,rgba(14,165,164,.26),rgba(36,87,230,.14) 55%,transparent 75%);pointer-events:none}
+.hero-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brandline{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;color:#9fb0c8;font-weight:600}
+.brandline i{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.14)}
+.asof{font-size:11px;color:#8fa2bc;border:1px solid var(--navy-line);border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.04)}
+.hero-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.print-btn{font:inherit;font-size:10.5px;color:#dbe6f7;background:rgba(255,255,255,.07);border:1px solid var(--navy-line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.print-btn:hover{background:rgba(255,255,255,.15);color:#fff}
+.hero-main{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:36px;align-items:end;margin-top:26px}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;letter-spacing:.06em;color:#c7d5e8;background:rgba(255,255,255,.06);border:1px solid var(--navy-line);border-radius:999px;padding:5px 11px}
+.pill b{color:#fff;font-weight:600}
+.hero h1{font-size:clamp(34px,4.3vw,56px);line-height:1.08;letter-spacing:-.035em;font-weight:650;margin:18px 0 0;max-width:620px}
+.hero h1 em{font-style:normal;color:#9db6ff}
+.hero .lede{font-size:14px;color:#a9bad0;max-width:640px;margin-top:16px;line-height:1.7}
+.hero-side{display:grid;gap:1px;border:1px solid var(--navy-line);border-radius:14px;overflow:hidden;background:var(--navy-line)}
+.hero-note{background:rgba(255,255,255,.035);padding:11px 13px}
+.hero-note b{display:block;font-size:10px;color:#8fa2bc;font-weight:500;margin-bottom:2px}
+.hero-note span{font-size:11.5px;color:#dbe6f5}
+.kpis{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.kpi{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.11);border-radius:15px;padding:14px 15px 13px;backdrop-filter:blur(8px)}
+.kpi-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kpi-top>span:first-child{font-size:10.5px;color:#9fb0c8}
+.kpi-num{font-size:31px;line-height:1.15;font-weight:650;letter-spacing:-.03em;margin-top:7px;font-variant-numeric:tabular-nums}
+.kpi-num small{font-size:11px;font-weight:500;color:#9fb0c8;margin-left:4px;letter-spacing:0}
+.kpi-sub{font-size:10.5px;color:#8fa2bc;margin-top:4px;line-height:1.45}
+.kpi-bar{height:4px;background:rgba(255,255,255,.12);border-radius:9px;overflow:hidden;margin-top:10px}
+.kpi-bar i{display:block;height:100%;border-radius:9px;background:#7dd3fc}
+.tag{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2.5px 8px;font-size:10px;font-weight:600;line-height:1.5;white-space:nowrap;background:#eef2f8;color:#475569}
+.tag.blue{background:var(--brand-soft);color:var(--brand-ink)}
+.tag.green{background:var(--green-soft);color:var(--green)}
+.tag.orange{background:var(--orange-soft);color:var(--orange)}
+.tag.red{background:var(--red-soft);color:var(--red)}
+.tag.purple{background:var(--purple-soft);color:var(--purple)}
+.tag.dark{background:rgba(255,255,255,.08);color:#dbe6f5;border:1px solid rgba(255,255,255,.1)}
+.tag.green-dark{background:rgba(52,211,153,.14);color:#6ee7b7}
+.tag.purple-dark{background:rgba(167,139,250,.16);color:#c4b5fd}
+.tag.orange-dark{background:rgba(251,191,36,.14);color:#fcd34d}
+
+/* ---------- sections ---------- */
+.section{max-width:1240px;margin:0 auto;padding:42px 44px 0;scroll-margin-top:18px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:20px}
+.eyebrow{font-size:10.5px;letter-spacing:.14em;color:var(--brand-ink);font-weight:700;margin-bottom:7px}
+h2{font-size:clamp(24px,2.8vw,33px);line-height:1.2;letter-spacing:-.025em;font-weight:650}
+.sec-head p{font-size:12.5px;color:var(--muted);margin-top:8px;max-width:720px}
+.sec-side{text-align:right;flex:0 0 auto;font-size:10.5px;color:var(--faint);line-height:1.5}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.card+ .card{margin-top:0}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}
+.card-head h3{font-size:14px;font-weight:650;letter-spacing:-.01em}
+.card-head small{display:block;font-size:10.5px;color:var(--faint);margin-top:3px;font-weight:400}
+.card-head .right{font-size:10.5px;color:var(--faint);text-align:right;flex:0 0 auto}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mt14{margin-top:14px}.mt18{margin-top:18px}.mt24{margin-top:24px}
+.bar{height:7px;border-radius:99px;background:#edf1f7;overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px;background:var(--brand);transition:width .5s ease}
+.bar-row{display:grid;grid-template-columns:112px minmax(0,1fr) 70px;align-items:center;gap:10px;padding:5px 0;font-size:11.5px}
+.bar-row .nm{color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-row .vl{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;font-size:10.5px;white-space:nowrap;line-height:1.25}
+.bar-row .vl b{display:block;color:var(--ink2);font-weight:600;font-size:11px}
+.bar-row .vl small{display:block;font-size:9px;color:var(--faint)}
+.bar-row .vl b{color:var(--ink);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:10.5px;color:var(--muted);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.note{font-size:10.5px;color:var(--faint);line-height:1.6;margin-top:12px}
+.callout{border-radius:12px;padding:13px 15px;font-size:12px;line-height:1.65;background:var(--brand-soft);color:#26406f;border:1px solid #d7e2ff}
+.callout.warn{background:var(--orange-soft);color:#73420b;border-color:#f3dcb9}
+.callout.good{background:var(--green-soft);color:#135c43;border-color:#c9ead9}
+.callout b{font-weight:650}
+.mini-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mini{border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:var(--soft)}
+.mini small{display:block;font-size:10px;color:var(--faint)}
+.mini b{display:block;font-size:21px;letter-spacing:-.02em;margin-top:3px;font-variant-numeric:tabular-nums}
+.mini span{display:block;font-size:10px;color:var(--muted);margin-top:2px}
+
+/* ---------- growth ---------- */
+.class-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.class-card{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 15px 14px;border-top:4px solid var(--tone)}
+.class-card .top{display:flex;justify-content:space-between;align-items:center}
+.class-card .letter{font-family:var(--mono);font-size:10px;color:var(--faint)}
+.class-card .pct{font-size:32px;font-weight:650;letter-spacing:-.03em;margin-top:8px;font-variant-numeric:tabular-nums}
+.class-card .pct small{font-size:11px;color:var(--muted);font-weight:500;margin-left:4px}
+.class-card .def{font-size:10.5px;color:var(--muted);min-height:32px;line-height:1.5;margin-top:2px}
+.class-card .stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:11px;padding-top:10px;border-top:1px solid var(--line)}
+.class-card .stats div{font-size:10px;color:var(--faint)}
+.class-card .stats b{display:block;font-size:12px;color:var(--ink2);font-weight:600;font-variant-numeric:tabular-nums}
+.chart-wrap{overflow:hidden}
+.chart-wrap svg{display:block;width:100%;height:auto}
+.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.case{border:1px solid var(--line);border-radius:14px;padding:17px;background:#fff}
+.case .case-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.case h4{font-size:13px}
+.case .case-id{font-family:var(--mono);font-size:10px;color:var(--faint)}
+.case p{font-size:11.5px;color:var(--muted);line-height:1.65;margin-top:7px}
+.case .skills{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.skill-chip{font-size:10px;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:3px 7px;color:var(--ink2)}
+.skill-chip b{color:var(--brand-ink);font-weight:650}
+.insight-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+/* ---------- enriched blocks ---------- */
+.split-2{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:14px}
+.split-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.findings{display:grid;gap:8px}
+.finding{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff}
+.finding .fh{display:flex;align-items:baseline;gap:8px}
+.finding .fn{font-family:var(--mono);font-size:9px;color:var(--brand);letter-spacing:.06em;flex:0 0 auto}
+.finding b{font-size:12px;line-height:1.4}
+.finding p{font-size:10.6px;color:var(--muted);line-height:1.58;margin-top:3px}
+.finding .ev{font-size:9.2px;color:var(--faint);margin-top:4px}
+.decisionbox{border-left:3px solid var(--green);background:linear-gradient(90deg,var(--green-soft),#fff 62%);border-radius:0 12px 12px 0;padding:11px 13px}
+.decisionbox b{font-size:12px}
+.decisionbox p{font-size:10.6px;color:var(--muted);line-height:1.58;margin-top:3px}
+.decisionbox .trade{font-size:9.2px;color:var(--faint);margin-top:4px}
+.quad-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.quad{border:1px solid var(--line);border-radius:13px;padding:12px 13px;background:#fff}
+.quad .qh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.quad .qh b{font-size:12.5px}
+.quad .qn{font-family:var(--mono);font-size:24px;font-weight:650;line-height:1;letter-spacing:-.04em}
+.quad .qs{font-size:9.5px;color:var(--faint);margin-top:2px}
+.quad ul{margin:7px 0 0;padding-left:14px;font-size:10px;color:var(--muted);line-height:1.55}
+.quad li{margin:2px 0}
+.quad.deep{border-top:3px solid var(--purple)}
+.quad.broad{border-top:3px solid var(--green)}
+.quad.thin{border-top:3px solid var(--orange)}
+.quad.zero{border-top:3px solid var(--red);background:var(--red-soft)}
+.matrix{font-size:9.5px}
+.matrix th,.matrix td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.matrix th{font-size:8.8px;color:var(--faint);font-weight:500;letter-spacing:.04em}
+.matrix th:first-child,.matrix td:first-child{text-align:left}
+.matrix td.z{color:var(--red);background:#fff7f8}
+.matrix td.hi{font-weight:650}
+.matrix tr:last-child td{border-bottom:0}
+.combo{table-layout:fixed;font-size:9.2px}
+.combo th:nth-child(1){width:37%}
+.combo th:nth-child(2){width:11%}
+.combo th:nth-child(3){width:13%}
+.combo th:nth-child(4){width:10%}
+.combo th:nth-child(5){width:29%}
+.combo td{white-space:normal;line-height:1.45}
+.pipe{display:flex;align-items:stretch;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pipe div{flex:1;padding:9px 8px;text-align:center;background:#fff;border-right:1px solid var(--line)}
+.pipe div:last-child{border-right:0}
+.pipe b{display:block;font-family:var(--mono);font-size:14px}
+.pipe small{display:block;font-size:8.5px;color:var(--faint);margin-top:1px}
+.pipe .loss{background:var(--red-soft)}
+.timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tl{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff}
+.tl .when{font-family:var(--mono);font-size:9px;color:var(--brand);letter-spacing:.06em}
+.tl b{display:block;font-size:12.5px;margin-top:3px}
+.tl p{font-size:10.4px;color:var(--muted);line-height:1.55;margin-top:3px}
+
+.insight{border:1px solid var(--line);border-left:4px solid var(--tone);border-radius:14px;padding:18px 18px 16px;background:#fff}
+.insight .ih{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}
+.insight .ih .idx{font-family:var(--mono);font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.06em}
+.insight h3{font-size:15px;line-height:1.45;font-weight:650;letter-spacing:-.01em}
+.insight h3 .pct{color:var(--tone);font-variant-numeric:tabular-nums}
+.insight .sub{font-size:11px;color:var(--muted);margin-top:4px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}
+.facts .f{background:var(--soft);border-radius:9px;padding:10px 11px}
+.facts h4{font-size:9.5px;letter-spacing:.08em;color:var(--faint);font-weight:600;margin-bottom:4px}
+.facts p{font-size:10.8px;color:var(--ink2);line-height:1.6}
+.facts .f.wide{grid-column:1/-1}
+
+/* ---------- skill ---------- */
+.stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{border:1px solid var(--line);background:#fff;border-radius:13px;padding:13px 14px}
+.stat small{display:block;font-size:10px;color:var(--faint)}
+.stat b{display:block;font-size:23px;letter-spacing:-.02em;margin-top:3px;font-variant-numeric:tabular-nums}
+.stat b span{display:inline}
+.cmp-label{font-size:10.5px;color:var(--muted);margin-bottom:4px}
+.cmp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cmp-val{display:flex;justify-content:space-between;gap:4px;font-size:9px;color:var(--faint);margin-top:2px;white-space:nowrap}
+.cmp-val b{font-weight:600;color:var(--ink2)}
+.stat span{display:block;font-size:10px;color:var(--muted);margin-top:2px}
+.stack{display:flex;height:14px;border-radius:99px;overflow:hidden;background:#edf1f7}
+.stack i{display:block;height:100%}
+.funnel-wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px;align-items:center}
+.funnel{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 0 4px}
+.fstage{height:48px;display:flex;align-items:center;justify-content:center;gap:9px;color:#fff;font-size:11.5px;clip-path:polygon(2% 0,98% 0,94% 100%,6% 100%);white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.fstage b{font-size:16px;font-weight:650;font-variant-numeric:tabular-nums}
+.fstage small{opacity:.8;font-size:10px}
+.funnel-notes{display:grid;gap:9px}
+.fn{display:grid;grid-template-columns:8px 1fr auto;gap:9px;align-items:start;font-size:11px}
+.fn i{width:8px;height:8px;border-radius:2px;margin-top:4px}
+.fn b{font-weight:600;color:var(--ink2)}
+.fn small{display:block;color:var(--faint);font-size:10px;margin-top:1px}
+.fn .num{font-variant-numeric:tabular-nums;color:var(--muted);font-size:10px;text-align:right}
+.table-wrap{overflow-x:auto}
+.data-table{min-width:560px;font-size:11px}
+.data-table th{text-align:left;padding:8px 9px;background:var(--soft);color:var(--faint);font-size:9.5px;font-weight:600;letter-spacing:.04em;white-space:nowrap}
+.data-table th:first-child{border-radius:7px 0 0 7px}
+.data-table th:last-child{border-radius:0 7px 7px 0}
+.data-table td{padding:9px;border-bottom:1px solid #edf1f7;color:var(--ink2);vertical-align:middle}
+.data-table tr:last-child td{border-bottom:0}
+.data-table td b{font-weight:600;color:var(--ink)}
+.data-table .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.data-table .bar-cell{min-width:90px}
+.tiny-bar{height:5px;background:#edf1f7;border-radius:9px;overflow:hidden;margin-top:4px}
+.tiny-bar i{display:block;height:100%;border-radius:9px;background:var(--brand)}
+.half{display:inline-flex;align-items:center;gap:4px}
+.dot{width:6px;height:6px;border-radius:50%;display:inline-block}
+
+/* ---------- AI ---------- */
+.ai-maturity{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ai-seg{border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:var(--soft)}
+.ai-seg small{font-size:10px;color:var(--faint)}
+.ai-seg b{display:block;font-size:23px;margin-top:2px;letter-spacing:-.02em}
+.ai-seg span{font-size:10px;color:var(--muted)}
+.gap-list{display:grid;gap:10px}
+.gap{display:grid;grid-template-columns:150px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:11.5px}
+.gap .nm b{display:block;font-weight:600}
+.gap .nm small{display:block;font-size:9.5px;color:var(--faint)}
+.gap .num{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-size:10.5px}
+.gap .num b{color:var(--ink);font-size:12px}
+
+/* ---------- migration ---------- */
+.level-ladder{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.lvl{display:grid;grid-template-columns:48px minmax(0,1fr) 120px 92px;gap:10px;align-items:center;background:#fff;padding:10px 12px;font-size:11px}
+.lvl .l{font-family:var(--mono);font-weight:650;color:var(--brand-ink);font-size:10px}
+.lvl .d{color:var(--muted)}
+.lvl .n{font-variant-numeric:tabular-nums;color:var(--ink2);white-space:nowrap;text-align:right;font-size:10px}
+.lvl .n b{display:block;font-size:11px;font-weight:650}
+.lvl .n small{display:block;font-size:8.5px;color:var(--faint)}
+.lvl .n b{font-weight:650}
+.lvl .p{text-align:right;color:var(--faint);font-variant-numeric:tabular-nums;font-size:10px}
+.mig-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.mig-col{border:1px solid var(--line);border-radius:14px;background:#fff;padding:16px}
+.mig-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:9px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.mig-head h4{font-size:13px}
+.mig-head small{font-size:10px;color:var(--faint)}
+.path{border:1px solid var(--line);border-radius:10px;padding:10px 11px;margin-top:8px;background:var(--soft)}
+.path-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.path-top b{font-size:11px;font-weight:600;line-height:1.4}
+.path-top span{font-size:10px;color:var(--muted);white-space:nowrap}
+.path-meta{font-size:9.5px;color:var(--faint);margin-top:3px}
+.path .bar{margin-top:6px;height:5px}
+.path-foot{display:flex;justify-content:space-between;font-size:9px;color:var(--faint);margin-top:4px}
+.tier-note{margin-top:10px;padding:10px 11px;border-radius:10px;background:#f7f9fc;border:1px dashed #d9e2ef;font-size:10px;line-height:1.55;color:var(--muted)}
+.heat{font-size:10px;min-width:430px}
+.heat th{font-weight:500;color:var(--faint);padding:3px;font-size:8.5px;white-space:nowrap}
+.heat td{width:40px;height:30px;text-align:center;border-radius:4px;border:1px solid #fff;font-variant-numeric:tabular-nums;font-size:9px;color:var(--ink2)}
+.heat .rowh{text-align:right;padding-right:5px;color:var(--ink2);font-size:9px;white-space:nowrap;width:56px}
+.heat .diag{background:#f1f5f9;color:var(--faint)}
+
+/* ---------- job ---------- */
+.job-banner{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:stretch}
+.job-title{background:var(--navy);color:#fff;border-radius:16px;padding:22px}
+.job-title .eyebrow{color:#9db6ff}
+.job-title h3{font-size:26px;letter-spacing:-.02em;margin-top:4px}
+.job-title p{font-size:11.5px;color:#a9bad0;margin-top:7px}
+.job-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.job-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.job-stat{border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:var(--soft)}
+.job-stat small{display:block;font-size:9.5px;color:var(--faint)}
+.job-stat b{display:block;font-size:20px;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+.job-stat b span{display:inline}
+.job-stat span{display:block;font-size:9.5px;color:var(--muted);margin-top:1px}
+.anchor-table{min-width:760px}
+.anchor-table td{vertical-align:top}
+.anchor-table .cap{font-weight:600;color:var(--ink);min-width:120px}
+.anchor-table .concept{color:var(--muted);font-size:10.5px}
+.anchor-table .ok{color:#135c43}
+.anchor-table .no{color:#8f2437}
+.jd-doc{border:1px solid var(--line);border-radius:16px;background:#fff;padding:26px 28px;box-shadow:var(--shadow)}
+.jd-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:13px}
+.jd-head h3{font-size:22px;letter-spacing:-.02em}
+.jd-head p{font-size:10.5px;color:var(--faint);margin-top:3px}
+.jd-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:var(--soft);border-radius:10px;padding:11px 13px;margin-top:14px}
+.jd-meta small{display:block;font-size:9px;color:var(--faint)}
+.jd-meta b{display:block;font-size:11px;font-weight:600;margin-top:1px}
+.jd-body{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;margin-top:18px}
+.jd-body h4{font-size:11px;letter-spacing:.06em;color:var(--brand-ink);margin-bottom:9px}
+.duty{display:grid;grid-template-columns:minmax(0,1fr) 78px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed #e8eef6;font-size:11px}
+.duty:last-child{border-bottom:0}
+.duty .w{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-size:10px}
+.duty .w b{color:var(--ink);font-weight:600}
+.jd-list{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.jd-list li{font-size:11px;color:var(--ink2);padding-left:14px;position:relative;line-height:1.6}
+.jd-list li:before{content:"";position:absolute;left:0;top:6px;width:5px;height:5px;border-radius:50%;background:var(--brand)}
+.jd-skills{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.jd-note{font-size:9.5px;color:var(--faint);margin-top:12px;line-height:1.6;border-top:1px solid var(--line);padding-top:9px}
+
+/* ---------- summary ---------- */
+.concl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.concl{border:1px solid var(--line);border-radius:14px;padding:16px 17px;background:#fff;display:grid;grid-template-columns:26px 1fr;gap:10px}
+.concl .n{width:26px;height:26px;border-radius:8px;background:var(--brand-soft);color:var(--brand-ink);display:grid;place-items:center;font-family:var(--mono);font-size:10px;font-weight:700}
+.concl h4{font-size:12.5px;line-height:1.45}
+.concl p{font-size:11px;color:var(--muted);line-height:1.6;margin-top:4px}
+.action-table{min-width:820px;font-size:11px}
+.action-table th{text-align:left;padding:9px;background:var(--soft);color:var(--faint);font-size:9.5px;font-weight:600;white-space:nowrap}
+.action-table td{padding:10px 9px;border-bottom:1px solid #edf1f7;vertical-align:top;color:var(--ink2)}
+.action-table tr:last-child td{border-bottom:0}
+.action-table .who{white-space:nowrap;color:var(--muted);font-size:10px}
+.action-table .target{color:var(--green);font-weight:600}
+details.method{border:1px solid var(--line);border-radius:12px;background:#fff;padding:13px 16px;margin-top:10px;font-size:11px}
+details.method summary{cursor:pointer;font-weight:600;color:var(--ink2);list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.method summary::-webkit-details-marker{display:none}
+details.method summary:after{content:"+";color:var(--faint);font-family:var(--mono)}
+details.method[open] summary:after{content:"−"}
+details.method p,details.method ul{color:var(--muted);margin:9px 0 0;line-height:1.7}
+details.method ul{padding-left:18px}
+details.method li{margin-top:3px}
+.source-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.source{border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:10px;color:var(--muted);background:var(--soft)}
+.source b{display:block;color:var(--ink2);font-size:10.5px;font-weight:600;margin-bottom:2px}
+footer{max-width:1240px;margin:36px auto 0;padding:20px 44px 36px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:10px;color:var(--faint)}
+footer b{color:var(--muted);font-weight:600}
+
+/* ---------- mobile ---------- */
+.mobile-bar{display:none}
+.scrim{display:none}
+#topBtn{position:fixed;right:20px;bottom:20px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink2);box-shadow:var(--shadow);display:none;place-items:center;z-index:50;font-size:15px}
+#topBtn.show{display:grid}
+@media(max-width:1100px){
+  .app{grid-template-columns:1fr}
+  .sidebar{position:fixed;left:0;top:0;width:280px;height:100vh;transform:translateX(-102%);transition:transform .25s ease;box-shadow:0 0 50px rgba(15,27,45,.2)}
+  .sidebar.open{transform:none}
+  .scrim{display:block;position:fixed;inset:0;background:rgba(10,20,36,.42);z-index:35;opacity:0;pointer-events:none;transition:opacity .2s}
+  .scrim.show{opacity:1;pointer-events:auto}
+  .mobile-bar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:30;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:10px 16px}
+  .mobile-bar .mb-brand{font-size:12px;font-weight:650}
+  .mobile-bar .mb-brand small{display:block;font-size:9px;color:var(--faint);font-weight:400}
+  .mobile-bar button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 9px;font-size:11px}
+  .mobile-bar .sp{flex:1}
+  .hero{border-radius:0 0 22px 22px;padding:24px 20px 26px}
+  .hero-tools .print-btn{display:none}
+  .section{padding:32px 18px 0}
+  .sec-head{align-items:flex-start;flex-direction:column;gap:10px}
+  .sec-side{text-align:left}
+  .grid4,.class-grid,.ai-maturity{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid2,.grid3,.mig-grid,.case-grid,.insight-grid,.concl-grid,.job-banner,.split-2,.split-3,.timeline{grid-template-columns:minmax(0,1fr)}
+  .quad-grid{grid-template-columns:minmax(0,1fr)}
+  .funnel-wrap{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
+  .hero-main{grid-template-columns:1fr;gap:18px}
+  .hero-side{grid-template-columns:1fr 1fr 1fr;display:grid}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .jd-body{grid-template-columns:1fr}
+  .source-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  footer{padding:18px 18px 30px}
+}
+@media(max-width:620px){
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi-num{font-size:26px}
+  .hero h1{font-size:34px}
+  .hero-side{grid-template-columns:1fr}
+  .grid4,.class-grid,.ai-maturity,.mini-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .class-card .pct{font-size:27px}
+  .bar-row{grid-template-columns:minmax(0,1fr) auto;row-gap:4px;column-gap:10px}
+  .bar-row .nm{white-space:normal;overflow:visible;text-overflow:clip;font-size:10.5px;line-height:1.3}
+  .bar-row .bar{grid-column:1 / -1;grid-row:2;height:5px}
+  .bar-row .vl{grid-column:2;grid-row:1;align-self:center;font-size:10px}
+  .bar-row .vl b{font-size:11px}
+  .class-card .pct small{display:block;margin-left:0;margin-top:0;font-size:9.5px}
+  .jd-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .jd-doc{padding:18px}
+  .fstage{font-size:10px;gap:5px}
+  .fstage b{font-size:13px}
+  .fstage small{font-size:9px}
+  .lvl{grid-template-columns:34px minmax(0,1fr) 70px;font-size:9.5px;gap:7px}
+  .lvl .bar{display:none}
+  .source-grid{grid-template-columns:minmax(0,1fr)}
+  .job-title h3{font-size:22px}
+  .hero-tools .print-btn{display:none}
+}
+@media(max-width:420px){
+  .kpi-top{gap:4px}
+  .kpi-top>span:first-child{font-size:9.5px}
+  .kpi .tag{font-size:9px;padding:2px 6px}
+  .stat>span{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar>i,.tiny-bar i{transition:none}}
+@media print{
+  @page{size:A4;margin:11mm}
+  body{background:#fff;font-size:10.5px}
+  .app{display:block;max-width:none}
+  .sidebar,.mobile-bar,.scrim,#topBtn,.no-print{display:none!important}
+  .hero{border-radius:0;padding:18px 0 16px;background:#fff;color:var(--ink);border-bottom:2px solid var(--ink)}
+  .hero:before,.hero:after{display:none}
+  .hero h1{font-size:30px}.hero h1 em{color:var(--ink)}
+  .hero .lede,.brandline,.asof,.pill{color:var(--muted)}
+  .hero .pill b{color:var(--ink)}
+  .hero-note{background:#f7f9fc;border-color:#ddd}.hero-note span{color:var(--ink)}
+  .kpi{background:#f7f9fc;border-color:#ddd}.kpi-num,.kpi-top>span:first-child,.kpi-sub{color:var(--ink)}
+  .section{max-width:none;padding:18px 0 0}
+  .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .grid4,.class-grid,.ai-maturity{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .grid2,.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mini-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #topSkills th:nth-child(2),#topSkills td:nth-child(2),#topSkills th:nth-child(5),#topSkills td:nth-child(5),
+  #techSkills th:nth-child(2),#techSkills td:nth-child(2),#techSkills th:nth-child(5),#techSkills td:nth-child(5){display:none}
+  #topSkills,#techSkills{font-size:9px}
+  .insight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .class-card .pct small{display:block;margin-left:0;margin-top:0;font-size:9px}
+  .card{box-shadow:none;border-color:#ccc}
+  .insight,.class-card,.case,.jd-doc,.keep{box-shadow:none;border-color:#ccc;break-inside:avoid}
+  tr{break-inside:avoid}
+  thead{display:table-header-group}
+  .table-wrap{overflow:visible}
+  .data-table,.action-table,.anchor-table{min-width:0;font-size:8.5px}
+  .data-table th,.data-table td,.action-table th,.action-table td{padding:4px 5px}
+  .fstage{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .bar i,.tiny-bar i,.stack i,.tag{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  details.method{break-inside:avoid}
+  details.method>*{display:block!important}
+  footer{padding:14px 0 0}
+}
+
+/* 图表与注释文字下限：9px 的轴标签在手机上不可读 */
+.ir-chart text,.ir-fig text{font-size:11px}
+.ir-fignote,.ir-tabnote,.ir-source{font-size:11.5px}
+</style>
+<style>.brand{gap:9px!important;font-size:18px!important;letter-spacing:0!important}.brand>i{display:none!important}.brand img{flex:none;vertical-align:middle}.brand span:empty{display:none}</style>
+<link rel="stylesheet" href="lib/scroll-hint.css?v=20261110-hint">
+<link rel="stylesheet" href="lib/readability.css?v=20261110-read">
+</head>
+<body>
+<div class="scrim" id="scrim"></div>
+<div class="mobile-bar no-print">
+  <button id="menuBtn" aria-label="打开目录" aria-expanded="false">目录</button>
+  <div class="mb-brand">组织与人才数据洞察<small>某互联网科技公司 · 2026-10-31</small></div>
+  <div class="sp"></div>
+  <button onclick="window.print()">打印</button>
+</div>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="报告目录">
+    <div class="brand">
+      <div class="mark">云</div>
+      <div><b>某互联网科技公司</b><small>PEOPLE INSIGHT</small></div>
+    </div>
+    <div class="nav">
+      <div class="nav-top"><span>REPORT CONTENTS</span><button id="collapseNav">全部收起</button></div>
+      <details open>
+        <summary><span class="no">01</span>数据总览<span class="chev">›</span></summary>
+        <div class="nav-links"><a href="#overview">大盘看板</a><a href="#overview-source">数据底座</a><a href="#overview-map">报告地图</a></div>
+      </details>
+      <details open>
+        <summary><span class="no">02</span>人才成长性<span class="chev">›</span></summary>
+        <div class="nav-links"><a href="#growth">分型与趋势</a><a href="#growth-case">案例证据</a><a href="#growth-insight">四条洞察</a></div>
+      </details>
+      <details open>
+        <summary><span class="no">03</span>技能图谱<span class="chev">›</span></summary>
+        <div class="nav-links"><a href="#skills">领域结构</a><a href="#skill-funnel">技能漏斗</a><a href="#skill-top">技能明细</a></div>
+      </details>
+      <details open>
+        <summary><span class="no">04</span>AI 技能盘点<span class="chev">›</span></summary>
+        <div class="nav-links"><a href="#ai">就绪度</a><a href="#ai-maturity">成熟度分层</a><a href="#ai-gap">缺口与培训</a></div>
+      </details>
+      <details open>
+        <summary><span class="no">05</span>技能迁移<span class="chev">›</span></summary>
+        <div class="nav-links"><a href="#migration">等级与梯度</a><a href="#migration-path">迁移路径</a><a href="#migration-heat">共现热力</a></div>
+      </details>
+      <details open>
+        <summary><span class="no">06</span>岗位画像<span class="chev">›</span></summary>
+        <div class="nav-links"><a href="#job">供给与张力</a><a href="#job-anchor">能力锚点</a><a href="#job-jd">标准 JD</a></div>
+      </details>
+      <details open>
+        <summary><span class="no">07</span>结论与行动<span class="chev">›</span></summary>
+        <div class="nav-links"><a href="#summary">核心结论</a><a href="#actions">分层干预</a><a href="#method">口径与边界</a></div>
+      </details>
+    </div>
+    <div class="side-foot"><b>阅读提示</b>本报告为群体洞察，不构成个体绩效、晋升或淘汰结论。所有百分比均标注分母。</div>
+  </aside>
+
+  <main class="main">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brandline"><i></i>某互联网科技公司 · PEOPLE ANALYTICS</div>
+        <div class="hero-tools"><div class="asof">数据截至 2026-10-31 · 模拟数据</div><button class="print-btn no-print" onclick="window.print()">打印 / 导出 PDF</button></div>
+      </div>
+      <div class="hero-main">
+        <div>
+          <span class="pill">2026 年度组织与人才盘点 · <b>5 份专题报告</b></span>
+          <h1>组织与人才<br><em>数据洞察报告</em></h1>
+          <p class="lede">从 3,000 份员工档案、9,120 条技能记录与 5 条业务项目缺口出发，回答四个问题：谁在成长、能力长在哪、AI 就绪到什么程度、岗位该招什么人。</p>
+        </div>
+        <div class="hero-side">
+          <div class="hero-note"><b>报告范围</b><span>某互联网科技公司 3,000 名在职员工</span></div>
+          <div class="hero-note"><b>数据底座</b><span>259 张表 · 61 项技能 · 2 期快照</span></div>
+          <div class="hero-note"><b>使用边界</b><span>群体洞察，不用于个体排名</span></div>
+        </div>
+      </div>
+      <div class="kpis" id="heroKpis"></div>
+    </header>
+
+    <section class="section" id="overview">
+      <div class="sec-head">
+        <div><p class="eyebrow">01 / DASHBOARD</p><h2>大盘：3,000 人，87.5% 有技能档案</h2><p>先看样本与覆盖率，再看结构。技能档案覆盖 2,625 人；双期可比样本 2,290 人，是成长性分析的真实分母。</p></div>
+        <div class="sec-side">描述性统计<br>2026-10-31 快照</div>
+      </div>
+      <div class="grid4" id="overviewStats"></div>
+      <div class="grid2 mt14">
+        <div class="card" id="overview-source">
+          <div class="card-head"><div><h3>数据底座</h3><small>本报告使用的核心表与记录量</small></div><span class="tag blue">可追溯</span></div>
+          <div id="sourceList"></div>
+          <p class="note">技能快照仅含 2026-06-30 与 2026-09-30 两期；评估记录 2,090 条集中在 Q3，存在明显季节性。</p>
+        </div>
+        <div class="card" id="overview-map">
+          <div class="card-head"><div><h3>五份专题报告</h3><small>本页内容的阅读路径</small></div><span class="tag purple">5 REPORTS</span></div>
+          <div id="reportMap"></div>
+        </div>
+      </div>
+      <div class="card mt14">
+        <div class="card-head"><div><h3>组织与 AI 渗透</h3><small>按事业群 / 职能中心拆分；AI 就绪 = 任一 AI 技能 L3+</small></div><span class="tag">分母 3,000 人</span></div>
+        <div id="orgBars"></div>
+        <p class="note">财务中心 34.2%、国际化 28.6% 的渗透率较高，但分母仅 79 / 140 人，不宜直接与 751 人的消费事业群比较。人力资源、行政、法务、PMO 的 AI 就绪为 0，属于覆盖空白而非能力结论。</p>
+      </div>
+
+      <div class="split-2 mt14">
+        <div class="card">
+          <div class="card-head"><div><h3>职级结构：P6+ 占 43.4%，组织不是金字塔</h3><small>先看层级形状，再看成长；否则会把“通道拥堵”误读成“个人不努力”</small></div><span class="tag">结构识别</span></div>
+          <div class="bar-row"><span class="nm">P9</span><div class="bar"><i style="width:3.5%;background:#6a46c2"></i></div><span class="vl"><b>30</b><small>1.0%</small></span></div>
+          <div class="bar-row"><span class="nm">P8</span><div class="bar"><i style="width:13.8%;background:#6a46c2"></i></div><span class="vl"><b>118</b><small>3.9%</small></span></div>
+          <div class="bar-row"><span class="nm">P7</span><div class="bar"><i style="width:45.4%;background:#2457e6"></i></div><span class="vl"><b>387</b><small>12.9%</small></span></div>
+          <div class="bar-row"><span class="nm">P6</span><div class="bar"><i style="width:89.9%;background:#2457e6"></i></div><span class="vl"><b>767</b><small>25.6%</small></span></div>
+          <div class="bar-row"><span class="nm">P5</span><div class="bar"><i style="width:100%;background:#2457e6"></i></div><span class="vl"><b>853</b><small>28.4%</small></span></div>
+          <div class="bar-row"><span class="nm">P4</span><div class="bar"><i style="width:72.0%;background:#94a3b8"></i></div><span class="vl"><b>614</b><small>20.5%</small></span></div>
+          <div class="bar-row"><span class="nm">P3</span><div class="bar"><i style="width:9.8%;background:#94a3b8"></i></div><span class="vl"><b>84</b><small>2.8%</small></span></div>
+          <div class="bar-row"><span class="nm">M</span><div class="bar"><i style="width:17.2%;background:#0f7a55"></i></div><span class="vl"><b>147</b><small>4.9%</small></span></div>
+          <p class="note">P6 是最大单一职级（767 人），P6+ 合计 1,302 人（43.4%）；P3–P4 只有 698 人（23.3%）。这不是“顶端窄”的金字塔，而是“中段拥堵、底座偏薄”的哑铃。P6→P7 的通道只有 387 个位置，是成长性分析必须控制的组织变量。</p>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>四个不能平均用力的人群</h3><small>规模 × 绩效 × 流失风险 × AI 四个维度交叉，而不是按部门平均分配</small></div><span class="tag orange">结构张力</span></div>
+          <div class="findings">
+            <div class="finding"><div class="fh"><span class="fn">01</span><b>平台技术：关键岗位最集中，流失风险也最高</b></div><p>587 人占 19.6%，却承接 33/51 个关键岗位（64.7%）；AI 就绪 28.8%，高离职风险 21.0%。关键技能与关键岗位高度重叠，任何一批人离开都会同时打击交付与 AI 项目。</p><div class="ev">证据：BU 结构表；关键岗位 33；风险 21.0%</div></div>
+            <div class="finding"><div class="fh"><span class="fn">02</span><b>商业化：最需要 AI 提效，AI 就绪却最低</b></div><p>452 人、P6+ 148 人，绩效 S/A 49.8%（五大事业群最低），AI 就绪 8.8%。这不是“人不行”，而是技能结构以商务/业务为主（业务覆盖 77.2%、编程 0%），缺少数据与实验底座。</p><div class="ev">证据：业务 77.2%、编程 0%、AI 8.8%</div></div>
+            <div class="finding"><div class="fh"><span class="fn">03</span><b>0–6 月：770 人，但只有 51.3% 有技能档案</b></div><p>新员工占 25.7%，技能覆盖 51.3%、AI 就绪 9.2%、绩效 S/A 13.9%。这不是成长慢，而是“基线还没建立”；把他们放进 A/B/C/D 比较会产生系统性误判。</p><div class="ev">证据：770 人；技能覆盖 51.3%；710 人未分型</div></div>
+            <div class="finding"><div class="fh"><span class="fn">04</span><b>财务：高 AI 渗透，但也是高流失</b></div><p>79 人中 AI 就绪 34.2%、技能覆盖 92.4%，但高离职风险 25.3%（全公司最高一档）。小样本高渗透不能直接复制为“财务模式”，先看是数据能力还是岗位结构造成的。</p><div class="ev">证据：n=79；AI 34.2%；风险 25.3%</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt14">
+        <div class="card-head"><div><h3>一个必须先说的数据异常：147 名管理者绩效全部为 S/A</h3><small>这不是“管理层更优秀”，而是评价口径没有区分度；本报告因此不把管理者绩效当作成长性证据</small></div><span class="tag red">口径警示</span></div>
+        <p style="font-size:11.5px;color:var(--muted);line-height:1.7">PTL12 在职绩效中，M1–M4 共 147 人，S/A 占比 100%（S 140 / A 7）。同一张表里 P4 的 S/A 只有 22.1%、P5 44.5%、P6 64.1%。如果直接比较，会得出“管理者成长最好”的假结论。更合理的解释是：管理者的绩效校准、目标设定或数据生成规则与专业序列不同。<b>在澄清之前，M 层只用于结构描述，不进入 A/B/C/D 的因果判断。</b></p>
+        <p class="note">建议动作：抽 20 名 M 层做校准复核；确认 S/A 的分布规则、目标难度与跨部门可比性；在下一周期把管理者绩效单独建模。</p>
+      </div>
+
+      <div class="grid2 mt14">
+        <div class="card keep">
+          <div class="card-head"><div><h3>离职：2026 年 561 人，70.8% 绩效 S/A</h3><small>离职不是“低绩效淘汰”，而是发展预期、外部机会与管理体验的综合结果</small></div><span class="tag red">保留诊断</span></div>
+          <div class="pipe" style="margin-top:10px">
+            <div><b>561</b><small>2026 离职</small></div>
+            <div><b>70.8%</b><small>绩效 S/A</small></div>
+            <div><b>383</b><small>主动辞职</small></div>
+            <div class="loss"><b>1,500</b><small>累计离职</small></div>
+          </div>
+          <p style="font-size:11.5px;color:var(--muted);line-height:1.7;margin-top:10px">2026 年离职 561 人，其中主动辞职 383 人（68.3%）、协商/合同到期 140 人、裁员 31 人、退休 7 人。397 人（70.8%）在 2026H1 绩效为 S/A。<b>把离职简单归因为“绩效不行”与数据不符</b>；更值得查的是岗位成长性、管理者体验与外部机会差。</p>
+          <p class="note">边界：累计 1,500 是 2022–2026 的存量，不是 2026 单年；2026 年离职者中仍有 164 人绩效为 B/C，不能反推“所有离职者都优秀”。</p>
+        </div>
+        <div class="card keep">
+          <div class="card-head"><div><h3>保留：558 人高险，247 人同时高潜</h3><small>动作已经发生，风险标签却没有解除；问题不在“没给资源”，在岗位与管理预期</small></div><span class="tag orange">高潜×高险</span></div>
+          <div class="pipe" style="margin-top:10px">
+            <div class="loss"><b>558</b><small>高离职风险</small></div>
+            <div><b>247</b><small>高潜×高险</small></div>
+            <div><b>107</b><small>已晋升提名</small></div>
+            <div><b>93</b><small>已加薪</small></div>
+          </div>
+          <p style="font-size:11.5px;color:var(--muted);line-height:1.7;margin-top:10px">558 名高险员工中，247 人同时是高潜；风险池已产生 107 个晋升提名、93 次加薪、42 份股权、95 个重点培养动作。<b>激励动作并不缺，缺的是对“为什么还想走”的逐人诊断</b>。建议对 247 人做 1v1 保留面谈，把原因拆成岗位、管理者、发展路径、外部机会四类，再决定加薪/轮岗/换岗。</p>
+          <p class="note">目标：247 人 12 个月留存率 ≥ 90%；高险池中“无需挽留”人员不重复投放激励，避免把保留预算变成普调。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="growth">
+      <div class="sec-head">
+        <div><p class="eyebrow">02 / GROWTH</p><h2>人才成长性：30.0% 在成长，45.3% 在“低波动”</h2><p>以两期人均技能等级差分类。A/B/C/D 描述的是记录变化，不是对人的永久评价；710 人因单期或无档案未分型。</p></div>
+        <div class="sec-side">双期可比 2,290 人<br>占全量 76.3%</div>
+      </div>
+      <div class="class-grid" id="classCards"></div>
+
+      <div class="split-2 mt14">
+        <div class="card">
+          <div class="card-head"><div><h3>按司龄看：成长在 2 年后开始减速</h3><small>A/B/C/D 在双期可比样本内的分布；0–6 月只有 60 人可比，不能代表 770 名新员工</small></div><span class="tag orange">分群交叉</span></div>
+          <div class="table-wrap"><table class="data-table">
+            <thead><tr><th>司龄</th><th>可比 n</th><th>A 成长</th><th>B 低波动</th><th>C 回落</th><th>D 低证据</th></tr></thead>
+            <tbody>
+              <tr><td>0–6 月</td><td>60</td><td><b style="color:var(--green)">31.7%</b></td><td>46.7%</td><td>10.0%</td><td>11.7%</td></tr>
+              <tr><td>6–12 月</td><td>555</td><td><b style="color:var(--green)">32.6%</b></td><td>45.2%</td><td>10.8%</td><td>11.4%</td></tr>
+              <tr><td>1–2 年</td><td>868</td><td><b style="color:var(--green)">32.5%</b></td><td>43.9%</td><td>9.8%</td><td>13.8%</td></tr>
+              <tr><td>2–3 年</td><td>449</td><td>26.3%</td><td>46.1%</td><td><b style="color:var(--red)">14.0%</b></td><td>13.6%</td></tr>
+              <tr><td>3 年以上</td><td>358</td><td>24.6%</td><td>47.5%</td><td>12.3%</td><td><b style="color:var(--purple)">15.6%</b></td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">A 在 6–12 月与 1–2 年最高（32.6% / 32.5%），2–3 年降到 26.3%，3 年以上 24.6%；C 在 2–3 年升到 14.0%，D 在 3 年以上 15.6%。<b>成长问题不是“新人不行”，而是“第 3 年没有新任务”。</b></p>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>三个反例：先问“样本够不够”</h3><small>分群洞察必须先过样本量与口径关，否则会把噪声写成结论</small></div><span class="tag">反例检验</span></div>
+          <div class="findings">
+            <div class="finding"><div class="fh"><span class="fn">01</span><b>财务 A 40.0%：不是“学习文化最好”</b></div><p>财务中心 60 人可比，A 24 人（40.0%），同时 AI 就绪 34.2%、技能覆盖 92.4%。更可能的解释是财务岗位的技能评估更规律、数据/分析技能更容易被记录，而不是财务人更爱学习。</p><div class="ev">n=60；A 24 人；AI 34.2%</div></div>
+            <div class="finding"><div class="fh"><span class="fn">02</span><b>战略 C 33.3%、总裁办 D 57.1%：n 太小</b></div><p>战略投资部只有 12 人可比，C 4 人；总裁办只有 7 人，D 4 人。两者都不足以支撑“某类人停滞”的判断，只能提示“值得做 1v1 诊断”。</p><div class="ev">n=12 / n=7；不建议对外发布</div></div>
+            <div class="finding"><div class="fh"><span class="fn">03</span><b>M 层 D 仅 2.1%：不是管理者更稳</b></div><p>M 层 D 3/146，远低于 P4 的 17.1%。但 M 层绩效 100% S/A、技能覆盖 100%，评价口径与专业序列不同；这是“口径差”，不是“能力差”。</p><div class="ev">M 绩效全 S/A；D 2.1% vs P4 17.1%</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid2 mt14">
+        <div class="card keep">
+          <div class="card-head"><div><h3>季度评估趋势</h3><small>评估条数与提升/新增率；Q3 为年度集中评估期</small></div><span class="tag">2,090 条</span></div>
+          <div class="chart-wrap" id="growthTrend"></div>
+          <p class="note">Q3 评估量 1,566 条，是 Q1 的 8.6 倍；提升/新增率稳定在 82%–92%。数量峰值来自评估节奏，不代表能力突然改善。</p>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>分型的关键差异</h3><small>同一张图里看绩效、AI 渗透、带教与培训</small></div><span class="tag">A vs B vs C vs D</span></div>
+          <div id="groupCompare"></div>
+          <p class="note">A 组培训参与率 44.5%，低于 B 组 60.4%；但 A 组可带教率 85.9%，高于 B 组 65.4%。成长更像“任务+反馈”的产物，而不是课时堆叠。</p>
+        </div>
+      </div>
+      <div id="growth-case" class="mt14">
+        <div class="card-head" style="padding:0 2px"><div><h3>两个案例：同一组织，两种变化</h3><small>匿名工号；案例只用于解释口径，不用于个体评价</small></div><span class="tag">CASE EVIDENCE</span></div>
+        <div class="case-grid" id="caseCards"></div>
+      </div>
+      <div class="card mt14">
+        <div class="card-head"><div><h3>决策：把成长干预从“课时”改成“任务暴露”</h3><small>三组人三种动作；先定证据，再定目标，最后才定课程</small></div><span class="tag green">12 个月窗口</span></div>
+        <div class="timeline">
+          <div class="tl"><div class="when">B 组 · 1,037 人</div><b>用 8–12 周任务包制造“可验证的拉伸”</b><p>目标 12 个月内 259 人（25%）进入 A。每组配 1 名 A 组导师，任务包必须包含“目标—交付—复盘”三段；不以课时、考试作为完成标准。</p><p class="note" style="margin-top:5px">先看指标：任务暴露率、评估参与率、导师反馈完成率</p></div>
+          <div class="tl"><div class="when">C 组 · 258 人</div><b>6 周诊断，区分“口径回落 / 任务变化 / 能力缺口”</b><p>1v1 由 HRBP + 评估负责人共同做；先核对 Q3 复核口径与岗位任务，再决定是否补技能。目标 C 占比 ≤8%，误判率 &lt;10%。</p><p class="note" style="margin-top:5px">先看指标：复核差异率、任务变更记录、诊断完成率</p></div>
+          <div class="tl"><div class="when">0–6 月 · 770 人</div><b>90 天技能基线，而不是“入职培训”</b><p>技能覆盖率 51.3% → 95%；把岗位任务拆成 5–7 个技能锚，入职 30/60/90 天各评一次；未建档者不进入成长性比较。</p><p class="note" style="margin-top:5px">先看指标：30/60/90 天建档率、首任务完成率</p></div>
+        </div>
+      </div>
+
+      <div id="growth-insight" class="mt24">
+        <div class="sec-head" style="margin-bottom:12px"><div><p class="eyebrow">INSIGHTS</p><h2 style="font-size:22px">四条成长性洞察</h2></div><div class="sec-side">证据强度 = 跨期字段完整性<br>不等于因果强度</div></div>
+        <div class="insight-grid" id="growthInsights"></div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="sec-head">
+        <div><p class="eyebrow">03 / SKILL MAP</p><h2>技能图谱：16.5 倍跨度，业务宽而技术深</h2><p>61 项技能、12 大类、9,120 条记录。业务域覆盖 90.8%，技术域最深只到 5.2% 的员工；技能结构呈“宽底座 + 窄尖塔”。</p></div>
+        <div class="sec-side">2,625 人有档案<br>中位 3 项技能</div>
+      </div>
+      <div class="stat-strip" id="skillStats"></div>
+      <div class="grid2 mt14">
+        <div class="card">
+          <div class="card-head"><div><h3>12 大类覆盖</h3><small>持有该类任一技能的去重人数 / 3,000</small></div><span class="tag">覆盖率</span></div>
+          <div id="categoryBars"></div>
+          <p class="note">条形为覆盖率 = 该类技能<strong>记录条数</strong> / 3,000（一人多技能重复计入，即人次），不是去重人数；去重后的持有人数与实证人数见表「技能族覆盖热力」。前端技术 0 条：不是没有前端岗位，而是快照中没有前端技能记录，属于档案缺口，需在下一期修复。</p>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>技能等级分布</h3><small>9,120 条最新记录；L3+ 占 79.4%</small></div><span class="tag">L1–L5</span></div>
+          <div id="levelStack"></div>
+          <div class="grid2 mt18" id="levelNotes"></div>
+          <p class="note">等级重心偏高，说明档案更像“已验证技能”而非全量能力清单；不能据此推断员工只会这些技能。</p>
+        </div>
+      </div>
+      <div class="card mt14" id="skill-heat">
+        <div class="card-head"><div><h3>技能族覆盖热力：覆盖合计与实证人数差了一半</h3><small>覆盖合计按记录条数计（人次）；实证人数为带认证等级的记录人数去重；分母均为 3,000 在职</small></div><span class="tag blue">11 族</span></div>
+        <div class="table-wrap"><table class="data-table" id="heatTable"></table></div>
+        <p class="note" id="heatNote"></p>
+      </div>
+      <div class="card mt14" id="skill-funnel">
+        <div class="card-head"><div><h3>技能漏斗：从 2,625 份档案到 155 名模型适配者</h3><small>任一等级持有人数；层级间非严格包含，中位仅 3 项技能</small></div><span class="tag purple">通过率 5.9%</span></div>
+        <div class="funnel-wrap">
+          <div class="funnel" id="funnel"></div>
+          <div class="funnel-notes" id="funnelNotes"></div>
+        </div>
+        <p class="note">数据层 368 人与算法层 367 人规模几乎相同：算法不是独立工种，而是数据能力的上游表达。应用层 258 人高于模型适配 155 人，说明 RAG/向量检索是 AI 落地的主入口，微调仍是深水区。</p>
+      </div>
+      <div class="grid2 mt14" id="skill-top">
+        <div class="card">
+          <div class="card-head"><div><h3>覆盖最广的技能</h3><small>全库 Top 10；业务类占据大多数</small></div><span class="tag green">广度</span></div>
+          <div class="table-wrap"><table class="data-table" id="topSkills"></table></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>技术域 Top 10</h3><small>编程 / 后端 / 数据算法 / 云 / 测试 / 安全</small></div><span class="tag blue">深度</span></div>
+          <div class="table-wrap"><table class="data-table" id="techSkills"></table></div>
+        </div>
+      </div>
+      <div class="card mt14">
+        <div class="card-head"><div><h3>技能四象限：没有一项技能同时做到“广”和“深”</h3><small>横轴=覆盖率（≥10% 为广），纵轴=L4+ 占比（≥45% 为深）；56 项有持有记录的技能</small></div><span class="tag red">核心矛盾</span></div>
+        <div class="quad-grid">
+          <div class="quad broad"><div class="qh"><b>广而浅</b><span class="qn" style="color:var(--green)">10</span></div><div class="qs">覆盖 ≥10%，L4+ &lt;45%</div><ul><li>招聘全流程 16.5% / L4+ 27.1%</li><li>海外市场拓展 15.5% / 31.6%</li><li>内容审核运营 15.1% / 41.2%</li><li>SaaS 商业化 14.9% / 43.0%</li><li>财务分析 14.7% / 28.2%</li></ul></div>
+          <div class="quad deep"><div class="qh"><b>窄而深</b><span class="qn" style="color:var(--purple)">29</span></div><div class="qs">覆盖 &lt;10%，L4+ ≥45%</div><ul><li>大模型微调 5.2% / 54.2%</li><li>数据仓库分层建模 5.0% / 54.7%</li><li>Kafka 消息队列 4.9% / 54.1%</li><li>Go 4.7% / 55.6%</li><li>A/B 实验设计 4.6% / 56.8%</li></ul></div>
+          <div class="quad thin"><div class="qh"><b>窄而浅</b><span class="qn" style="color:var(--orange)">17</span></div><div class="qs">覆盖 &lt;10%，L4+ &lt;45%</div><ul><li>推荐系统 5.1% / 40.1%</li><li>向量检索 5.0% / 37.1%</li><li>C++ 4.6% / 44.2%</li><li>服务网格 Istio 4.3% / 43.0%</li><li>Rust 3.9% / 36.4%</li></ul></div>
+          <div class="quad zero"><div class="qh"><b>广而深</b><span class="qn" style="color:var(--red)">0</span></div><div class="qs">覆盖 ≥10%，L4+ ≥45%</div><ul><li><b>没有任何技能同时满足“广”和“深”。</b></li><li>业务/软技能是“入场券”，技术/AI 是“稀缺资产”。</li><li>组织缺少共同语言：业务懂流程但不深，技术深但覆盖窄。</li><li>这不是“没人优秀”，而是“能力没有交叉”。</li></ul></div>
+        </div>
+        <p class="note">四象限是分析工具，不是能力标签；阈值换一组，边界会移动。真正稳定的结论是：<b>覆盖最广的 10 项技能，L4+ 都没超过 45%；L4+ 最高的技能，覆盖都没超过 6%。</b></p>
+      </div>
+
+      <div class="split-2 mt14">
+        <div class="card">
+          <div class="card-head"><div><h3>技能结构按组织边界断裂</h3><small>各事业群持有该类技能的去重人数占比；同一家公司，像两种能力体系</small></div><span class="tag orange">结构断裂</span></div>
+          <div class="table-wrap"><table class="data-table matrix">
+            <thead><tr><th>事业群</th><th>人数</th><th>业务</th><th>软技能</th><th>数据</th><th>编程</th><th>云</th><th>AI</th></tr></thead>
+            <tbody>
+              <tr><td>平台技术</td><td>587</td><td class="z">0.3%</td><td class="z">0.3%</td><td>42.9%</td><td class="hi">73.1%</td><td>38.0%</td><td class="hi">28.8%</td></tr>
+              <tr><td>消费业务</td><td>751</td><td>46.5%</td><td>27.8%</td><td>25.7%</td><td>34.1%</td><td>16.9%</td><td>15.4%</td></tr>
+              <tr><td>企业服务</td><td>689</td><td>45.6%</td><td>33.1%</td><td>23.9%</td><td>27.3%</td><td>14.7%</td><td>12.8%</td></tr>
+              <tr><td>商业化</td><td>452</td><td class="hi">77.2%</td><td>61.3%</td><td>18.6%</td><td class="z">0.0%</td><td class="z">0.0%</td><td class="z">8.8%</td></tr>
+              <tr><td>国际化</td><td>140</td><td class="hi">83.6%</td><td>50.7%</td><td>56.4%</td><td class="z">0.0%</td><td class="z">0.0%</td><td>28.6%</td></tr>
+              <tr><td>财务中心</td><td>79</td><td>87.3%</td><td>31.6%</td><td class="hi">73.4%</td><td class="z">0.0%</td><td class="z">0.0%</td><td>34.2%</td></tr>
+              <tr><td>人力资源</td><td>121</td><td>66.1%</td><td class="hi">71.9%</td><td class="z">0.0%</td><td class="z">0.0%</td><td class="z">0.0%</td><td class="z">0.0%</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">平台技术的业务/软技能覆盖只有 0.3%，商业化的编程/云为 0%。这不是“谁更优秀”，而是技能记录被组织边界切开：技术人只被记录技术技能，业务人只被记录业务技能。跨域复合人才在档案里几乎不可见。</p>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>组合簇：技能不是一件件长出来的</h3><small>共现率 P(目标|起点) 与 lift；lift &gt;3 表示显著高于随机</small></div><span class="tag purple">组合证据</span></div>
+          <div class="table-wrap"><table class="data-table combo">
+            <thead><tr><th>组合</th><th>共现</th><th>占起点</th><th>lift</th><th>判断</th></tr></thead>
+            <tbody>
+              <tr><td>Kafka × Istio</td><td>29</td><td>19.9%</td><td>4.07</td><td>平台底座，可项目复制</td></tr>
+              <tr><td>自动化测试 × 性能测试</td><td>26</td><td>31.7%</td><td>11.89</td><td>测试域自成体系</td></tr>
+              <tr><td>机器学习工程 × 推荐系统</td><td>24</td><td>19.4%</td><td>3.34</td><td>推荐是 AI 最近底座</td></tr>
+              <tr><td>渗透测试 × 数据安全合规</td><td>23</td><td>65.7%</td><td>57.5</td><td>强绑定，但样本仅 35/30</td></tr>
+              <tr><td>微服务架构 × Redis</td><td>25</td><td>19.5%</td><td>3.94</td><td>后端底座，迁移成本低</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">组合比单技能更能预测迁移：有 Kafka 的人学 Istio 的概率是随机水平的 4 倍；有自动化测试的人学性能测试的概率是 11.9 倍。安全组合 lift 最高（57.5），但样本太小，不能据此做批量培养。</p>
+        </div>
+      </div>
+
+      <div class="card mt14">
+        <div class="card-head"><div><h3>关键岗位的技能，不是技术前沿</h3><small>51 个关键岗位、50 个有技能档案；Top 8 技能里没有一项技术/AI 技能</small></div><span class="tag">关键岗位</span></div>
+        <div class="split-2">
+          <div>
+            <div class="bar-row"><span class="nm">商务谈判</span><div class="bar"><i style="width:100%;background:#0f7a55"></i></div><span class="vl"><b>23</b><small>24.5%</small></span></div>
+            <div class="bar-row"><span class="nm">团队辅导</span><div class="bar"><i style="width:91.3%;background:#0f7a55"></i></div><span class="vl"><b>21</b><small>22.3%</small></span></div>
+            <div class="bar-row"><span class="nm">招聘全流程</span><div class="bar"><i style="width:91.3%;background:#0f7a55"></i></div><span class="vl"><b>21</b><small>22.3%</small></span></div>
+            <div class="bar-row"><span class="nm">内容审核运营</span><div class="bar"><i style="width:82.6%;background:#2457e6"></i></div><span class="vl"><b>19</b><small>20.2%</small></span></div>
+            <div class="bar-row"><span class="nm">财务分析</span><div class="bar"><i style="width:78.3%;background:#2457e6"></i></div><span class="vl"><b>18</b><small>19.1%</small></span></div>
+          </div>
+          <div>
+            <p style="font-size:11.5px;color:var(--muted);line-height:1.7">关键岗位的技能档案完整度较高（50/51 岗位、74/81 人），但 <b>AI 就绪只有 25.5%</b>。86 名关键岗位双期员工 A 18.6%、C 17.4%，A−C 仅 1.2pp，而 98.8% 绩效 S/A——稳定但停滞。Top 技能集中在商务谈判、团队辅导、招聘、内容审核、财务分析；技术/AI 技能没有进入前 8。</p>
+            <p style="font-size:11.5px;color:var(--muted);line-height:1.7;margin-top:8px">这意味着：<b>关键岗位的风险是业务/管理风险，不是技术风险。</b>AI 继任不能指望从关键岗位自然溢出，必须单独建“AI 应用 + 评测”池；否则会出现“关键岗位很稳，AI 项目没人”的双轨缺口。</p>
+            <div class="decisionbox" style="margin-top:10px"><b>决策含义</b><p>关键岗位继任计划保留业务/管理主线；另建 40 人领跑者 + 448 人应用者的 AI 种子池，两条线分开考核。</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="insight-grid mt24" id="skillInsights"></div>
+    </section>
+
+    <section class="section" id="ai">
+      <div class="sec-head">
+        <div><p class="eyebrow">04 / AI READINESS</p><h2>AI 盘点：488 人就绪，但 80.8% 仍是空白</h2><p>AI 就绪定义为 5 项核心 AI 技能中任一达到 L3+。领跑者需要至少 2 项 AI 技能达到 L4+；当前只有 40 人。</p></div>
+        <div class="sec-side">AI 就绪 16.3%<br>领跑者 1.3%</div>
+      </div>
+      <div class="grid4" id="aiStats"></div>
+      <div class="card mt14" id="ai-maturity">
+        <div class="card-head"><div><h3>AI 成熟度分层</h3><small>四层互斥，合计 3,000 人</small></div><span class="tag purple">尖塔型</span></div>
+        <div class="ai-maturity" id="aiSegments"></div>
+        <div class="stack mt18" id="aiStack"></div>
+        <div class="legend" id="aiLegend"></div>
+        <p class="note">领跑者 40 人（1.3%）是内部种子；应用者 448 人（14.9%）是腰部；接触者 88 人（2.9%）只到 L1–L2；空白 2,424 人（80.8%），其中 375 人没有技能快照、2,049 人有快照但无 AI。覆盖率问题比“总量不足”更突出。</p>
+      </div>
+      <div class="card mt14">
+        <div class="card-head"><div><h3>六项 AI 技能明细</h3><small>持有人数、等级结构、半衰期与稀缺标签</small></div><span class="tag">702 条 AI 技能记录</span></div>
+        <div class="table-wrap"><table class="data-table" id="aiSkills"></table></div>
+        <p class="note">合格 = L3+（能独立负责模块）；精通 = L4+（能设计方案并指导他人）。6 项技能合计 714 条合格记录、407 条精通记录，因一人多技能存在重复计数；去重后 AI 就绪 488 人。</p>
+      </div>
+      <div class="grid2 mt14" id="ai-gap">
+        <div class="card">
+          <div class="card-head"><div><h3>事业群渗透</h3><small>AI 就绪人数 / 该群体人数</small></div><span class="tag">分化明显</span></div>
+          <div id="aiBus"></div>
+          <p class="note">平台技术 28.8%、国际化 28.6% 领先；商业化 8.8% 落后；人力资源、行政、法务、PMO 为 0。财务中心 34.2% 的分母只有 79 人。</p>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>项目缺口与培训</h3><small>5 个业务项目合计缺口 104 人；AI 培训 4 门</small></div><span class="tag red">缺口 104</span></div>
+          <div class="gap-list" id="projectGaps"></div>
+          <div class="table-wrap mt14"><table class="data-table" id="aiTraining"></table></div>
+        </div>
+      </div>
+
+      <div class="card mt14">
+        <div class="card-head"><div><h3>AI 就绪的四个断层：不是总量不够，是分布不对</h3><small>把 488 人拆成职级、司龄、组织、项目四个切面；每个切面都指向不同的决策</small></div><span class="tag orange">分层识别</span></div>
+        <div class="quad-grid">
+          <div class="quad broad" style="border-top-color:var(--brand)"><div class="qh"><b>职级断层</b><span class="qn" style="color:var(--brand)">22.3%</span></div><div class="qs">P6+ 就绪率；P4 10.1%、P3 0%</div><p style="font-size:10.5px;color:var(--muted);line-height:1.6;margin-top:6px">290/488 名就绪者来自 P6+（59.4%）；40 名领跑者中 34 人也是 P6+。AI 目前是“资深者的技能”，还不是组织能力。P3 的 84 人没有任何 AI 就绪记录。</p></div>
+          <div class="quad thin" style="border-top-color:var(--orange)"><div class="qh"><b>司龄断层</b><span class="qn" style="color:var(--orange)">9.2%</span></div><div class="qs">0–6 月就绪率；3 年以上 22.1%</div><p style="font-size:10.5px;color:var(--muted);line-height:1.6;margin-top:6px">770 名新员工中 688 人 AI 空白（89.4%），技能档案也只有 51.3%。不是新人学不会，而是入职 90 天内没有 AI 基线；等他们“自然成长”，项目已经换方向。</p></div>
+          <div class="quad deep" style="border-top-color:var(--purple)"><div class="qh"><b>组织断层</b><span class="qn" style="color:var(--purple)">28.8%</span></div><div class="qs">平台技术；商业化 8.8%、职能 0%</div><p style="font-size:10.5px;color:var(--muted);line-height:1.6;margin-top:6px">40 名领跑者中 27 人在平台技术，消费 10、企业服务 2、国际化 1；商业化 0。AI 能力被锁在平台，业务侧只能“提需求”，无法“共设计”。</p></div>
+          <div class="quad zero" style="border-top-color:var(--red)"><div class="qh"><b>项目断层</b><span class="qn" style="color:var(--red)">104</span></div><div class="qs">5 个项目合计缺口；就绪 488 人</div><p style="font-size:10.5px;color:var(--muted);line-height:1.6;margin-top:6px">星图 26 / 智能客服 20 / 具身 12 / 数据中台 6 / 海外 40。缺口不是“没人”，而是“人不在项目需要的技能组合上”；应用层 258 人，模型适配只有 155 人。</p></div>
+        </div>
+      </div>
+
+      <div class="split-2 mt14">
+        <div class="card">
+          <div class="card-head"><div><h3>40 名领跑者：种子网络，还是单点依赖？</h3><small>领跑者 = ≥2 项 AI 技能 L4+；分布高度集中</small></div><span class="tag purple">种子池</span></div>
+          <div class="table-wrap"><table class="data-table">
+            <thead><tr><th>切面</th><th>分布</th><th>读法</th></tr></thead>
+            <tbody>
+              <tr><td>事业群</td><td>平台 27 / 消费 10 / 企业 2 / 国际 1</td><td>67.5% 在平台；商业化 0</td></tr>
+              <tr><td>职级</td><td>P6+ 34 / M 3 / P5 2 / P4 1</td><td>85% 是 P6+；P4 只有 1 人</td></tr>
+              <tr><td>覆盖</td><td>40 人 / 3,000 人 = 1.3%</td><td>人均要覆盖 75 人，不现实</td></tr>
+              <tr><td>放大器</td><td>应用者 448 人（14.9%）</td><td>第二圈比第一圈更关键</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">如果 5 名领跑者离开，种子网络直接损失 12.5%；其中 4 人来自平台技术。建议给 40 人做“双人备份”：每个关键方向至少 2 名 L4+，并把 448 名应用者中的 80 人培养成第二圈导师。</p>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>培训的就绪率：看着不错，但有选择偏差</h3><small>参训者本来就来自 AI 相关岗位，不能把“参训后就绪”当因果</small></div><span class="tag orange">效果边界</span></div>
+          <div class="table-wrap"><table class="data-table">
+            <thead><tr><th>课程</th><th>参训</th><th>就绪</th><th>就绪率</th></tr></thead>
+            <tbody>
+              <tr><td>大模型应用开发工作坊</td><td>49</td><td>16</td><td><b>32.7%</b></td></tr>
+              <tr><td>数据仓库分层建模</td><td>41</td><td>14</td><td><b>34.1%</b></td></tr>
+              <tr><td>数据驱动的产品决策</td><td>41</td><td>12</td><td>29.3%</td></tr>
+              <tr><td>RAG 系统设计与调优</td><td>31</td><td>8</td><td>25.8%</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">四门课的就绪率 25.8%–34.1%，都高于全公司 16.3%；但参训者是从 AI 相关岗位选出来的，且课程与项目任务同步。正确的用法是“用课程筛种子、用项目验能力”，不是“上完课就算就绪”。</p>
+        </div>
+      </div>
+
+      <div class="card mt14">
+        <div class="card-head"><div><h3>真正的瓶颈是评测，不是模型</h3><small>LLM 应用 36 人、评测/实验只有 3 人；项目缺口却在“推荐 + LLM + 评测”的复合能力</small></div><span class="tag red">决策判断</span></div>
+        <p style="font-size:11.5px;color:var(--muted);line-height:1.75">岗位子画像里，LLM 应用 36 人、推荐/搜索 23 人、评测/实验只有 3 人。星图推荐重构缺口 26 人、智能客服 2.0 缺口 20 人，两个项目都要求“离线指标 + 在线实验 + 失败归因”，但组织里能独立做评测的人不到 5 个。<b>缺的不是会调 API 的人，而是能定义“什么叫有效”的人。</b></p>
+        <div class="decisionbox" style="margin-top:8px"><b>决策含义</b><p>下一批 AI 培养预算优先投“评测/实验”而不是“提示词”：先从 448 名应用者中选 20 人做 6 周评测训练，再让他们回到星图/客服项目做离线评估；目标 6 个月内评测子画像从 3 人增至 10 人。</p><div class="trade">代价：短期模型上线速度可能变慢；收益：减少“上线后才知道没用”的返工。</div></div>
+      </div>
+
+      <div class="insight-grid mt24" id="aiInsights"></div>
+    </section>
+
+    <section class="section" id="migration">
+      <div class="sec-head">
+        <div><p class="eyebrow">05 / MOBILITY</p><h2>技能迁移：相邻 4 个月，远域 16 个月</h2><p>用同一批人的技能共现率（P(目标|起点)）与 lift 判断迁移梯度。共现不等于因果，但它能揭示“哪些技能经常一起出现”。</p></div>
+        <div class="sec-side">8 条路径<br>3 条 AI 相邻路径</div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h3>L1–L5 能力阶梯</h3><small>以“大模型微调”的技能字典定义为锚，适用于多数技术技能</small></div><span class="tag blue">9,120 条记录</span></div>
+        <div class="level-ladder" id="levelLadder"></div>
+        <p class="note">合格与精通不是同一件事：L3 能独立负责模块，L4 能解决非标问题并指导他人，L5 能定义团队标准。盘点时应先锚定“岗位需要哪一级”，再谈缺口。</p>
+      </div>
+      <div id="migration-path" class="mt24">
+        <div class="sec-head" style="margin-bottom:12px"><div><p class="eyebrow">PATHS</p><h2 style="font-size:22px">迁移梯度与周期预估</h2></div><div class="sec-side">周期 = 共现率 + 域距离<br>成本 = 培训 + 导师工时</div></div>
+        <div class="table-wrap mb14" style="margin-bottom:14px"><table class="data-table" id="tierTable"></table></div>
+        <div class="mig-grid" id="migrationGrid"></div>
+      </div>
+      <div class="grid2 mt14" id="migration-heat">
+        <div class="card">
+          <div class="card-head"><div><h3>共现热力</h3><small>P(列技能 | 行技能)；数值越高，迁移越顺</small></div><span class="tag">8 × 8</span></div>
+          <div class="table-wrap"><table class="heat" id="heatmap"></table></div>
+          <p class="note">对角线不适用；颜色越深表示共现率越高。跨域单元格普遍偏浅，说明“培训即可迁移”的假设不成立。</p>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>合格 / 精通锚定</h3><small>AI 技能的 L3+ 与 L4+ 人数</small></div><span class="tag green">可判定</span></div>
+          <div class="table-wrap"><table class="data-table" id="passTable"></table></div>
+          <p class="note">合格判定建议再加两条：近 12 个月有实际项目使用；有可复核的产物或评估记录。仅看等级会把“学过”误判为“能交付”。</p>
+        </div>
+      </div>
+
+      <div class="card mt14">
+        <div class="card-head"><div><h3>源池 ≠ 可迁移池：大池子里只有一小撮人真的可动</h3><small>起点技能持有人数、其中 L3+、与目标技能共现人数；共现 L3+ 才是“有底座且可迁移”</small></div><span class="tag orange">供给识别</span></div>
+        <div class="table-wrap"><table class="data-table">
+          <thead><tr><th>路径</th><th>起点人数</th><th>其中 L3+</th><th>共现</th><th>共现 L3+</th><th>占起点</th><th>判断</th></tr></thead>
+          <tbody>
+            <tr><td>商务谈判 → SaaS 商业化</td><td>424</td><td>265</td><td>85</td><td>55</td><td><b>20.0%</b></td><td>相邻；可项目制转 20–30 人</td></tr>
+            <tr><td>Java → Go</td><td>123</td><td>109</td><td>14</td><td>14</td><td>11.4%</td><td>相邻；后端底座可复用</td></tr>
+            <tr><td>机器学习工程 → 大模型微调</td><td>124</td><td>112</td><td>11</td><td>11</td><td>8.9%</td><td>相邻；同任务链</td></tr>
+            <tr><td>推荐系统 → RAG 检索增强</td><td>152</td><td>121</td><td>13</td><td>11</td><td>8.6%</td><td>相邻；最短 AI 应用路径</td></tr>
+            <tr><td>向量检索 → RAG 检索增强</td><td>151</td><td>120</td><td>13</td><td>12</td><td>8.6%</td><td>相邻；检索底座直接复用</td></tr>
+            <tr><td>微服务架构 → 数据仓库分层建模</td><td>128</td><td>117</td><td>5</td><td>4</td><td>3.9%</td><td>中等；需补数据建模</td></tr>
+            <tr><td>自动化测试 → A/B 实验设计</td><td>82</td><td>66</td><td>2</td><td>2</td><td>2.4%</td><td>远域；不建议批量</td></tr>
+            <tr><td>SaaS 商业化 → 需求分析</td><td>446</td><td>364</td><td>5</td><td>5</td><td>1.1%</td><td>远域；只做个人发展</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">商务谈判的源池最大（424 人 / 265 人 L3+），但只有 85 人与 SaaS 商业化共现、55 人同时 L3+；自动化测试 66 名 L3+ 里只有 2 人碰过 A/B。培训能覆盖“知识”，覆盖不了“任务暴露”；批量跨域培训的期望值应该很低。</p>
+      </div>
+
+      <div class="split-2 mt14">
+        <div class="card">
+          <div class="card-head"><div><h3>迁移决策树：先问三个问题，再谈周期</h3><small>同一任务链、共享工程底座、跨域，是三种完全不同的投资</small></div><span class="tag green">决策规则</span></div>
+          <div class="findings">
+            <div class="finding"><div class="fh"><span class="fn">Q1</span><b>目标技能是否在同一任务链？</b></div><p>是：Java→Go、ML→微调、推荐/向量→RAG。用 8–12 周真实项目 + 导师复盘，周期 3–5 个月；不要先上 40 小时课程。</p><div class="ev">相邻 5 条；权重 43–100</div></div>
+            <div class="finding"><div class="fh"><span class="fn">Q2</span><b>是否共享工程底座？</b></div><p>部分：微服务→数仓。需要补 SQL/建模/指标口径，周期 6–9 个月；只投有后端或数据基础的人，不做全员。</p><div class="ev">中等 1 条；成本约 2.1 万元</div></div>
+            <div class="finding"><div class="fh"><span class="fn">Q3</span><b>是否跨域且无共同任务？</b></div><p>是：测试→A/B、SaaS→需求。周期 12–18 个月，成本 2.8–3.2 万元；只适合个人发展计划，不纳入批量培养或编制补位。</p><div class="ev">远域 2 条；共现仅 2 / 5 人</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>轮岗与继任：有名单，没有“交接”</h3><small>1,030 条轮岗记录、243 条继任记录；但“已接任”为 0</small></div><span class="tag red">证据缺口</span></div>
+          <div class="pipe">
+            <div><b>1,030</b><small>轮岗记录</small></div>
+            <div><b>243</b><small>继任记录</small></div>
+            <div><b>226</b><small>内部继任</small></div>
+            <div class="loss"><b>0</b><small>已接任</small></div>
+          </div>
+          <div class="table-wrap mt12"><table class="data-table">
+            <thead><tr><th>就绪度</th><th>人数</th><th>读法</th></tr></thead>
+            <tbody>
+              <tr><td>立即可接任（0–1 年）</td><td><b>104</b></td><td>名单充足，但未发生交接</td></tr>
+              <tr><td>1–2 年可接任</td><td>54</td><td>需要 1 次跨团队项目</td></tr>
+              <tr><td>2–3 年可接任</td><td>48</td><td>发展期，不宜提前承诺</td></tr>
+              <tr><td>3 年以上 / 暂不具备</td><td>22 / 15</td><td>需重新评估岗位要求</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">1,030 条轮岗记录全部标记“已转化”，像一个未清洗的字段，不能用来证明轮岗有效；243 条继任记录里 226 条内部、104 人“立即可接任”，但“已接任”为 0。真正的问题不是“没有梯队”，而是“梯队没有发生真实交接”。</p>
+        </div>
+      </div>
+
+      <div class="insight-grid mt24" id="migrationInsights"></div>
+    </section>
+
+    <section class="section" id="job">
+      <div class="sec-head">
+        <div><p class="eyebrow">06 / JOB PROFILE</p><h2>岗位画像：高级算法工程师，93 人挂在 10 个岗位上</h2><p>岗位画像来自真实 JD 版本（POS00095 / JD000000000119）与 93 名在岗者数据。置信度高，但“硕士+”要求与 30.1% 的硕士占比存在张力。</p></div>
+        <div class="sec-side">P6 · 增长数据组<br>置信度：高</div>
+      </div>
+      <div class="job-banner">
+        <div class="job-title">
+          <p class="eyebrow">JOB PROFILE / P6</p>
+          <h3>高级算法工程师</h3>
+          <p>推荐 / 搜索 · 特征与 A/B · 大模型落地 · 评估基准</p>
+          <div class="job-meta"><span class="tag dark">增长数据组</span><span class="tag dark">算法数据</span><span class="tag green-dark">10 个岗位</span><span class="tag purple-dark">AI 就绪 57.0%</span></div>
+        </div>
+        <div class="job-stats" id="jobStats"></div>
+      </div>
+      <div class="grid2 mt14">
+        <div class="card">
+          <div class="card-head"><div><h3>组织约束与张力</h3><small>岗位不是孤立的 JD，而是业务缺口与人才供给的交点</small></div><span class="tag orange">待补位 26</span></div>
+          <div class="callout warn"><b>核心张力：</b>星图推荐重构需要 64 人、内部就绪 38 人、缺口 26 人；该岗位历史 10 单 / 19 HC 已全部到岗，但中位到岗 131 天（均值 193 天）；2026 年仅开 3 单 / 5 HC，按此节奏 26 人缺口要补 5 年以上。外部招聘能补人，补不了“推荐 + LLM + 评测”的复合能力。</div>
+          <ul class="jd-list mt14">
+            <li><b>业务困境：</b>推荐/搜索迭代需要 A/B 体系支撑，但 JD 仍以推荐/搜索为主（34%），LLM 仅 22%，与 26 人的 AI 应用缺口不匹配。</li>
+            <li><b>能力缺口：</b>57.0% 在岗者 AI 就绪，但 JD 中 LLM 只占 22%；RAG、评测、成本控制没有独立能力项。</li>
+            <li><b>补位方向：</b>内部把推荐/向量人才迁移到 RAG；外部优先招“能落地 + 能证明有效”的人，而不是堆算法名词。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>供给与薪酬</h3><small>93 名在岗者；P6 月固定薪</small></div><span class="tag blue">P25–P75</span></div>
+          <div class="mini-stats">
+            <div class="mini"><small>在岗人数</small><b>93</b><span>10 个岗位 · 9.3 人/岗</span></div>
+            <div class="mini"><small>硕士及以上</small><b>30.1%</b><span>JD 要求“硕士+”</span></div>
+            <div class="mini"><small>绩效 S/A</small><b>65.6%</b><span>全公司 63.7%</span></div>
+            <div class="mini"><small>中位司龄</small><b>17 月</b><span>团队偏新</span></div>
+          </div>
+          <div class="mt14">
+            <div class="bar-row"><span class="nm">P25 月固定薪</span><div class="bar"><i style="width:82%;background:#94a3b8"></i></div><span class="vl"><b>25,171 元</b></span></div>
+            <div class="bar-row"><span class="nm">P50 月固定薪</span><div class="bar"><i style="width:90%;background:var(--brand)"></i></div><span class="vl"><b>27,679 元</b></span></div>
+            <div class="bar-row"><span class="nm">P75 月固定薪</span><div class="bar"><i style="width:100%;background:#0f7a55"></i></div><span class="vl"><b>30,607 元</b></span></div>
+          </div>
+          <p class="note">该岗位历史 10 单 / 19 HC / 19 到岗；中位到岗 131 天（均值 193 天）。薪酬带宽不是唯一瓶颈，岗位画像与面试判定才是。</p>
+        </div>
+      </div>
+      <div class="card mt14">
+        <div class="card-head"><div><h3>一岗十团队：岗位名称是“高级算法”，实际是 8 条任务链</h3><small>93 人挂在 10 个岗位上，全部 P6；从数据仓库、BI 到推荐、搜索、大模型、风控，共用一张 JD</small></div><span class="tag orange">岗位架构</span></div>
+        <div class="table-wrap"><table class="data-table">
+          <thead><tr><th>岗位</th><th>团队</th><th>事业群</th><th>在岗</th><th>实际任务链</th></tr></thead>
+          <tbody>
+            <tr><td>POS00095</td><td>增长数据组</td><td>消费业务</td><td>8</td><td>推荐/搜索、增长实验</td></tr>
+            <tr><td>POS00101</td><td>用户画像组</td><td>消费业务</td><td>7</td><td>特征、标签、用户画像</td></tr>
+            <tr><td>POS00320</td><td>数仓与离线组</td><td>平台技术</td><td>15</td><td>数仓分层、离线链路</td></tr>
+            <tr><td>POS00326</td><td>实时计算组</td><td>平台技术</td><td>13</td><td>Flink、实时特征</td></tr>
+            <tr><td>POS00332</td><td>数据治理组</td><td>平台技术</td><td>8</td><td>元数据、质量、权限</td></tr>
+            <tr><td>POS00338</td><td>BI 与指标体系组</td><td>平台技术</td><td>6</td><td>指标口径、BI、归因</td></tr>
+            <tr><td>POS00345</td><td>推荐算法组</td><td>平台技术</td><td>13</td><td>召回、排序、策略</td></tr>
+            <tr><td>POS00351</td><td>搜索算法组</td><td>平台技术</td><td>9</td><td>检索、相关性、排序</td></tr>
+            <tr><td>POS00357</td><td>大模型应用组</td><td>平台技术</td><td>10</td><td>RAG、Agent、评测</td></tr>
+            <tr><td>POS00363</td><td>风控算法组</td><td>平台技术</td><td>4</td><td>欺诈、异常、规则</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">同一张 JD 覆盖 8 条任务链：数据平台 42 人（45.2%）、推荐/搜索 22 人、大模型 10 人、风控 4 人、消费侧 15 人；所谓“高级算法”近一半是数据工程。用“硕士+ + 3 年推荐/搜索”筛所有人，会把数仓、BI、治理岗误判为“不匹配”；反过来，用“算法通才”招进来的人，也未必能接管数仓链路。</p>
+      </div>
+
+      <div class="split-2 mt14">
+        <div class="card">
+          <div class="card-head"><div><h3>子画像与岗位：三种缺口</h3><small>技能标签可重叠，岗位按组织归属；二者不能直接相加</small></div><span class="tag purple">子画像</span></div>
+          <div class="table-wrap"><table class="data-table">
+            <thead><tr><th>子画像</th><th>技能标签</th><th>对应岗位</th><th>主要缺口</th></tr></thead>
+            <tbody>
+              <tr><td>推荐 / 搜索</td><td>23</td><td>22</td><td>星图 26 人；排序/实验复合</td></tr>
+              <tr><td>LLM 应用</td><td>36</td><td>10</td><td>智能客服 20 人；RAG/评测</td></tr>
+              <tr><td>评测 / 实验</td><td><b style="color:var(--red)">3</b></td><td>0（专职）</td><td>最窄瓶颈；目标 10 人</td></tr>
+              <tr><td>数据平台</td><td>—</td><td>42</td><td>中台升级 6 人；数仓/实时</td></tr>
+              <tr><td>风控</td><td>—</td><td>4</td><td>样本小；按项目补</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">推荐/搜索的岗位与技能标签基本匹配（23 vs 22），LLM 应用是“技能多于岗位”（36 vs 10），说明能力散落在各团队、没有形成专职编制；评测只有 3 人，是三个缺口里最窄、也最容易被忽略的一个。</p>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>招聘漏斗：能招到，但慢在筛选</h3><small>该岗位历史 10 单；不是 2026 年单年数据</small></div><span class="tag blue">10 单 / 19 HC</span></div>
+          <div class="pipe">
+            <div><b>249</b><small>申请</small></div>
+            <div><b>387</b><small>面试</small></div>
+            <div><b>21</b><small>offer</small></div>
+            <div><b>19</b><small>到岗</small></div>
+          </div>
+          <div class="mt14">
+            <div class="bar-row"><span class="nm">HC 完成</span><div class="bar"><i style="width:100%;background:#0f7a55"></i></div><span class="vl"><b>19 / 19</b></span></div>
+            <div class="bar-row"><span class="nm">offer 接受</span><div class="bar"><i style="width:90.5%;background:#2457e6"></i></div><span class="vl"><b>19 / 21</b></span></div>
+            <div class="bar-row"><span class="nm">中位到岗</span><div class="bar"><i style="width:100%;background:#a85a08"></i></div><span class="vl"><b>131 天</b></span></div>
+            <div class="bar-row"><span class="nm">均值到岗</span><div class="bar"><i style="width:100%;background:#b83246"></i></div><span class="vl"><b>193 天</b></span></div>
+          </div>
+          <p class="note">19 个 HC 全部到岗、offer 接受 90.5%，说明“钱和 offer”不是瓶颈；中位 131 天、均值 193 天，慢在申请→面试→决策的长尾。面试量（387）高于申请量（249），说明一个候选人被多轮面试，流程成本高。</p>
+        </div>
+      </div>
+
+      <div class="timeline mt14">
+        <div class="tl"><div class="when">BUILD · 6 个月</div><b>内部转 20 人：推荐/向量 → RAG</b><p>从 121 名推荐 L3+、120 名向量 L3+ 中选 20 人；8 周项目 + 导师；目标 20 人达到 RAG L3，优先补星图 26 人缺口。</p><p class="note" style="margin-top:5px">成功标准：能独立完成检索召回、评估与失败归因</p></div>
+        <div class="tl"><div class="when">BUY · 90 天启动</div><b>外部定向 6 人：LLM 应用 + 评测</b><p>不再招“算法通才”；JD 拆成推荐/LLM/评测三份；目标到岗 6 人，把中位到岗从 131 天压到 90 天；评测岗优先。</p><p class="note" style="margin-top:5px">成功标准：6 个月内独立负责一个项目评估</p></div>
+        <div class="tl"><div class="when">BORROW · 12 个月</div><b>40 名领跑者 + 448 名应用者做“第二圈”</b><p>每名领跑者带 2 名应用者，80 人进入第二圈；目标 10 人成为内部讲师/导师，降低对 40 人的单点依赖。</p><p class="note" style="margin-top:5px">成功标准：第二圈独立交付 1 个 AI 应用</p></div>
+      </div>
+
+      <div class="card mt14" id="job-anchor">
+        <div class="card-head"><div><h3>能力项 × 概念锚 × 面试判定锚</h3><small>“合格”必须能被第三方复核；“不合格”要能指出缺哪一步</small></div><span class="tag">6 个维度</span></div>
+        <div class="table-wrap"><table class="data-table anchor-table" id="anchorTable"></table></div>
+      </div>
+      <div class="jd-doc mt14" id="job-jd">
+        <div class="jd-head">
+          <div><h3>高级算法工程师 · 标准 JD</h3><p>职位描述 / 职位要求 / 核心技能 · 版本 JD000000000119</p></div>
+          <div style="text-align:right"><span class="tag blue">P6</span><span class="tag">增长数据组</span><p class="note" style="margin-top:5px">汇报：增长数据组负责人 · 下属 7 人</p></div>
+        </div>
+        <div class="jd-meta">
+          <div><small>所属部门</small><b>增长数据组</b></div>
+          <div><small>职级区间</small><b>P6</b></div>
+          <div><small>学历 / 经验</small><b>硕士+ · 3 年+</b></div>
+          <div><small>绩效标准</small><b>OKR≥80% · 可用性≥99.95%</b></div>
+        </div>
+        <div class="jd-body">
+          <div>
+            <h4>职位描述 · 职责权重</h4>
+            <div id="dutyList"></div>
+            <h4 style="margin-top:16px">核心技能 · 动宾结构</h4>
+            <ul class="jd-list">
+              <li>设计并迭代推荐/搜索模型，对核心业务指标负责。</li>
+              <li>搭建特征与 A/B 实验体系，支撑科学决策与归因。</li>
+              <li>推动大模型能力在业务场景落地，控制推理成本与幻觉风险。</li>
+              <li>沉淀算法文档与评估基准，提升团队复用与交付确定性。</li>
+              <li>与产品、数据、工程协作，明确接口、权限与验收标准。</li>
+              <li>跟踪业界进展，形成可执行的技术选型与路线建议。</li>
+            </ul>
+          </div>
+          <div>
+            <h4>职位要求</h4>
+            <ul class="jd-list">
+              <li>硕士及以上，计算机、数学、统计或相关专业；或具备等效的工程与项目证据。</li>
+              <li>3 年以上推荐/搜索/广告算法经验，有完整项目从设计到上线。</li>
+              <li>熟练使用 Python / PyTorch，能独立完成特征、训练、评估与部署。</li>
+              <li>理解 A/B 实验、显著性、护栏指标与长期效应，能解释取舍。</li>
+              <li>有大模型应用（RAG / 微调 / 评测）落地经验者优先。</li>
+              <li>能把技术方案翻译成业务语言，推动跨团队协作。</li>
+            </ul>
+            <h4 style="margin-top:16px">技能标签</h4>
+            <div class="jd-skills" id="jdSkills"></div>
+            <p class="jd-note">本 JD 由项目内真实 JD 版本与在岗者数据生成，仅用于演示与讨论；“硕士+”为原 JD 要求，建议按岗位实际任务校准，避免把学历当能力代理。</p>
+          </div>
+        </div>
+      </div>
+      <div class="insight-grid mt24" id="jobInsights"></div>
+    </section>
+
+    <section class="section" id="summary">
+      <div class="sec-head">
+        <div><p class="eyebrow">07 / CONCLUSIONS</p><h2>核心结论：真正的风险不是 C，而是 B 的“低波动”</h2><p>四句话概括全报告，再用分层干预把洞察变成动作。所有目标都是建议值，需业务与 HR 共同校准。</p></div>
+        <div class="sec-side">4 条结论<br>7 组干预</div>
+      </div>
+      <div class="concl-grid" id="conclusions"></div>
+
+      <div class="mt24">
+        <div class="sec-head" style="margin-bottom:12px"><div><p class="eyebrow">DECISIONS</p><h2 style="font-size:22px">如果只做三件事</h2></div><div class="sec-side">先做能改变分母的事<br>再做能复制的事</div></div>
+        <div class="timeline">
+          <div class="tl"><div class="when">0–90 天 · 补证据</div><b>把 710 人从“未分型”里拿出来</b><p>375 人无技能档案 + 335 人仅单期；先补 375 人档案、再给 335 人做一次基线评估。未建档者不进入成长性比较，避免把“没记录”误判为“没成长”。</p><p class="note" style="margin-top:5px">目标：技能档案覆盖 87.5% → 95%；未分型 710 → 300 以内</p></div>
+          <div class="tl"><div class="when">6–12 个月 · 做任务</div><b>把 B 组的 25% 推进 A，而不是再开一门课</b><p>B 组 1,037 人、培训参与 60.4%、评估参与 74.6%，但平均 Δ 仅 +0.06。给 259 人 8–12 周拉伸任务包 + A 组导师；不以课时统计完成。</p><p class="note" style="margin-top:5px">目标：A 占比 30.0% → 36%；B 组任务暴露率 ≥70%</p></div>
+          <div class="tl"><div class="when">6 个月 · 改结构</div><b>拆岗位、补评测，解决 26 人缺口</b><p>“高级算法”拆成推荐/LLM/评测三份 JD；评测从 3 人补到 10 人；内部转 20 人、外部招 6 人；中位到岗 131 天 → 90 天。</p><p class="note" style="margin-top:5px">目标：26 人缺口关闭；评测/实验 3 → 10 人</p></div>
+        </div>
+      </div>
+
+      <div class="card mt14">
+        <div class="card-head"><div><h3>三个不做：比“做什么”更能防止误伤</h3><small>每一条都对应一个容易被误读的数据事实</small></div><span class="tag red">决策边界</span></div>
+        <div class="split-3">
+          <div class="decisionbox" style="border-left-color:var(--red);background:linear-gradient(90deg,var(--red-soft),#fff 62%)"><b>不把 C 组当淘汰名单</b><p>C 组 258 人，绩效 S/A 68.2%，高于全公司 63.7%；可带教率 47.7%，是四组最低。回落更像任务/口径变化，不是能力差。</p><div class="trade">先诊断，再决定是否调整岗位；不做末位淘汰。</div></div>
+          <div class="decisionbox" style="border-left-color:var(--orange);background:linear-gradient(90deg,var(--orange-soft),#fff 62%)"><b>不把培训当成长</b><p>B 组培训参与 60.4%、评估参与 74.6%，都是四组最高，但平均 Δ 仅 +0.06。课时不是成长，任务暴露才是。</p><div class="trade">培训预算与任务包绑定；不单独考核课时。</div></div>
+          <div class="decisionbox" style="border-left-color:var(--purple);background:linear-gradient(90deg,var(--purple-soft),#fff 62%)"><b>不把 AI 当招聘数量</b><p>488 人就绪，但 40 名领跑者中 27 人在平台、34 人是 P6+；评测只有 3 人。再招 100 个“算法”也补不了评测与业务复合缺口。</p><div class="trade">按子画像招；先补评测，再补应用。</div></div>
+        </div>
+      </div>
+
+      <div class="card mt14" id="actions">
+        <div class="card-head"><div><h3>分层干预策略</h3><small>按群体风险与证据强度分配动作；目标是建议值，不是承诺</small></div><span class="tag green">12 个月窗口</span></div>
+        <div class="table-wrap"><table class="action-table" id="actionTable"></table></div>
+        <p class="note">优先级：先补证据（D + 未分型），再做任务（B），最后做标杆复制（A）。C 组先诊断再干预，避免把口径回落误判为能力退化。</p>
+      </div>
+      <div class="mt24" id="method">
+        <div class="sec-head" style="margin-bottom:12px"><div><p class="eyebrow">METHOD</p><h2 style="font-size:22px">口径、来源与使用边界</h2></div><div class="sec-side">可复核<br>可异议</div></div>
+        <details class="method" open><summary>多模型交叉复核与口径裁决</summary>
+          <p>成长/AI、技能/迁移、岗位/组织三组独立分析分别建模，再由主报告交叉复核；冲突项回到原始表裁决，避免“看起来合理”的二手结论。</p>
+          <ul>
+            <li><b>关键岗位：</b>ORG07 的 <code>is_key_position=1</code> 为 51 个，其中 33 个在平台技术；此前把岗位数、在岗人数混算会得到 94，已统一为“50/51 个岗位有技能档案、74/81 名在岗者有档案”。</li>
+            <li><b>算法招聘：</b>“高级算法工程师”历史 10 单 / 19 HC / 19 到岗（2024–2026），但 2026 年仅 3 单 / 5 HC；26 人缺口按此节奏要补 5 年以上，不能把“历史招满”当成“现在能补”。</li>
+            <li><b>管理负荷：</b>M 序列 147 人平均带 4.4 人，P 序列无直接下属记录；因此只把“147 名管理者绩效全 S/A”作为评价口径异常，不采用“279 名隐形管理者”的推断。</li>
+            <li><b>技能复合：</b>技术复合者与业务复合者的交集为 0，说明“复合人才”在档案里几乎不可见；这与 BU×技能矩阵的 0.3% / 0% 互相印证。</li>
+          </ul>
+        </details>
+        <details class="method" open><summary>数据来源与分母</summary><div class="source-grid" id="sourceGrid"></div><p>在职 3,000 人 = 正式 2,238 + 试用 762；技能档案 2,625 人（87.5%），9,120 条；双期可比 2,290 人；绩效 2,456 条在职（另 561 条离职）；人才盘点 2,456 条在职（另 561 条离职）；JD 822 版；岗位 645 个。</p></details>
+        <details class="method" open><summary>成长性 A/B/C/D 的判定</summary><p>A：两期人均等级差 ≥ +0.5；C：≤ −0.34；中间段有评估或培训记录为 B；中间段两者皆无为 D。未分型 710 人 = 335 人仅 9 月单期 + 375 人无技能档案。A 内 225 人 delta ≥ 1.0，为跃迁型；463 人为稳步型。</p></details>
+        <details class="method" open><summary>技能、AI 与迁移口径</summary><p>技能等级取 manager_level / certified_level / self_level 的优先级；AI 就绪 = 5 项 AI 技能任一 L3+；领跑者 = ≥2 项 AI 技能 L4+；漏斗按任一等级持有人数，层级间非严格包含；迁移共现率 = 同时持有目标技能的人数 ÷ 起点技能持有人数，lift = 共现率 ÷ 目标技能基础覆盖率。</p></details>
+        <details class="method"><summary>边界与不应做的推断</summary><ul><li>模拟数据，人物与业务均为演示，不对应真实个人或公司。</li><li>技能快照只有两期，不能建立长期趋势；Q3 评估集中，季度比较受节奏影响。</li><li>技能档案覆盖 87.5%，前端技能 0 人，存在档案缺口；不能据此断言“无人具备”。</li><li>等级变化与绩效无正相关：C 组绩效 S/A 68.2%，高于全公司 63.7%，不能把回落解释为能力退化。</li><li>迁移共现不等于因果；周期与成本是估算，需用真实任务验证。</li><li>岗位薪酬为 P6 月固定薪，不含奖金、股权与长期激励；招聘周期样本仅 10 单。</li><li>本报告不用于个体排名、晋升、淘汰或招聘拒绝；高风险结论必须由人复核。</li></ul></details>
+        <details class="method"><summary>如何使用这份报告</summary><p>先看分母与覆盖率，再看分型；先问“证据是否可比”，再问“人是否不行”。任何干预都应先定义目标岗位与目标等级，再用任务包和导师反馈验证，而不是用培训课时替代任务暴露。</p></details>
+      </div>
+    </section>
+
+    <footer>
+      <div><b>某互联网科技公司 · 组织与人才数据洞察</b><br>2026-10-31 快照 · 3,000 人模拟样本 · 5 份专题报告</div>
+      <div style="text-align:right">数据为项目模拟，仅用于产品演示与讨论<br>不构成个体绩效、晋升、淘汰或招聘结论</div>
+    </footer>
+  </main>
+</div>
+<button id="topBtn" aria-label="回到顶部">↑</button>
+<script src="data/insight.js"></script>
+<script src="data/skill-heat.js"></script>
+<script>
+'use strict';
+const D=window.INSIGHT_DATA;
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString('zh-CN');
+const pc=(n,d)=>d?((n/d*100).toFixed(1)+'%'):'—';
+const signed=n=>(n>0?'+':'')+n;
+const tag=(t,label)=>`<span class="tag ${t}">${label}</span>`;
+const bar=(v,max,color)=>`<div class="bar"><i style="width:${Math.max(2,Math.min(100,v/max*100))}%;${color?'background:'+color:''}"></i></div>`;
+if(!D){document.body.innerHTML='<div style="padding:40px;font-family:sans-serif">数据文件未加载：请确认 web/data/insight.js 存在。</div>';throw new Error('INSIGHT_DATA missing');}
+const M=D.meta,G=D.growth,S=D.skills,A=D.ai,MG=D.migration,J=D.job,O=D.org;
+const C=G.classes;
+
+/* ---------- hero + overview ---------- */
+$('heroKpis').innerHTML=[
+  {l:'总样本量',v:fmt(M.headcount),u:'人',t:'blue',lab:'全量',s:`正式 ${fmt(M.formal)} · 试用 ${fmt(M.probation)}`,b:100,c:'#7dd3fc'},
+  {l:'AI 就绪（L3+）',v:fmt(A.cohort),u:'人',t:'purple',lab:'待加速',s:`${A.cohortPct}% · 领跑者 ${A.lead} 人`,b:A.cohortPct,c:'#c4b5fd'},
+  {l:'技能等级中位数',v:'3.0',u:'级',t:'green',lab:'稳定产出',s:`9,120 条记录 · 中位 ${S.medianHold} 项`,b:60,c:'#6ee7b7'},
+  {l:'技能档案覆盖率',v:M.skillCoveragePct,u:'%',t:'orange',lab:'待补档',s:`${fmt(M.skillCovered)} / ${fmt(M.headcount)} 人 · 缺口 375 人`,b:M.skillCoveragePct,c:'#fcd34d'}
+].map(k=>`<article class="kpi"><div class="kpi-top"><span>${k.l}</span>${tag(k.t,k.lab)}</div><div class="kpi-num">${k.v}<small>${k.u}</small></div><div class="kpi-sub">${k.s}</div><div class="kpi-bar"><i style="width:${Math.min(100,k.b)}%;background:${k.c}"></i></div></article>`).join('');
+
+$('overviewStats').innerHTML=[
+  ['正式员工',fmt(M.formal),'人',`试用 ${fmt(M.probation)} 人 · 合计 3,000`,'100'],
+  [`关键岗位覆盖 · ${M.keyCovered}/${M.keyPositions}`,`${Number(M.keyCoveragePct).toFixed(1)}%`,'','有技能档案',M.keyCoveragePct],
+  ['绩效 S/A · 2,456 条',`${O.perfSA}%`,'',`S ${fmt(O.perf.S)} · A ${fmt(O.perf.A)} · B ${fmt(O.perf.B)} · C ${fmt(O.perf.C)}`,O.perfSA],
+  ['高离职风险',fmt(O.highRisk),'人',`占已盘点 ${(O.highRisk/Object.values(O.perf).reduce((a,b)=>a+b,0)*100).toFixed(1)}%`,22.7]
+].map(([l,v,u,s,b])=>`<div class="stat"><small>${l}</small><b>${v}<span style="font-size:10px;color:var(--muted);font-weight:500"> ${u}</span></b><span>${s}</span>${bar(b,100,'var(--brand)')}</div>`).join('');
+
+$('sourceList').innerHTML=[
+  ['PPL01 员工主数据','3,000','在职 · 1,500 离职','#2457e6'],
+  ['POP19 技能快照','9,120','条 · 2 期','#0f7a55'],
+  ['POP20 技能评估','2,090','条 · 1,521 人','#6a46c2'],
+  ['PTL12 绩效','2,456','条 · PC2026H1','#a85a08'],
+  ['PTL32 人才盘点','2,456','条 · 九宫格/风险','#b83246'],
+  ['ORG10 / ORG07','822','版 JD · 645 岗位','#64748b']
+].map(([n,v,sub,c])=>`<div class="bar-row"><span class="nm">${n}</span><div class="bar"><i style="width:100%;background:${c}"></i></div><span class="vl"><b>${v}</b><small>${sub}</small></span></div>`).join('');
+
+$('reportMap').innerHTML=[
+  ['01','人才成长性','A 30.0% · C 11.3%','#0f7a55'],
+  ['02','技能图谱','61 项 · 16.5×','#2457e6'],
+  ['03','AI 技能盘点','488 人 · 16.3%','#6a46c2'],
+  ['04','技能迁移','8 条路径 · 4 个月','#a85a08'],
+  ['05','岗位画像','93 人 · 缺口 26','#b83246']
+].map(([n,t,s,c])=>`<a href="#${t==='人才成长性'?'growth':t==='技能图谱'?'skills':t==='AI 技能盘点'?'ai':t==='技能迁移'?'migration':'job'}" style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #edf1f7;text-decoration:none"><span class="mono" style="font-size:10px;color:${c};width:18px">${n}</span><b style="font-size:11.5px;font-weight:600;flex:1">${t}</b><span style="font-size:10px;color:var(--muted)">${s}</span><span style="color:var(--faint)">›</span></a>`).join('');
+
+$('orgBars').innerHTML=A.bus.map(b=>`<div class="bar-row"><span class="nm">${b.name}</span><div class="bar"><i style="width:${b.aiPct*2.8}%;background:${b.aiPct>=25?'#0f7a55':b.aiPct>=12?'#2457e6':'#a85a08'}"></i></div><span class="vl"><b>${Number(b.aiPct).toFixed(1)}%</b><small>${b.ai}/${b.n} 人</small></span></div>`).join('');
+
+/* ---------- growth ---------- */
+const classMeta={
+  A:{tone:'#0f7a55',tag:'green',def:'两期人均等级提升 ≥ 0.5 级，成长有可复核证据'},
+  B:{tone:'#a85a08',tag:'orange',def:'等级基本持平，但有评估或培训投入'},
+  C:{tone:'#b83246',tag:'red',def:'两期人均等级下降 ≥ 0.34 级，需先核查可比性'},
+  D:{tone:'#6a46c2',tag:'purple',def:'等级持平且无评估/培训记录，属低证据而非低能力'}
+};
+$('classCards').innerHTML=['A','B','C','D'].map(k=>{const c=C[k],m=classMeta[k];return `<article class="class-card" style="--tone:${m.tone}"><div class="top"><span class="tag ${m.tag}">${k} 类</span><span class="letter">${fmt(c.n)} 人</span></div><div class="pct" style="color:${m.tone}">${Number(c.sharePct).toFixed(1)}%<small>占双期样本</small></div><div class="def">${m.def}</div><div class="stats"><div>平均 Δ 等级<b>${signed(c.avgDelta)}</b></div><div>绩效 S/A<b>${c.perfSA}%</b></div><div>AI 渗透<b>${c.aiPct}%</b></div><div>可带教<b>${c.teachPct}%</b></div></div></article>`}).join('');
+
+function trendChart(){
+  const data=G.trend,W=680,H=250,pl=44,pr=44,pt=24,pb=42;
+  const max=Math.max(...data.map(d=>d.total))*1.12;
+  const x=i=>pl+i*((W-pl-pr)/(data.length-1));
+  const y=v=>H-pb-(v/max)*(H-pt-pb);
+  const y2=r=>H-pb-((r-70)/(100-70))*(H-pt-pb);
+  const bw=46;
+  const bars=data.map((d,i)=>`<rect x="${x(i)-bw/2}" y="${y(d.total)}" width="${bw}" height="${H-pb-y(d.total)}" rx="5" fill="#dbe4f7"/>`).join('');
+  const line=data.map((d,i)=>`${i?'L':'M'}${x(i)},${y2(d.rate)}`).join(' ');
+  const dots=data.map((d,i)=>`<circle cx="${x(i)}" cy="${y2(d.rate)}" r="4" fill="#2457e6" stroke="#fff" stroke-width="2"/>`).join('');
+  const labels=data.map((d,i)=>`<text x="${x(i)}" y="${H-14}" text-anchor="middle" font-size="10" fill="#64748b">${d.q}</text><text x="${x(i)}" y="${y(d.total)-7}" text-anchor="middle" font-size="10" fill="#33445c" font-weight="600">${fmt(d.total)}</text><text x="${x(i)}" y="${y2(d.rate)-10}" text-anchor="middle" font-size="9.5" fill="#2457e6">${d.rate}%</text>`).join('');
+  const grid=[0,.25,.5,.75,1].map(f=>`<line x1="${pl}" x2="${W-pr}" y1="${pt+f*(H-pt-pb)}" y2="${pt+f*(H-pt-pb)}" stroke="#edf1f7" stroke-width="1"/>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="季度评估趋势">${grid}${bars}<path d="${line}" fill="none" stroke="#2457e6" stroke-width="2.5" stroke-linejoin="round"/>${dots}${labels}<text x="${pl}" y="${pt-8}" font-size="9.5" fill="#94a3b8">评估条数（柱）</text><text x="${W-pr}" y="${pt-8}" text-anchor="end" font-size="9.5" fill="#2457e6">提升/新增率（线，70–100%）</text></svg>`;
+}
+$('growthTrend').innerHTML=trendChart();
+
+const metrics=[
+  ['绩效 S/A',c=>c.perfSA+'%',c=>c.perfSA,'#2457e6'],
+  ['AI 渗透',c=>c.aiPct+'%',c=>c.aiPct,'#6a46c2'],
+  ['可带教',c=>c.teachPct+'%',c=>c.teachPct,'#0f7a55'],
+  ['培训参与',c=>c.trainPct+'%',c=>c.trainPct,'#a85a08']
+];
+$('groupCompare').innerHTML=metrics.map(([label,val,raw,color])=>`<div style="margin-bottom:12px"><div class="cmp-label">${label}</div><div class="cmp-grid">${['A','B','C','D'].map(k=>`<div><div class="bar" title="${k}: ${val(C[k])}"><i style="width:${raw(C[k])}%;background:${color}"></i></div><div class="cmp-val"><span>${k}</span><b>${val(C[k])}</b></div></div>`).join('')}</div></div>`).join('')+`<div class="legend"><span><i style="background:#2457e6"></i>绩效 S/A</span><span><i style="background:#6a46c2"></i>AI 渗透</span><span><i style="background:#0f7a55"></i>可带教</span><span><i style="background:#a85a08"></i>培训</span></div>`;
+
+function caseCard(c,kind){
+  const tone=kind==='A'?'green':'red';
+  return `<article class="case"><div class="case-top"><div><h4>${kind==='A'?'从业务运营到 RAG 应用':'资深骨干的技能组合重构'}</h4><span class="case-id">${c.id} · ${c.bu} · 司龄 ${c.tenure} 月</span></div><span class="tag ${tone}">Δ ${signed(c.delta)} 级</span></div><p>${kind==='A'?'P6 硕士，20 个月内完成从业务运营向 AI 应用的迁移：RAG 从 L3 升到 L4，内容审核/财务分析/招聘流程同步升到 L4。成长来自真实业务场景的 RAG 落地，而不是课程堆叠。':'43 个月司龄、绩效 A，但海外市场拓展/团队辅导停在 L3，Spark 仅 L2；技能等级净下降 2.0。低带教率与任务从海外拓展转向数据支持，说明回落更像岗位任务结构变化，而非能力退化。'}</p><div class="skills">${c.skills.map((s,i)=>`<span class="skill-chip">${s} <b>L${c.levels[i]}</b></span>`).join('')}</div><p class="note" style="margin-top:8px">绩效 ${c.grade} · 仅用于解释口径，不构成个体评价。</p></article>`;
+}
+$('caseCards').innerHTML=caseCard(G.caseA,'A')+caseCard(G.caseC,'C');
+
+$('growthInsights').innerHTML=[
+  {t:'green',k:'A 持续成长（30.0%）',s:'成长来自“任务 + 反馈”，不是课时',ev:'强',f:`688 人，平均 Δ +0.84 级；225 人 Δ ≥ 1.0，为跃迁型。可带教率 85.9%，AI 渗透 21.2%（全公司 16.3%）；但培训参与 44.5%，低于 B 组 60.4%。`,r:'高带教率说明成长发生在有人给反馈的实战任务中；培训参与反而更低，说明“课时”不是驱动因素。AI 渗透高 4.9pp，提示新任务在拉动能力。',a:'把 225 名跃迁型编入导师池；用任务包复制到相邻团队；12 个月内带教覆盖 95%，AI 认证 40%。',b:'Δ 基于两期人均等级，受技能组合变化影响；A 不等于高绩效（61.9% 低于 B 66.2%、C 68.2%）。'},
+  {t:'orange',k:'B 稳定投入（45.3%）',s:'最大的群体，正在变成“低波动”',ev:'中',f:`1,037 人，平均 Δ +0.06；评估参与 74.6%、培训参与 60.4%，均为四组最高；绩效 S/A 66.2%，高于 A 组 61.9%，但低于 C 组 68.2%。双期样本中有 445 人属于“高绩效 + 低/零跃迁”（248 名 B + 197 名 D），是平台期而非低潜力。`,r:'高评估/高培训 + 零等级变化 = 学习动作没有转化为等级跃迁。可能是任务难度未升级、评估标准饱和，或 L3/L4 已到岗位天花板。B 组是组织的中坚，也是最容易被“稳定”掩盖的舒适区。',a:'给 B 组设计拉伸任务与轮岗；目标 12 个月内 25%（约 259 人）进入 A；不为升档而制造培训。',b:'等级不变可能是评估天花板或口径稳定，不等于没有成长；需要看具体产物与任务难度。'},
+  {t:'red',k:'C 减速回落（11.3%）',s:'68.2% 绩效 S/A，回落更像口径与任务变化',ev:'强',f:`258 人，平均 Δ −0.73；绩效 S/A 68.2%，高于全公司 63.7%；可带教率 47.7%，四组最低；AI 渗透 14.7%。205 名同岗位可比者中 203 人（99.0%）低于岗位中位数；145 名有评估的 C 中 105 人至少有一条升级记录，但 9 月快照仍下降。`,r:'高绩效 + 低带教 + 回落分散 → 更像 Q3 复核标准收紧、岗位任务迁移（AI 工具替代重复执行）或技能组合变化。C 组绩效反而高，不能把回落解释为能力退化。',a:'6 周内 1v1 诊断，区分“口径回落 / 任务迁移 / 真实退化”；补导师与反馈回路；目标 6 个月内 C 占比 ≤ 8%。',b:'POP20 全库 0 条降级记录，回落更像 9 月集中重评/回归均值；不能推断绩效或潜力，避免误伤。'},
+  {t:'purple',k:'D 停滞 / 低证据（13.4%）',s:'不是“躺平”，是“无记录”',ev:'弱',f:`307 人，平均 Δ +0.02；评估/培训记录为 0（定义使然）；但绩效 S/A 64.2%、可带教 61.9%，与全公司接近。`,r:'D 组有 61.9% 可带教、64.2% 绩效 S/A，说明并非能力弱，而是缺少评估/培训记录。“低证据”是管理盲区，不是人才结论。',a:'30 天内补评估/培训记录；目标覆盖 70%；不将 D 用于淘汰、晋升或绩效判断。',b:'定义循环（无记录→D），不能反推能力；样本 307，结论强度弱。'}
+].map((x,i)=>`<article class="insight" style="--tone:${x.t==='green'?'#0f7a55':x.t==='orange'?'#a85a08':x.t==='red'?'#b83246':'#6a46c2'}"><div class="ih"><span class="idx">洞察 0${i+1}</span><span class="tag ${x.t}">证据强度 ${x.ev}</span></div><h3>${x.k}</h3><div class="sub">${x.s}</div><div class="facts"><div class="f"><h4>数据事实</h4><p>${x.f}</p></div><div class="f"><h4>推理过程</h4><p>${x.r}</p></div><div class="f"><h4>行动建议</h4><p>${x.a}</p></div><div class="f"><h4>边界提示</h4><p>${x.b}</p></div></div></article>`).join('');
+
+/* ---------- skills ---------- */
+$('skillStats').innerHTML=[
+  ['技能总数',S.total,'项','12 大类'],
+  ['档案覆盖',M.skillCoveragePct+'%','2,625 人','缺口 375 人'],
+  ['最高/最低',S.span+'×','495 / 30','全库跨度'],
+  ['技术域跨度',S.techSpan+'×','155 / 30','技术域内部']
+].map(([l,v,s,n])=>`<div class="stat"><small>${l}</small><b>${v}</b><span>${s} · ${n}</span></div>`).join('');
+
+$('categoryBars').innerHTML=S.cats.map(c=>{const w=c.coverage;const color=c.emps===0?'#cbd5e1':c.coverage>=50?'#0f7a55':c.coverage>=20?'#2457e6':'#a85a08';return `<div class="bar-row"><span class="nm">${c.name}${c.emps===0?' <span class="tag red">档案缺口</span>':''}</span><div class="bar"><i style="width:${Math.max(1,w)}%;background:${color}"></i></div><span class="vl"><b>${Number(c.coverage).toFixed(1)}%</b><small>${fmt(c.emps)} 人</small></span></div>`}).join('');
+
+/* 技能族覆盖热力：覆盖合计（人次） vs 实证人数（去重） */
+const SH=window.SKILL_HEAT||{cats:[],population:M.headcount};
+$('heatTable').innerHTML='<thead><tr><th>技能族</th><th>技能项</th><th>覆盖合计</th><th>覆盖率</th><th>持有（去重）</th><th>实证人数</th><th>实证率</th><th>实证占比</th><th>覆盖率可视化</th></tr></thead><tbody>'+SH.cats.map(c=>`<tr><td><b>${c.name}</b></td><td>${c.skills}</td><td>${fmt(c.records)}</td><td>${c.coveragePct}%</td><td>${fmt(c.holders)}</td><td>${fmt(c.attested)}</td><td>${c.attestedPct}%</td><td>${c.attestedShare}%</td><td><div class="bar" style="min-width:120px"><i style="width:${Math.min(100,c.coveragePct)}%;background:${c.coveragePct>=50?'#0f7a55':c.coveragePct>=20?'#2457e6':'#a85a08'}"></i></div></td></tr>`).join('')+'</tbody>';
+if($('heatNote'))$('heatNote').textContent=SH.note||'';
+
+const lvNames={L1:'了解概念',L2:'指导下完成',L3:'独立负责模块',L4:'解决非标问题',L5:'定义团队标准'};
+const lvColors={L1:'#c7d2fe',L2:'#93b4fb',L3:'#5b8bf5',L4:'#3b6ef0',L5:'#2457e6'};
+$('levelStack').innerHTML=`<div class="stack" style="height:18px">${['L1','L2','L3','L4','L5'].map(k=>`<i style="width:${S.levelDistPct[k]}%;background:${lvColors[k]}"></i>`).join('')}</div><div class="legend">${['L1','L2','L3','L4','L5'].map(k=>`<span><i style="background:${lvColors[k]}"></i>${k} ${S.levelDistPct[k]}% · ${fmt(S.levelDistAll[k])}</span>`).join('')}</div>`;
+$('levelNotes').innerHTML=[
+  ['L3+ 占比','79.4%',`${fmt(S.levelDistAll.L3+S.levelDistAll.L4+S.levelDistAll.L5)} 条`],
+  ['L4+ 占比','42.9%',`${fmt(S.levelDistAll.L4+S.levelDistAll.L5)} 条`],
+  ['L5 专家','13.1%',`${fmt(S.levelDistAll.L5)} 条`],
+  ['中位技能','3 项',`${fmt(M.skillRecords)} 条 / ${fmt(M.skillCovered)} 人`]
+].map(([l,v,s])=>`<div class="mini"><small>${l}</small><b>${v}</b><span>${s}</span></div>`).join('');
+
+const fcolors=['#2457e6','#3b6ef0','#5b8bf5','#7c6ff0','#8b5cf6','#6a46c2'];
+$('funnel').innerHTML=S.funnel.map((r,i)=>{const w=44+56*(r.n/S.funnel[0].n);return `<div class="fstage" style="width:${w}%;background:${fcolors[i]}" title="${r.name}：${r.n} 人"><span>${r.name}</span><b>${fmt(r.n)}</b><small>${r.pct}%</small></div>`}).join('');
+$('funnelNotes').innerHTML=S.funnel.map((r,i)=>{const prev=i?S.funnel[i-1].n:r.n;const drop=i?((prev-r.n)/prev*100).toFixed(1):null;return `<div class="fn"><i style="background:${fcolors[i]}"></i><div><b>${r.name}</b><small>${r.desc}</small></div><div class="num"><b>${fmt(r.n)}</b> · ${r.pct}%${i?`<br>较上层 −${drop}%`:''}</div></div>`}).join('');
+
+function skillTable(rows){
+  return `<thead><tr><th>技能</th><th>域</th><th class="num">持有人数</th><th>覆盖率</th><th class="num">均级</th><th class="num">L4+</th></tr></thead><tbody>${rows.map(s=>`<tr><td><b>${s.name}</b></td><td style="color:var(--faint);font-size:10px">${s.cat}</td><td class="num">${fmt(s.n)}</td><td class="bar-cell"><div style="display:flex;align-items:center;gap:6px"><span style="width:36px;font-size:10px">${s.cov}%</span>${bar(s.cov,20,'#2457e6')}</div></td><td class="num">${s.avg}</td><td class="num">${s.l4}%</td></tr>`).join('')}</tbody>`;
+}
+$('topSkills').innerHTML=skillTable(S.top.slice(0,10));
+$('techSkills').innerHTML=skillTable(S.techTop.slice(0,10));
+
+$('skillInsights').innerHTML=[
+  {t:'green',k:'16.5 倍落差：业务技能是“入场券”，技术技能是“稀缺资产”',ev:'强',f:`全库最高招聘全流程 495 人（16.5%），最低数据安全合规 30 人（1.0%），跨度 16.5 倍；技术域内部最高大模型微调 155、最低数据安全 30，跨度 5.2 倍。业务域覆盖 90.8%，编程语言 33.6%，AI 类 4.0%–5.2%。`,r:'业务技能是规模化运营的基础，几乎人人需要；技术技能按岗位深度分层，AI 技能仍集中在少数人。16.5 倍不是“业务更重要”，而是“技术深度尚未铺开”。',a:'维持 Python/SQL/后端底座；把 AI 应用（RAG/评测）作为下一层通用能力；不要把业务技能的高覆盖误读为组织能力强。',b:'覆盖率按持有人数/3,000，受技能档案完整度影响；前端 0 人是缺口，不是真实能力为 0。'},
+  {t:'blue',k:'数据 368 ≈ 算法 367：算法不是独立工种，而是数据能力的上游表达',ev:'中',f:`数据层（数仓/Spark/Flink）368 人，算法层（ML/推荐/A/B）367 人，规模几乎相同；应用层 258 人，模型适配 155 人。`,r:'两层人数接近，且 ML 与数仓互现 12.7%–15.3%，说明“数据底座→算法提炼”更像一条连续能力链，而不是两个割裂的部门。算法是连接数据与业务的桥梁；拆开建团队会制造协作成本。',a:'用同一套技能画像管理数据/算法人才；让数据工程师参与算法项目；在晋升标准中承认“数据+算法”的复合路径。',b:'共现不等于每个人都精通两层；368/367 是去重持有人数，不是岗位编制。'},
+  {t:'purple',k:'应用层 258 > 微调 155：RAG 是 AI 落地的主入口，微调是深水区',ev:'强',f:`RAG + 向量检索 258 人，大模型微调 155 人；微调 L4+ 占 54.2%，RAG L4+ 占 50.8%；微调半衰期 18 个月，RAG 也是 18 个月。`,r:'RAG 的工程门槛低于微调，能直接用业务知识增强；微调需要数据、算力与评测能力，天然更窄。应用层人数反超，说明组织选择“先落地、再深水”。',a:'优先扩 RAG 与评测；微调只投给有明确场景与数据壁垒的团队；用“应用层项目”反哺模型适配人才。',b:'人数多不等于质量高；RAG 的 L4+ 仅 50.8%，仍需补评测与权限安全。'},
+  {t:'red',k:'前端技能 0 人：不是没有前端，是档案缺口',ev:'弱',f:'前端技术 5 项技能在 9,120 条快照中持有人数为 0；同时组织内有前端岗位与项目需求。',r:'技能字典与岗位/项目未完全对齐，或前端技能未进入本期快照。0 人是数据质量问题，不是能力结论。',a:'下一期快照前修复前端技能映射；用岗位编制与项目工时交叉校验；不要把 0 写进人才结论。',b:'单期快照、单一数据源；需要与 ORG07 岗位、项目成员表交叉验证。'}
+].map(x=>`<article class="insight" style="--tone:${x.t==='green'?'#0f7a55':x.t==='blue'?'#2457e6':x.t==='purple'?'#6a46c2':'#b83246'}"><div class="ih"><span class="idx">技能洞察</span><span class="tag ${x.t}">证据强度 ${x.ev}</span></div><h3>${x.k}</h3><div class="facts"><div class="f"><h4>数据事实</h4><p>${x.f}</p></div><div class="f"><h4>推理过程</h4><p>${x.r}</p></div><div class="f"><h4>行动建议</h4><p>${x.a}</p></div><div class="f"><h4>边界提示</h4><p>${x.b}</p></div></div></article>`).join('');
+
+/* ---------- AI ---------- */
+$('aiStats').innerHTML=[
+  ['AI 就绪',`${A.cohort}`,'人',`${A.cohortPct}% · 任一 AI 技能 L3+`,'#6a46c2'],
+  ['领跑者',`${A.lead}`,'人',`${(A.lead/M.headcount*100).toFixed(1)}% · ≥2 项 L4+`,'#0f7a55'],
+  ['应用者',`${A.apply}`,'人',`${(A.apply/M.headcount*100).toFixed(1)}% · 有 L3+`,'#2457e6'],
+  ['空白',fmt(A.blank),'人',`${(A.blank/M.headcount*100).toFixed(1)}% · 无 AI 记录`,'#a85a08']
+].map(([l,v,u,s,c])=>`<div class="stat"><small>${l}</small><b style="color:${c}">${v}<span style="font-size:10px;color:var(--muted);font-weight:500"> ${u}</span></b><span>${s}</span>${bar(v/M.headcount*100,100,c)}</div>`).join('');
+
+const segs=[['领跑者',A.lead,'#6a46c2','≥2 项 AI 技能 L4+'],['应用者',A.apply,'#2457e6','有 AI 技能 L3+'],['接触者',A.touch,'#93b4fb','仅 L1–L2'],['空白',A.blank,'#cbd5e1','无 AI 技能记录']];
+$('aiSegments').innerHTML=segs.map(([n,v,c,d])=>`<div class="ai-seg" style="border-left:3px solid ${c}"><small>${d}</small><b style="color:${c}">${fmt(v)}</b><span>${(v/M.headcount*100).toFixed(1)}% · ${n}</span></div>`).join('');
+$('aiStack').innerHTML=segs.map(([n,v,c])=>`<i style="width:${v/M.headcount*100}%;background:${c}" title="${n} ${v}"></i>`).join('');
+$('aiLegend').innerHTML=segs.map(([n,v,c])=>`<span><i style="background:${c}"></i>${n} ${fmt(v)} · ${(v/M.headcount*100).toFixed(1)}%</span>`).join('');
+
+$('aiSkills').innerHTML=`<thead><tr><th>技能</th><th class="num">人数</th><th class="num">覆盖</th><th class="num">均级</th><th class="num">L4+</th><th class="num">合格 L3+</th><th class="num">精通 L4+</th><th class="num">半衰期</th></tr></thead><tbody>${A.skills.map(s=>`<tr><td><b>${s.name}</b><div style="display:flex;gap:3px;margin-top:3px">${s.core?tag('blue','核心'):''}${s.scarce?tag('orange','稀缺'):''}</div></td><td class="num">${fmt(s.n)}</td><td class="num">${Number(s.cov).toFixed(1)}%</td><td class="num">${s.avg}</td><td class="num">${s.l4}%</td><td class="num">${fmt(s.qualified)}</td><td class="num">${fmt(s.master)}</td><td class="num"><span class="tag ${s.half<=18?'orange':s.half<=36?'blue':'green'}">${s.half} 月</span></td></tr>`).join('')}</tbody>`;
+
+$('aiBus').innerHTML=A.bus.map(b=>`<div class="bar-row"><span class="nm">${b.name}</span><div class="bar"><i style="width:${Math.max(1,b.aiPct*2.8)}%;background:${b.aiPct>=25?'#0f7a55':b.aiPct>=12?'#2457e6':'#a85a08'}"></i></div><span class="vl"><b>${Number(b.aiPct).toFixed(1)}%</b><small>${b.ai}/${b.n} 人</small></span></div>`).join('');
+
+const gaps=[['星图推荐重构','推荐/搜索',26],['智能客服 2.0','RAG/对话',20],['具身智能预研','多模态',12],['数据中台升级','数据工程',6],['海外渠道拓展','国际化',40]];
+$('projectGaps').innerHTML=gaps.map(([n,d,v])=>`<div class="gap"><div class="nm"><b>${n}</b><small>${d}</small></div><div class="bar"><i style="width:${v/40*100}%;background:${v>=26?'#b83246':v>=12?'#a85a08':'#2457e6'}"></i></div><div class="num"><b>${v}</b> 人</div></div>`).join('')+`<div class="bar-row" style="margin-top:4px"><span class="nm" style="font-weight:600">合计缺口</span><div class="bar"><i style="width:100%;background:#b83246"></i></div><span class="vl"><b>104 人</b></span></div>`;
+
+$('aiTraining').innerHTML=`<thead><tr><th>课程</th><th class="num">报名</th><th class="num">结业率</th><th class="num">均分</th><th class="num">成本/人（元）</th><th class="num">认证</th></tr></thead><tbody>${A.train.map(t=>`<tr><td><b>${t.name}</b></td><td class="num">${t.n}</td><td class="num">${t.donePct}%</td><td class="num">${t.score}</td><td class="num">${fmt(Math.round(t.cost/t.n))}</td><td class="num">${t.cert}</td></tr>`).join('')}</tbody>`;
+
+$('aiInsights').innerHTML=[
+  {t:'purple',k:'AI 就绪 16.3%，但 80.8% 是空白：不是总量不够，是覆盖不均',ev:'强',f:`488 人 / 3,000；平台技术 28.8%、国际化 28.6%、财务 34.2%；商业化 8.8%；人力资源/行政/法务/PMO 为 0。领跑者 40 人，应用者 448 人，接触者 88 人。`,r:'AI 能力集中在平台与少数职能，业务侧覆盖不足。真正的瓶颈不是“再招 100 个算法”，而是把应用能力铺到业务团队。',a:'以平台技术 40 名领跑者为种子，向消费/企业服务/商业化派任务包；12 个月把就绪率从 16.3% 提到 28%。',b:'事业群分母差异大（财务 79 人、国际化 140 人），不能按百分点直接排名；0% 可能是无记录。'},
+  {t:'green',k:'尖塔型：40 名领跑者撑不起 3,000 人的组织，但可以撑起“种子计划”',ev:'中',f:'领跑者 40 人（1.3%），应用者 448 人（14.9%），接触者 88 人（2.9%）。领跑者中平台技术 27 人、消费 10 人、企业服务 2 人、国际化 1 人。',r:'领跑者是内部标准与导师的来源，但人数太少，无法覆盖全公司。应按“1 名领跑者带 8–10 名应用者”设计，而不是让领跑者做交付。',a:'建立 40 人 AI 导师池；每人带 8–10 人；把带教纳入绩效，但不把导师当全职培训师。',b:'领跑者定义是 ≥2 项 L4+，门槛较高；40 人是下限，不是全部高能力者。'},
+  {t:'orange',k:'RAG 培训性价比最高：237 元/人，结业率 87.1%',ev:'中',f:`RAG 系统设计与调优 31 人报名、27 人结业（87.1%）、均分 77.7、成本 7,360 元、认证 0；大模型应用开发工作坊 49 人、37 人结业（75.5%）、成本 89,721 元、认证 37。`,r:'RAG 总成本 7,360 元，仅为工作坊 89,721 元的 8.2%；人均 237 元 vs 1,831 元，约为其 12.9%。结业率更高、均分更高，但认证为 0。说明课程本身有效，缺的是认证与项目转化。',a:'把 RAG 课程扩到 300 人；补认证与项目评审；用真实业务任务做结业项目，而不是考试。',b:'样本仅 31 人，成本口径为分摊费用；结业率不等于能力提升。'},
+  {t:'red',k:'微调半衰期 18 个月：技能折旧快于培养周期',ev:'强',f:'大模型微调半衰期 18 个月、RAG 18 个月、向量检索 24 个月、推荐系统 36 个月、机器学习工程 36 个月；微调 L4+ 84 人。',r:'微调技术迭代快，培养周期（课程+项目+认证）通常 6–9 个月；等培养完，技术栈可能已更新。长课程不适合微调，短周期认证 + 项目复盘更合适。',a:'微调采用 8 周短课 + 真实场景；每 6 个月复评；把“最近 12 个月使用”作为合格条件。',b:'半衰期是技能字典的估计值，不是实测折旧；不同团队差异大。'}
+].map(x=>`<article class="insight" style="--tone:${x.t==='purple'?'#6a46c2':x.t==='green'?'#0f7a55':x.t==='orange'?'#a85a08':'#b83246'}"><div class="ih"><span class="idx">AI 洞察</span><span class="tag ${x.t}">证据强度 ${x.ev}</span></div><h3>${x.k}</h3><div class="facts"><div class="f"><h4>数据事实</h4><p>${x.f}</p></div><div class="f"><h4>推理过程</h4><p>${x.r}</p></div><div class="f"><h4>行动建议</h4><p>${x.a}</p></div><div class="f"><h4>边界提示</h4><p>${x.b}</p></div></div></article>`).join('');
+
+/* ---------- migration ---------- */
+const lvDefs={L1:'了解概念，能在指导下完成简单任务',L2:'能独立完成常规任务，边界情况需确认',L3:'能独立负责模块，产出可作为他人参考',L4:'能设计方案并解决非标问题，能指导他人',L5:'能定义团队标准、主导跨团队技术决策'};
+$('levelLadder').innerHTML=['L1','L2','L3','L4','L5'].map(k=>`<div class="lvl"><span class="l">${k}</span><span class="d">${lvDefs[k]}</span><div class="bar"><i style="width:${MG.levels[k].pct}%;background:${lvColors[k]}"></i></div><span class="n"><b>${fmt(MG.levels[k].n)}</b><small>${MG.levels[k].pct}%</small></span></div>`).join('');
+
+const tierMeta={ '相邻':{tag:'green',label:'相邻域 · 低成本',note:'同一类任务上下文，3–5 个月可完成',advice:'优先投：商务→SaaS、Java→Go，以及推荐/向量→RAG 三条 AI 路径；用真实任务做 8–12 周以战代练。'}, '中等':{tag:'orange',label:'中等域',note:'跨栈但共享工程底座，6–9 个月',advice:'只投有数据底座的人：先补 SQL/数仓，再谈算法；用 1 个真实数据项目验证，而不是课程。'}, '远域':{tag:'red',label:'远域 · 不建议',note:'任务上下文差异大，12–18 个月',advice:'不作为批量培养；只用于个人发展计划，且必须有 6 个月项目试用与退出机制。'}};
+
+/* 迁移梯度一览：按梯度汇总共现率与周期（数据来自 migration.pairs） */
+(()=>{
+  const order=['相邻','中等','远域'];
+  const advice={'相邻':'优先安排，现成底座最多','中等':'按需安排，先补共现技能','远域':'不建议批量培养，个案评估'};
+  const rows=order.map(t=>{
+    const ps=MG.pairs.filter(p=>p.tier===t);
+    if(!ps.length)return null;
+    const pmax=Math.max(...ps.map(p=>p.p)),pmin=Math.min(...ps.map(p=>p.p));
+    const mmax=Math.max(...ps.map(p=>p.months)),mmin=Math.min(...ps.map(p=>p.months));
+    const ex=ps.slice(0,2).map(p=>p.from+'↔'+p.to).join('、');
+    const n=ps.reduce((a,b)=>a+b.n,0);
+    return {t,n:ps.length,ex,ov:pmin===pmax?pmax+'%':pmin+'–'+pmax+'%',mon:mmin===mmax?mmin+' 个月':mmin+'–'+mmax+' 个月',advice:advice[t],cost:(ps.reduce((a,b)=>a+b.cost,0)/ps.length).toFixed(1)};
+  }).filter(Boolean);
+  const el=document.getElementById('tierTable');
+  if(!el)return;
+  el.innerHTML='<thead><tr><th>梯度</th><th>路径数</th><th>域对示例</th><th>技能重叠度（共现率）</th><th>迁移周期</th><th>平均成本</th><th>建议</th></tr></thead><tbody>'+rows.map(r=>`<tr><td><b>${r.t}</b></td><td>${r.n}</td><td>${r.ex}</td><td>${r.ov}</td><td>${r.mon}</td><td>约 ${r.cost} 万元</td><td>${r.advice}</td></tr>`).join('')+'</tbody>';
+})();
+$('migrationGrid').innerHTML=['相邻','中等','远域'].map(t=>{const ps=MG.pairs.filter(p=>p.tier===t),m=tierMeta[t];return `<div class="mig-col"><div class="mig-head"><div><h4>${m.label}</h4><small>${m.note}</small></div><span class="tag ${m.tag}">${ps.length} 条</span></div>${ps.map(p=>`<div class="path"><div class="path-top"><b>${p.from} → ${p.to}</b><span>${p.months} 个月</span></div><div class="path-meta">共现 ${p.p}% · lift ${p.lift} · 权重 ${p.weight}</div>${bar(p.weight,100,p.tier==='相邻'?'#0f7a55':p.tier==='中等'?'#a85a08':'#b83246')}<div class="path-foot"><span>成本约 ${p.cost} 万元</span><span>${p.n} 人共现</span></div></div>`).join('')}<div class="tier-note">${m.advice}</div></div>`}).join('');
+
+const short={'推荐系统':'推荐','RAG 检索增强':'RAG','向量检索':'向量','大模型微调':'微调','机器学习工程':'ML','微服务架构':'微服务','数据仓库分层建模':'数仓','需求分析':'需求'};
+const names=[...new Set(MG.heat.map(h=>h.a))];
+$('heatmap').innerHTML=`<thead><tr><th></th>${names.map(n=>`<th>${short[n]||n}</th>`).join('')}</tr></thead><tbody>${names.map(a=>`<tr><td class="rowh">${short[a]||a}</td>${names.map(b=>{if(a===b)return '<td class="diag">—</td>';const h=MG.heat.find(x=>x.a===a&&x.b===b);const v=h?h.p:0;const alpha=Math.min(.92,v/20*.9);return `<td style="background:rgba(36,87,230,${alpha});color:${v>10?'#fff':'#33445c'}">${v?v:''}</td>`}).join('')}</tr>`).join('')}</tbody>`;
+
+$('passTable').innerHTML=`<thead><tr><th>技能</th><th class="num">持有</th><th class="num">合格 L3+</th><th class="num">精通 L4+</th><th class="num">合格率</th></tr></thead><tbody>${Object.entries(MG.pass).map(([n,v])=>`<tr><td><b>${n}</b></td><td class="num">${v.n}</td><td class="num">${v.qualified}</td><td class="num">${v.master}</td><td class="num">${pc(v.qualified,v.n)}</td></tr>`).join('')}</tbody>`;
+
+$('migrationInsights').innerHTML=[
+  {t:'green',k:'迁移不是培训问题，是任务暴露问题',ev:'强',f:`同域相邻路径的 lift 明显：Java→Go 2.10、推荐→RAG 1.87、向量→RAG 1.88、机器学习→微调 1.50；跨域路径 lift 均 < 1：微服务→数仓 0.68、测试→A/B 0.46、SaaS→需求 0.58。`,r:'lift > 1 说明两种技能同时出现的概率高于随机，通常共享任务上下文；lift < 1 说明“跨域”不是培训能弥补的，需要真实任务暴露。',a:'先给人相邻域的任务，再给课程；跨域迁移用项目制 6–9 个月，而不是两周培训。',b:'共现是横截面，不是纵向迁移；lift 受技能档案完整度影响。'},
+  {t:'blue',k:'推荐/向量 → RAG 是最短 AI 迁移路径：4 个月、1.4 万元',ev:'强',f:'推荐→RAG 共现 8.6%、lift 1.87、权重 43；向量→RAG 共现 8.6%、lift 1.88、权重 43；机器学习→微调 8.9%、lift 1.50、权重 44。三条路径均估 4 个月、1.4 万元。',r:'三者共享“检索/表征/评估”的任务上下文；推荐与向量人才已经理解召回与排序，转 RAG 只需补生成与评测。',a:'优先从推荐/向量团队选 30 人转 RAG；用真实业务知识库做 8 周任务包；目标 6 个月内 20 人达到 L3。',b:'两条路径的共现样本均仅 13 人，路径成立但规模小；4 个月是估算。'},
+  {t:'red',k:'跨域迁移的隐性成本被低估：9–16 个月，不建议“培训式转岗”',ev:'中',f:'微服务→数仓 9 个月（中等，2.1 万元）；自动化测试→A/B 13 个月（远域，2.8 万元）；SaaS 商业化→需求分析 16 个月（远域，3.2 万元）。',r:'跨域不只是知识缺口，还有任务语言、评估标准与协作网络的重建。用培训替代项目暴露，通常会在 3 个月内回到原岗位。',a:'远域迁移只走“项目制 + 导师 + 6 个月试用任务”；不做批量培训转岗；优先内部相邻迁移。',b:'周期与成本是模型估算，需用真实转岗样本校准。'}
+].map(x=>`<article class="insight" style="--tone:${x.t==='green'?'#0f7a55':x.t==='blue'?'#2457e6':'#b83246'}"><div class="ih"><span class="idx">迁移洞察</span><span class="tag ${x.t}">证据强度 ${x.ev}</span></div><h3>${x.k}</h3><div class="facts"><div class="f"><h4>数据事实</h4><p>${x.f}</p></div><div class="f"><h4>推理过程</h4><p>${x.r}</p></div><div class="f"><h4>行动建议</h4><p>${x.a}</p></div><div class="f"><h4>边界提示</h4><p>${x.b}</p></div></div></article>`).join('');
+
+/* ---------- job ---------- */
+$('jobStats').innerHTML=[
+  ['在岗人数',J.incumbents,'人','10 个岗位'],
+  ['硕士及以上',J.masterPct+'%','','28 人 · JD 要求硕士+'],
+  ['AI 就绪',Number(J.aiPct).toFixed(1)+'%','','53 人 · 任一 AI L3+'],
+  ['中位到岗',J.fillMedian,'天','历史 10 单 / 19 HC']
+].map(([l,v,u,s])=>`<div class="job-stat"><small>${l}</small><b>${v}<span style="font-size:10px;color:var(--muted);font-weight:500"> ${u}</span></b><span>${s}</span></div>`).join('');
+
+$('anchorTable').innerHTML=`<thead><tr><th>能力项</th><th>掌握程度</th><th>概念锚定</th><th>面试怎么问</th><th>合格 / 不合格</th></tr></thead><tbody>${[
+  ['推荐 / 搜索模型','熟练','召回、排序、特征、离线/在线指标','请讲一个你主导的推荐迭代：指标怎么定、怎么排除特征泄漏？','<span class="ok">合格：</span>给出离线/在线指标、特征与失败案例。<br><span class="no">不合格：</span>只调包或只报单点指标。'],
+  ['特征与 A/B 体系','熟练','分流、样本量、显著性、护栏指标','如何判断一次排序升级真的有效，而不只是波动？','<span class="ok">合格：</span>说清分流、样本量、周期、护栏与长期效应。<br><span class="no">不合格：</span>只看 CTR 或一次全量上线。'],
+  ['大模型落地','掌握','RAG / 微调选型、评测、推理成本','业务知识库问答，选 RAG 还是微调？给出成本与评测方案。','<span class="ok">合格：</span>给出场景、评测集、成本与失败兜底。<br><span class="no">不合格：</span>只调用 API 或只讲模型参数。'],
+  ['评估基准','掌握','任务集、指标口径、回归与误差分析','升级后质量变好，你怎么证明不是 demo 变好？','<span class="ok">合格：</span>有失败分类、对照与回归记录。<br><span class="no">不合格：</span>只有一个分数或几个样例。'],
+  ['工程交付','熟练','上线、监控、降级、回滚、可用性','线上可用性 99.95%，你做过哪些保障？','<span class="ok">合格：</span>有监控、降级、回滚与故障复盘。<br><span class="no">不合格：</span>只有 notebook 或离线实验。'],
+  ['跨团队协作','掌握','接口、权限、验收、业务语言','产品要改目标，数据说口径不可比，你怎么推进？','<span class="ok">合格：</span>有接口/权限/验收案例，能翻译业务语言。<br><span class="no">不合格：</span>只讲技术或把问题推给他人。']
+].map(r=>`<tr><td class="cap">${r[0]}</td><td><span class="tag blue">${r[1]}</span></td><td class="concept">${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')}</tbody>`;
+
+$('dutyList').innerHTML=J.jd.duties.map(d=>`<div class="duty"><span>${d.duty}</span><div class="w"><b>${d.weight_pct}%</b></div></div>`).join('');
+$('jdSkills').innerHTML=J.jd.skills.map(s=>`<span class="skill-chip">${s}</span>`).join('')+`<span class="skill-chip">RAG</span><span class="skill-chip">评测</span><span class="skill-chip">成本控制</span>`;
+
+$('jobInsights').innerHTML=[
+  {t:'green',k:'岗位不是缺算法，是缺“能把模型落到业务并证明有效”的人',ev:'强',f:`93 人在岗，AI 就绪 57.0%，硕士+ 30.1%，绩效 S/A 65.6%；星图缺口 26 人；历史 10 单 / 19 HC 全部到岗，但中位 131 天。`,r:'内部有 53 名 AI 就绪者，但岗位缺口仍在；外部招聘能补人，补不了“推荐 + LLM + 评测”的复合能力。JD 的硕士+要求与 30.1% 的占比形成张力，说明学历不是有效筛选器。',a:'把面试锚点从“学历/名词”改为“项目证据 + 评测能力”；内部从推荐/向量迁移 20 人；外部定向招 6 人。',b:'93 人挂在 10 个岗位上，岗位画像被“大算法”标签稀释；需要拆分推荐/LLM/评测子方向。'},
+  {t:'orange',k:'JD 权重与业务缺口错位：LLM 只占 22%，但 AI 应用缺口 26 人',ev:'中',f:'JD 职责权重：推荐/搜索 34%、特征与 A/B 28%、大模型落地 22%、文档与评估 16%。AI 就绪 57.0%，RAG 持有 120 人，微调 155 人。',r:'业务要的是“推荐 + 大模型 + 评测”的复合能力，但 JD 仍以推荐为主；LLM 与评测没有独立能力项，面试容易回到传统算法。',a:'把 JD 调整为推荐 30% / A/B 25% / LLM+RAG 30% / 评测 15%；增加 RAG、评测、成本控制三个能力锚。',b:'JD 是 822 版中的一个版本；调整前需业务负责人确认，不应由 HR 单方面改。'},
+  {t:'purple',k:'93 人 / 10 个岗位：岗位画像被“大算法”标签稀释',ev:'中',f:'平均每岗 9.3 人；硕士+ 30.1%；中位司龄 17 月；P6 月固定薪 P25 25,171 / P50 27,679 / P75 30,607。',r:'同一岗位名称覆盖推荐、搜索、LLM、评测等不同任务，导致招聘标准模糊、面试锚点不一致。薪酬带宽 25.2k–30.6k，外部 131 天到岗，说明价格不是唯一瓶颈。',a:'拆分为“推荐算法 / LLM 应用 / 算法评测”三个子画像；每个子画像独立 JD 与面试锚；用项目缺口而不是人头做编制。',b:'岗位编制与在岗人数来自 ORG07；子画像拆分需要组织与薪酬团队共同校准。'}
+].map(x=>`<article class="insight" style="--tone:${x.t==='green'?'#0f7a55':x.t==='orange'?'#a85a08':'#6a46c2'}"><div class="ih"><span class="idx">岗位洞察</span><span class="tag ${x.t}">证据强度 ${x.ev}</span></div><h3>${x.k}</h3><div class="facts"><div class="f"><h4>数据事实</h4><p>${x.f}</p></div><div class="f"><h4>推理过程</h4><p>${x.r}</p></div><div class="f"><h4>行动建议</h4><p>${x.a}</p></div><div class="f"><h4>边界提示</h4><p>${x.b}</p></div></div></article>`).join('');
+
+/* ---------- summary ---------- */
+$('conclusions').innerHTML=[
+  ['01','30.0% 在成长，45.3% 在“低波动”','A 组靠任务与反馈，不靠课时；B 组评估/培训参与最高，却零等级跃迁。真正的风险不是 C 的 11.3%，而是 B 的 45.3% 缺少拉伸任务。'],
+  ['02','技能结构“业务宽、技术深”，数据与算法规模相当','业务域覆盖 90.8%，AI 类仅 4%–5%；数据层 368 人、算法层 367 人；应用层 258 人反超微调 155 人，RAG 是 AI 落地主入口。'],
+  ['03','AI 就绪 16.3%，但 80.8% 空白；缺口是应用型人才','领跑者 40 人、应用者 448 人；平台技术 28.8% vs 商业化 8.8%；5 个项目缺口 104 人，靠招聘补不齐。'],
+  ['04','高级算法岗 93 人 / 10 岗，JD 偏推荐、LLM 仅 22%','招聘 131 天、硕士+ 仅 30.1%；岗位需要拆成推荐 / LLM 应用 / 评测三个子画像，面试锚点从学历改为项目证据。']
+].map(([n,t,p])=>`<article class="concl"><span class="n">${n}</span><div><h4>${t}</h4><p>${p}</p></div></article>`).join('');
+
+$('actionTable').innerHTML=`<thead><tr><th>群体</th><th>规模</th><th>核心动作</th><th>责任</th><th>周期</th><th>目标（建议值）</th></tr></thead><tbody>${[
+  ['A 持续成长','688 人','225 名跃迁型入导师池；任务包复制；AI 认证','HRBP + 技术委员会','12 个月','带教覆盖 95%；AI 认证 40%'],
+  ['B 稳定投入','1,037 人','拉伸任务 / 轮岗 / 项目制；不为升档而培训','业务负责人 + HRBP','12 个月','25%（259 人）进入 A'],
+  ['C 减速回落','258 人','1v1 诊断；区分口径/任务/退化；补导师','HRBP + 评估负责人','6 个月','C 占比 ≤ 8%；误判率 < 10%'],
+  ['D 低证据','307 人','补评估/培训记录；允许等效材料','HRBP + 直线经理','3 个月','覆盖率 70%'],
+  ['未分型','710 人','补档案；单期人群建基线','HR Ops','3 个月','覆盖率 90%'],
+  ['AI 空白','2,424 人','RAG 训练营 + 业务任务包；40 名领跑者带教','平台技术 + HR','12 个月','就绪率 16.3% → 28%'],
+  ['岗位缺口','26 人','JD 升级；内部迁移 20 人；定向招聘 6 人','招聘 + 业务','6 个月','到岗 26；131 天 → 90 天']
+].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td class="who">${r[3]}</td><td>${r[4]}</td><td class="target">${r[5]}</td></tr>`).join('')}</tbody>`;
+
+$('sourceGrid').innerHTML=[
+  ['PPL01 员工','3,000 在职 / 1,500 离职'],
+  ['POP19 技能快照','9,120 条 / 2 期'],
+  ['POP20 技能评估','2,090 条 / 1,521 人'],
+  ['PTL12 绩效','2,456 条在职 / PC2026H1'],
+  ['PTL32 人才盘点','2,456 条在职 / 2026H1'],
+  ['ORG10 JD','822 版'],
+  ['ORG07 岗位','645 个'],
+  ['PTL01 招聘','109 单 / 2026'],
+  ['POP12–14 培训','4 门 AI 相关课程']
+].map(([n,s])=>`<div class="source"><b>${n}</b>${s}</div>`).join('');
+
+/* ---------- nav / interactions ---------- */
+const links=[...document.querySelectorAll('.nav-links a')];
+const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-15% 0px -70% 0px',threshold:0});
+sections.forEach(s=>obs.observe(s));
+
+const sidebar=$('sidebar'),scrim=$('scrim');
+function closeMenu(){sidebar.classList.remove('open');scrim.classList.remove('show');document.body.style.overflow='';$('menuBtn').setAttribute('aria-expanded','false')}
+$('menuBtn').addEventListener('click',()=>{const open=sidebar.classList.toggle('open');scrim.classList.toggle('show',open);document.body.style.overflow=open?'hidden':'';$('menuBtn').setAttribute('aria-expanded',open)});
+scrim.addEventListener('click',closeMenu);
+links.forEach(a=>a.addEventListener('click',closeMenu));
+
+let allOpen=true;
+$('collapseNav').addEventListener('click',()=>{allOpen=!allOpen;document.querySelectorAll('.nav details').forEach(d=>d.open=allOpen);$('collapseNav').textContent=allOpen?'全部收起':'全部展开'});
+
+const topBtn=$('topBtn');
+window.addEventListener('scroll',()=>{topBtn.classList.toggle('show',window.scrollY>700)},{passive:true});
+topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+window.addEventListener('beforeprint',()=>document.querySelectorAll('details.method').forEach(d=>d.open=true));
+</script>
+<script src="lib/scroll-hint.js?v=20261110-hint"></script>
+</body>
+</html>

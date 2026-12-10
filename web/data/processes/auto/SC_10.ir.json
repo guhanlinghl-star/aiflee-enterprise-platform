@@ -1,0 +1,89 @@
+{
+ "id": "AUTO_SC_10",
+ "name": "退货折让",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "supply"
+ ],
+ "objects": [
+  {
+   "id": "SC-10",
+   "name": "退货折让",
+   "layer": "business",
+   "states": [
+    "requested",
+    "approved",
+    "posted"
+   ],
+   "fields": [
+    "return_id",
+    "po_id",
+    "qty",
+    "amount",
+    "reason"
+   ],
+   "transitions": [
+    {
+     "from": "requested",
+     "to": "approved"
+    },
+    {
+     "from": "requested",
+     "to": "posted"
+    },
+    {
+     "from": "approved",
+     "to": "posted"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "SC-10",
+   "verb": "create",
+   "actor": "supply",
+   "title": "新建退货折让",
+   "consumes": [
+    "return_id",
+    "po_id",
+    "qty"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "SC-10",
+   "verb": "transition",
+   "actor": "supply",
+   "title": "退货折让状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "退货折让 状态必须在目录声明内：requested/approved/posted",
+   "check": "status IN ('requested','approved','posted')"
+  }
+ ]
+}

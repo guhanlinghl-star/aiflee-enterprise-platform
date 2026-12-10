@@ -1,0 +1,56 @@
+{
+ "id": "AUTO_GL_10",
+ "name": "科目余额表",
+ "generated": true,
+ "kind": "view",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "GL-10",
+   "name": "科目余额表",
+   "layer": "business",
+   "states": [
+    "view"
+   ],
+   "fields": [
+    "account_code",
+    "period",
+    "opening",
+    "period_debit",
+    "period_credit",
+    "closing"
+   ],
+   "transitions": []
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "GL-10",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建科目余额表",
+   "consumes": [
+    "account_code",
+    "period",
+    "opening"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "科目余额表 状态必须在目录声明内：view",
+   "check": "status IN ('view')"
+  }
+ ]
+}

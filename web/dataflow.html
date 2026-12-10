@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>aiflee · 数据模块流转图</title><link rel="stylesheet" href="/enterprise.css">
+<style>
+body{background:#070f1c;color:#dbe6f5}.top{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:rgba(10,18,32,.92);border-bottom:1px solid #1b2a44}
+.top a{color:#9fb2cc;text-decoration:none;margin-left:16px;font-size:13px}.top a.on{color:#5aa9ff}
+.wrap{max-width:1520px;margin:0 auto;padding:16px 22px 40px}h1{font-size:clamp(20px,2.2vw,28px);margin:0 0 4px}
+p.sub{color:#8fa7c6;font-size:12px;margin:0 0 12px}
+.lane{display:grid;grid-template-columns:repeat(9,1fr);gap:6px}
+.stage{background:#0b1524;border:1px solid #172742;border-radius:12px;padding:8px;min-height:150px}
+.stage h3{font-size:10px;margin:0 0 4px;color:#8fa7c6;letter-spacing:.08em}
+.agent{background:#0f2036;border-left:3px solid #2f6bff;border-radius:8px;padding:6px;margin:5px 0;font-size:10px}
+.agent b{display:block;color:#eaf2fb;font-size:10px}.agent span{color:#8fa7c6;font-size:9px}
+.agent .lvl{float:right;font-size:9px;color:#7bd1ff}
+.panel{background:#0d1728;border:1px solid #1b2a44;border-radius:14px;padding:14px;margin-top:12px}
+.panel h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8fa7c6;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:10.5px}td,th{padding:5px 6px;border-bottom:1px solid #14233a;text-align:left;color:#c7d6ea}
+th{color:#8fa7c6}.kpi{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.kpi div{background:#0b1524;border:1px solid #172742;border-radius:10px;padding:8px;text-align:center}
+.kpi b{display:block;font-size:16px}.kpi span{font-size:9px;color:#7f95b3}
+.flowbar{font-size:10px;color:#5f7ea8;margin:8px 0}
+</style></head><body>
+<div class="top"><div><b>aiflee<span style="color:#2f6bff">.top</span></b> · 数据模块流转图</div>
+<nav><a href="/pipeline">流水线</a><a href="/roadmap">路线图</a><a href="/dataflow" class="on">流转图</a></nav></div>
+<div class="wrap">
+<h1>九个环节，十二个 Agent，二十八模块。</h1>
+<p class="sub">每个环节由哪个 Agent 做、读什么写什么、在哪停、失败怎么办 —— 一张图看完。</p>
+<div class="panel"><h2>数据侧存量</h2><div class="kpi" id="kpis"></div></div>
+<div class="panel"><h2>环节 × Agent</h2><div class="lane" id="lane"></div><div class="flowbar" id="flow">源 → 接入 → 解析 → 清洗 → 分块 → 向量化 → 图谱化 → 索引 → 检索 → 排序</div></div>
+<div class="panel"><h2>Agent 契约（读 / 写 / 工具 / 检查点 / 失败语义）</h2>
+<table><thead><tr><th>Agent</th><th>环节</th><th>模块</th><th>读</th><th>写</th><th>自治</th><th>检查点</th><th>失败怎么办</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="panel"><h2>环节可视化：该显示什么</h2><table><thead><tr><th>环节</th><th>展示项</th><th>关键指标</th></tr></thead><tbody id="vis"></tbody></table></div>
+</div><script src="/dataflow.js"></script></body></html>

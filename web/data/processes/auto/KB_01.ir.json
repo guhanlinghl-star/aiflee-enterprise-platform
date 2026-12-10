@@ -1,0 +1,81 @@
+{
+ "id": "AUTO_KB_01",
+ "name": "文档",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "knowledge"
+ ],
+ "objects": [
+  {
+   "id": "KB-01",
+   "name": "文档",
+   "layer": "business",
+   "states": [
+    "active",
+    "archived"
+   ],
+   "fields": [
+    "document_id",
+    "title",
+    "mime",
+    "owner",
+    "acl",
+    "sha256"
+   ],
+   "transitions": [
+    {
+     "from": "active",
+     "to": "archived"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "KB-01",
+   "verb": "create",
+   "actor": "knowledge",
+   "title": "新建文档",
+   "consumes": [
+    "document_id",
+    "title",
+    "mime"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "KB-01",
+   "verb": "transition",
+   "actor": "knowledge",
+   "title": "文档状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "文档 状态必须在目录声明内：active/archived",
+   "check": "status IN ('active','archived')"
+  }
+ ]
+}

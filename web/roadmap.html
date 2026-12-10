@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>aiflee · 亿级数据引擎路线图</title><link rel="stylesheet" href="/enterprise.css">
+<style>
+body{background:#070f1c;color:#dbe6f5}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:rgba(10,18,32,.92);border-bottom:1px solid #1b2a44}
+.top a{color:#9fb2cc;text-decoration:none;margin-left:16px;font-size:13px}.top a.on{color:#5aa9ff}
+.wrap{max-width:1500px;margin:0 auto;padding:16px 22px 40px}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:8px}
+.hd h1{font-size:clamp(20px,2.2vw,28px);margin:0;letter-spacing:-.02em}
+.hd p{margin:4px 0 0;color:#8fa7c6;font-size:12px}
+.kpi{display:flex;gap:10px}
+.kpi div{background:#0e1b2d;border:1px solid #1b2a44;border-radius:12px;padding:10px 14px;text-align:center}
+.kpi b{display:block;font-size:20px}.kpi span{font-size:10px;color:#7f95b3}
+.panel{background:#0d1728;border:1px solid #1b2a44;border-radius:16px;padding:16px;margin-top:12px}
+.panel h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8fa7c6;margin:0 0 10px}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.col{background:#0b1524;border:1px solid #172742;border-radius:14px;padding:10px}
+.col h3{margin:0 0 4px;font-size:12px;color:#cfe0f5}.col .q{font-size:10px;color:#7f95b3;margin-bottom:8px}
+.mod{border-radius:9px;padding:7px 8px;margin:6px 0;font-size:11px;border-left:3px solid #395}
+.mod.beta{border-color:#2f8cff;background:#0f2036}.mod.part{border-color:#e2a03f;background:#1e1a12}.mod.miss{border-color:#b4233c;background:#1e1216}
+.mod b{display:block;font-size:11px;color:#eaf2fb}.mod span{font-size:9px;color:#8fa7c6}
+.bar{height:3px;background:#0a1424;border-radius:2px;margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2f8cff,#7bd1ff)}
+svg{width:100%;height:420px}.edge{stroke:#24406a;stroke-width:1;fill:none}.edge.hl{stroke:#5aa9ff;stroke-width:2}
+.node circle{stroke:#0a1424;stroke-width:2}.node text{font-size:9px;fill:#cfe0f5}
+.timeline{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.tl{background:#0b1524;border:1px solid #172742;border-radius:12px;padding:10px}
+.tl b{font-size:11px}.tl p{font-size:10px;color:#8fa7c6;margin:4px 0 0}
+.risk{display:grid;grid-template-columns:1fr 70px 1fr;gap:8px;font-size:11px;padding:6px 0;border-bottom:1px solid #14233a}
+.risk:last-child{border:0}.risk .w{color:#ffb454}.risk .w.high{color:#ff7a59}
+ul{margin:0;padding-left:16px;font-size:11px;color:#a9bcd6;line-height:1.8}
+@media(max-width:1100px){.grid5{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<div class="top"><div><b>aiflee<span style="color:#2f6bff">.top</span></b> · 亿级数据引擎路线图</div>
+<nav><a href="/future" >未来界面</a><a href="/ai-org">AI 组织</a><a href="/roadmap" class="on">路线图</a></nav></div>
+<div class="wrap">
+<div class="hd"><div><h1>28 个模块，53% 可跑。</h1><p>蓝色=可跑通并有测试 · 橙色=有骨架无闭环 · 红色=还没开始</p></div>
+<div class="kpi" id="kpi"></div></div>
+
+<div class="panel"><h2>Phase 1 → 5 · 模块进度</h2><div class="grid5" id="phases"></div></div>
+
+<div class="panel"><h2>依赖图（DAG）· 无环已校验</h2>
+<svg id="dag" viewBox="0 0 1400 420"></svg>
+<div style="font-size:10px;color:#7f95b3">悬停节点高亮其上游（谁喂它）；箭头方向 = 数据/能力流向。</div></div>
+
+<div class="panel"><h2>12 周路线</h2><div class="timeline" id="timeline"></div></div>
+
+<div class="panel"><h2>检索路线（Astra 评审 · 三条可并存）</h2><div id="routes"></div></div>
+<div class="panel"><h2>12 周检索改造 · 按 ROI</h2><div id="roi"></div></div>
+<div class="panel"><h2>方案分析</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+<div><h3 style="font-size:11px;color:#7fe0a8;margin:0 0 6px">成立的部分</h3><ul id="strengths"></ul></div>
+<div><h3 style="font-size:11px;color:#ff9a8f;margin:0 0 6px">最大的坑</h3><div id="risks"></div></div>
+</div>
+<div style="margin-top:14px"><h3 style="font-size:11px;color:#ffd479;margin:0 0 6px">缺口</h3><ul id="gaps"></ul></div>
+</div>
+</div>
+<script src="/roadmap.js"></script></body></html>

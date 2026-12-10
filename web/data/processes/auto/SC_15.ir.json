@@ -1,0 +1,89 @@
+{
+ "id": "AUTO_SC_15",
+ "name": "批次/序列号",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "supply"
+ ],
+ "objects": [
+  {
+   "id": "SC-15",
+   "name": "批次/序列号",
+   "layer": "business",
+   "states": [
+    "active",
+    "consumed",
+    "expired"
+   ],
+   "fields": [
+    "batch_no",
+    "item",
+    "qty",
+    "mfg_date",
+    "exp_date"
+   ],
+   "transitions": [
+    {
+     "from": "active",
+     "to": "consumed"
+    },
+    {
+     "from": "active",
+     "to": "expired"
+    },
+    {
+     "from": "consumed",
+     "to": "expired"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "SC-15",
+   "verb": "create",
+   "actor": "supply",
+   "title": "新建批次/序列号",
+   "consumes": [
+    "batch_no",
+    "item",
+    "qty"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "SC-15",
+   "verb": "transition",
+   "actor": "supply",
+   "title": "批次/序列号状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "批次/序列号 状态必须在目录声明内：active/consumed/expired",
+   "check": "status IN ('active','consumed','expired')"
+  }
+ ]
+}

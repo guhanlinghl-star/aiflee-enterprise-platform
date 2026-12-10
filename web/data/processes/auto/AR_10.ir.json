@@ -1,0 +1,79 @@
+{
+ "id": "AUTO_AR_10",
+ "name": "递延收入",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "AR-10",
+   "name": "递延收入",
+   "layer": "business",
+   "states": [
+    "recognized",
+    "deferred"
+   ],
+   "fields": [
+    "contract_id",
+    "total",
+    "recognized",
+    "remaining"
+   ],
+   "transitions": [
+    {
+     "from": "recognized",
+     "to": "deferred"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "AR-10",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建递延收入",
+   "consumes": [
+    "contract_id",
+    "total",
+    "recognized"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "AR-10",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "递延收入状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "递延收入 状态必须在目录声明内：recognized/deferred",
+   "check": "status IN ('recognized','deferred')"
+  }
+ ]
+}

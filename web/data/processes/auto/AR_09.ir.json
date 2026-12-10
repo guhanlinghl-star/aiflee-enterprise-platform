@@ -1,0 +1,87 @@
+{
+ "id": "AUTO_AR_09",
+ "name": "预收款",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "AR-09",
+   "name": "预收款",
+   "layer": "business",
+   "states": [
+    "received",
+    "applied",
+    "refunded"
+   ],
+   "fields": [
+    "customer",
+    "amount",
+    "at"
+   ],
+   "transitions": [
+    {
+     "from": "received",
+     "to": "applied"
+    },
+    {
+     "from": "received",
+     "to": "refunded"
+    },
+    {
+     "from": "applied",
+     "to": "refunded"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "AR-09",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建预收款",
+   "consumes": [
+    "customer",
+    "amount",
+    "at"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "AR-09",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "预收款状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "预收款 状态必须在目录声明内：received/applied/refunded",
+   "check": "status IN ('received','applied','refunded')"
+  }
+ ]
+}

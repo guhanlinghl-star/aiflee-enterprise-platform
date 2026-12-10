@@ -1,0 +1,102 @@
+{
+ "id": "AUTO_SC_07",
+ "name": "采购订单",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "supply"
+ ],
+ "objects": [
+  {
+   "id": "SC-07",
+   "name": "采购订单",
+   "layer": "business",
+   "states": [
+    "open",
+    "received",
+    "closed",
+    "cancelled"
+   ],
+   "fields": [
+    "po_id",
+    "request_id",
+    "supplier",
+    "amount",
+    "supplier_id"
+   ],
+   "transitions": [
+    {
+     "from": "open",
+     "to": "received"
+    },
+    {
+     "from": "open",
+     "to": "closed"
+    },
+    {
+     "from": "open",
+     "to": "cancelled"
+    },
+    {
+     "from": "received",
+     "to": "closed"
+    },
+    {
+     "from": "received",
+     "to": "cancelled"
+    },
+    {
+     "from": "closed",
+     "to": "cancelled"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "SC-07",
+   "verb": "create",
+   "actor": "supply",
+   "title": "新建采购订单",
+   "consumes": [
+    "po_id",
+    "request_id",
+    "supplier"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "SC-07",
+   "verb": "transition",
+   "actor": "supply",
+   "title": "采购订单状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "采购订单 状态必须在目录声明内：open/received/closed/cancelled",
+   "check": "status IN ('open','received','closed','cancelled')"
+  }
+ ]
+}

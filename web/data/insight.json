@@ -1,0 +1,1675 @@
+{
+ "meta": {
+  "asOf": "2026-10-31",
+  "company": "某互联网科技",
+  "headcount": 3000,
+  "formal": 2238,
+  "probation": 762,
+  "managers": 147,
+  "avgTenureMonths": 16.7,
+  "medianTenureMonths": 13.0,
+  "degrees": {
+   "硕士": 854,
+   "博士": 51,
+   "本科": 1931,
+   "大专": 164
+  },
+  "gender": {
+   "女": 1243,
+   "男": 1757
+  },
+  "keyPositions": 51,
+  "skillRecords": 9120,
+  "skillCovered": 2625,
+  "skillCoveragePct": 87.5,
+  "skillCount": 61,
+  "categoryCount": 12,
+  "coreShare": 70.9,
+  "attrition": 14.6,
+  "rdAttrition": 21.3,
+  "costPerHeadWan": 22.7,
+  "keyCovered": 50,
+  "keyCoveragePct": 98.0,
+  "aiCohort": 488,
+  "aiCohortPct": 16.3,
+  "aiAny": 576,
+  "aiAnyPct": 19.2,
+  "aiLead": 40,
+  "aiBlank": 2424
+ },
+ "growth": {
+  "sample": 2290,
+  "samplePct": 76.3,
+  "unclass": 710,
+  "unclassNew": 335,
+  "unclassNoSkill": 375,
+  "classes": {
+   "A": {
+    "n": 688,
+    "sharePct": 30.0,
+    "avgDelta": 0.84,
+    "medianDelta": 0.67,
+    "perfSA": 61.9,
+    "perfSA_n": 426,
+    "perfC": 4.9,
+    "perfC_n": 34,
+    "aiPct": 21.2,
+    "ai_n": 146,
+    "assessPct": 58.7,
+    "trainPct": 44.5,
+    "teachPct": 85.9,
+    "medTenure": 17.0,
+    "avgSkills": 3.5
+   },
+   "B": {
+    "n": 1037,
+    "sharePct": 45.3,
+    "avgDelta": 0.06,
+    "medianDelta": 0.0,
+    "perfSA": 66.2,
+    "perfSA_n": 687,
+    "perfC": 5.1,
+    "perfC_n": 53,
+    "aiPct": 19.5,
+    "ai_n": 202,
+    "assessPct": 74.6,
+    "trainPct": 60.4,
+    "teachPct": 65.4,
+    "medTenure": 18,
+    "avgSkills": 3.5
+   },
+   "C": {
+    "n": 258,
+    "sharePct": 11.3,
+    "avgDelta": -0.73,
+    "medianDelta": -0.67,
+    "perfSA": 68.2,
+    "perfSA_n": 176,
+    "perfC": 3.9,
+    "perfC_n": 10,
+    "aiPct": 14.7,
+    "ai_n": 38,
+    "assessPct": 56.2,
+    "trainPct": 45.3,
+    "teachPct": 47.7,
+    "medTenure": 19.0,
+    "avgSkills": 3.5
+   },
+   "D": {
+    "n": 307,
+    "sharePct": 13.4,
+    "avgDelta": 0.02,
+    "medianDelta": 0.0,
+    "perfSA": 64.2,
+    "perfSA_n": 197,
+    "perfC": 5.5,
+    "perfC_n": 17,
+    "aiPct": 14.3,
+    "ai_n": 44,
+    "assessPct": 0.0,
+    "trainPct": 0.0,
+    "teachPct": 61.9,
+    "medTenure": 18,
+    "avgSkills": 3.4
+   }
+  },
+  "jump": 225,
+  "mild": 463,
+  "topUp": [
+   {
+    "name": "招聘全流程",
+    "n": 155
+   },
+   {
+    "name": "海外市场拓展",
+    "n": 154
+   },
+   {
+    "name": "内容审核运营",
+    "n": 147
+   },
+   {
+    "name": "SaaS 商业化",
+    "n": 141
+   },
+   {
+    "name": "财务分析",
+    "n": 138
+   },
+   {
+    "name": "商务谈判",
+    "n": 137
+   },
+   {
+    "name": "客户成功运营",
+    "n": 136
+   },
+   {
+    "name": "跨部门协作",
+    "n": 126
+   }
+  ],
+  "topDown": [
+   {
+    "name": "客户成功运营",
+    "n": 95
+   },
+   {
+    "name": "招聘全流程",
+    "n": 94
+   },
+   {
+    "name": "商务谈判",
+    "n": 94
+   },
+   {
+    "name": "SaaS 商业化",
+    "n": 93
+   },
+   {
+    "name": "财务分析",
+    "n": 90
+   },
+   {
+    "name": "海外市场拓展",
+    "n": 88
+   },
+   {
+    "name": "结构化表达",
+    "n": 86
+   },
+   {
+    "name": "跨部门协作",
+    "n": 84
+   }
+  ],
+  "netAI": [
+   {
+    "name": "大模型微调",
+    "net": 31,
+    "up": 52,
+    "down": 21
+   },
+   {
+    "name": "向量检索",
+    "net": 27,
+    "up": 53,
+    "down": 26
+   },
+   {
+    "name": "RAG 检索增强",
+    "net": 22,
+    "up": 43,
+    "down": 21
+   },
+   {
+    "name": "推荐系统",
+    "net": 21,
+    "up": 55,
+    "down": 34
+   },
+   {
+    "name": "机器学习工程",
+    "net": 7,
+    "up": 33,
+    "down": 26
+   }
+  ],
+  "companyPerfSA": 63.7,
+  "trend": [
+   {
+    "q": "2026 Q1",
+    "up": 121,
+    "new": 34,
+    "same": 27,
+    "total": 182,
+    "rate": 85.2
+   },
+   {
+    "q": "2026 Q2",
+    "up": 164,
+    "new": 36,
+    "same": 43,
+    "total": 243,
+    "rate": 82.3
+   },
+   {
+    "q": "2026 Q3",
+    "up": 1058,
+    "new": 256,
+    "same": 252,
+    "total": 1566,
+    "rate": 83.9
+   },
+   {
+    "q": "2026 Q4",
+    "up": 74,
+    "new": 17,
+    "same": 8,
+    "total": 99,
+    "rate": 91.9
+   }
+  ],
+  "caseA": {
+   "id": "E-1335",
+   "delta": 1.4,
+   "grade": "A",
+   "tenure": 20,
+   "skills": [
+    "RAG 检索增强",
+    "招聘全流程",
+    "内容审核运营",
+    "财务分析",
+    "海外市场拓展"
+   ],
+   "levels": [
+    4,
+    4,
+    4,
+    4,
+    3
+   ],
+   "bu": "企业服务事业群"
+  },
+  "caseC": {
+   "id": "E-1272",
+   "delta": -2.0,
+   "grade": "A",
+   "tenure": 43,
+   "skills": [
+    "海外市场拓展",
+    "团队辅导",
+    "Spark 开发"
+   ],
+   "levels": [
+    3,
+    3,
+    2
+   ],
+   "bu": "企业服务事业群"
+  }
+ },
+ "skills": {
+  "total": 61,
+  "cats": [
+   {
+    "name": "业务领域",
+    "nSkills": 6,
+    "emps": 2725,
+    "coverage": 90.8
+   },
+   {
+    "name": "软技能",
+    "nSkills": 4,
+    "emps": 1600,
+    "coverage": 53.3
+   },
+   {
+    "name": "数据与算法",
+    "nSkills": 9,
+    "emps": 1260,
+    "coverage": 42.0
+   },
+   {
+    "name": "编程语言",
+    "nSkills": 8,
+    "emps": 1008,
+    "coverage": 33.6
+   },
+   {
+    "name": "后端技术",
+    "nSkills": 7,
+    "emps": 884,
+    "coverage": 29.5
+   },
+   {
+    "name": "云与运维",
+    "nSkills": 6,
+    "emps": 582,
+    "coverage": 19.4
+   },
+   {
+    "name": "项目管理",
+    "nSkills": 3,
+    "emps": 301,
+    "coverage": 10.0
+   },
+   {
+    "name": "产品设计",
+    "nSkills": 5,
+    "emps": 230,
+    "coverage": 7.7
+   },
+   {
+    "name": "测试与质量",
+    "nSkills": 3,
+    "emps": 219,
+    "coverage": 7.3
+   },
+   {
+    "name": "语言能力",
+    "nSkills": 2,
+    "emps": 215,
+    "coverage": 7.2
+   },
+   {
+    "name": "安全",
+    "nSkills": 3,
+    "emps": 96,
+    "coverage": 3.2
+   },
+   {
+    "name": "前端技术",
+    "nSkills": 5,
+    "emps": 0,
+    "coverage": 0.0
+   }
+  ],
+  "top": [
+   {
+    "code": "SK_BIZ_0906",
+    "name": "招聘全流程",
+    "cat": "业务领域",
+    "n": 495,
+    "cov": 16.5,
+    "avg": 2.92,
+    "l4": 27.1,
+    "l4n": 134,
+    "half": 60,
+    "scarce": 0,
+    "core": 0
+   },
+   {
+    "code": "SK_BIZ_0904",
+    "name": "海外市场拓展",
+    "cat": "业务领域",
+    "n": 465,
+    "cov": 15.5,
+    "avg": 2.99,
+    "l4": 31.6,
+    "l4n": 147,
+    "half": 48,
+    "scarce": 1,
+    "core": 0
+   },
+   {
+    "code": "SK_BIZ_0903",
+    "name": "内容审核运营",
+    "cat": "业务领域",
+    "n": 454,
+    "cov": 15.1,
+    "avg": 3.3,
+    "l4": 41.2,
+    "l4n": 187,
+    "half": 60,
+    "scarce": 0,
+    "core": 1
+   },
+   {
+    "code": "SK_BIZ_0901",
+    "name": "SaaS 商业化",
+    "cat": "业务领域",
+    "n": 446,
+    "cov": 14.9,
+    "avg": 3.33,
+    "l4": 43.0,
+    "l4n": 192,
+    "half": 60,
+    "scarce": 0,
+    "core": 1
+   },
+   {
+    "code": "SK_BIZ_0905",
+    "name": "财务分析",
+    "cat": "业务领域",
+    "n": 440,
+    "cov": 14.7,
+    "avg": 2.95,
+    "l4": 28.2,
+    "l4n": 124,
+    "half": 60,
+    "scarce": 0,
+    "core": 0
+   },
+   {
+    "code": "SK_BIZ_0902",
+    "name": "客户成功运营",
+    "cat": "业务领域",
+    "n": 425,
+    "cov": 14.2,
+    "avg": 3.33,
+    "l4": 44.0,
+    "l4n": 187,
+    "half": 60,
+    "scarce": 0,
+    "core": 1
+   },
+   {
+    "code": "SK_SOFT_1004",
+    "name": "商务谈判",
+    "cat": "软技能",
+    "n": 424,
+    "cov": 14.1,
+    "avg": 2.93,
+    "l4": 29.5,
+    "l4n": 125,
+    "half": 120,
+    "scarce": 1,
+    "core": 0
+   },
+   {
+    "code": "SK_SOFT_1002",
+    "name": "跨部门协作",
+    "cat": "软技能",
+    "n": 396,
+    "cov": 13.2,
+    "avg": 3.34,
+    "l4": 43.7,
+    "l4n": 173,
+    "half": 120,
+    "scarce": 0,
+    "core": 1
+   },
+   {
+    "code": "SK_SOFT_1001",
+    "name": "结构化表达",
+    "cat": "软技能",
+    "n": 390,
+    "cov": 13.0,
+    "avg": 3.32,
+    "l4": 44.1,
+    "l4n": 172,
+    "half": 120,
+    "scarce": 0,
+    "core": 1
+   },
+   {
+    "code": "SK_SOFT_1003",
+    "name": "团队辅导",
+    "cat": "软技能",
+    "n": 390,
+    "cov": 13.0,
+    "avg": 3.01,
+    "l4": 27.7,
+    "l4n": 108,
+    "half": 120,
+    "scarce": 1,
+    "core": 0
+   },
+   {
+    "code": "SK_DAT_0305",
+    "name": "大模型微调",
+    "cat": "数据与算法",
+    "n": 155,
+    "cov": 5.2,
+    "avg": 3.56,
+    "l4": 54.2,
+    "l4n": 84,
+    "half": 18,
+    "scarce": 1,
+    "core": 1
+   },
+   {
+    "code": "SK_DAT_0308",
+    "name": "推荐系统",
+    "cat": "数据与算法",
+    "n": 152,
+    "cov": 5.1,
+    "avg": 3.28,
+    "l4": 40.1,
+    "l4n": 61,
+    "half": 36,
+    "scarce": 1,
+    "core": 0
+   }
+  ],
+  "techTop": [
+   {
+    "code": "SK_DAT_0305",
+    "name": "大模型微调",
+    "cat": "数据与算法",
+    "n": 155,
+    "cov": 5.2,
+    "avg": 3.56,
+    "l4": 54.2,
+    "l4n": 84,
+    "half": 18,
+    "scarce": 1,
+    "core": 1
+   },
+   {
+    "code": "SK_DAT_0308",
+    "name": "推荐系统",
+    "cat": "数据与算法",
+    "n": 152,
+    "cov": 5.1,
+    "avg": 3.28,
+    "l4": 40.1,
+    "l4n": 61,
+    "half": 36,
+    "scarce": 1,
+    "core": 0
+   },
+   {
+    "code": "SK_DAT_0307",
+    "name": "向量检索",
+    "cat": "数据与算法",
+    "n": 151,
+    "cov": 5.0,
+    "avg": 3.28,
+    "l4": 37.1,
+    "l4n": 56,
+    "half": 24,
+    "scarce": 1,
+    "core": 0
+   },
+   {
+    "code": "SK_DAT_0301",
+    "name": "数据仓库分层建模",
+    "cat": "数据与算法",
+    "n": 150,
+    "cov": 5.0,
+    "avg": 3.64,
+    "l4": 54.7,
+    "l4n": 82,
+    "half": 60,
+    "scarce": 0,
+    "core": 1
+   },
+   {
+    "code": "SK_BAC_0103",
+    "name": "Kafka 消息队列",
+    "cat": "后端技术",
+    "n": 146,
+    "cov": 4.9,
+    "avg": 3.56,
+    "l4": 54.1,
+    "l4n": 79,
+    "half": 48,
+    "scarce": 0,
+    "core": 1
+   },
+   {
+    "code": "SK_ENG_0002",
+    "name": "Go",
+    "cat": "编程语言",
+    "n": 142,
+    "cov": 4.7,
+    "avg": 3.63,
+    "l4": 55.6,
+    "l4n": 79,
+    "half": 72,
+    "scarce": 0,
+    "core": 1
+   },
+   {
+    "code": "SK_DAT_0309",
+    "name": "A/B 实验设计",
+    "cat": "数据与算法",
+    "n": 139,
+    "cov": 4.6,
+    "avg": 3.63,
+    "l4": 56.8,
+    "l4n": 79,
+    "half": 60,
+    "scarce": 1,
+    "core": 1
+   },
+   {
+    "code": "SK_ENG_0006",
+    "name": "C++",
+    "cat": "编程语言",
+    "n": 138,
+    "cov": 4.6,
+    "avg": 3.36,
+    "l4": 44.2,
+    "l4n": 61,
+    "half": 96,
+    "scarce": 1,
+    "core": 0
+   },
+   {
+    "code": "SK_DAT_0303",
+    "name": "Flink 实时计算",
+    "cat": "数据与算法",
+    "n": 135,
+    "cov": 4.5,
+    "avg": 3.52,
+    "l4": 51.9,
+    "l4n": 70,
+    "half": 42,
+    "scarce": 1,
+    "core": 1
+   },
+   {
+    "code": "SK_DAT_0302",
+    "name": "Spark 开发",
+    "cat": "数据与算法",
+    "n": 134,
+    "cov": 4.5,
+    "avg": 3.66,
+    "l4": 56.7,
+    "l4n": 76,
+    "half": 48,
+    "scarce": 0,
+    "core": 1
+   },
+   {
+    "code": "SK_ENG_0001",
+    "name": "Python",
+    "cat": "编程语言",
+    "n": 131,
+    "cov": 4.4,
+    "avg": 3.74,
+    "l4": 60.3,
+    "l4n": 79,
+    "half": 60,
+    "scarce": 0,
+    "core": 1
+   },
+   {
+    "code": "SK_BAC_0104",
+    "name": "Redis 缓存设计",
+    "cat": "后端技术",
+    "n": 130,
+    "cov": 4.3,
+    "avg": 3.72,
+    "l4": 61.5,
+    "l4n": 80,
+    "half": 48,
+    "scarce": 0,
+    "core": 1
+   }
+  ],
+  "bottom": [
+   {
+    "code": "SK_PRD_0701",
+    "name": "需求分析",
+    "cat": "产品设计",
+    "n": 51,
+    "cov": 1.7,
+    "avg": 3.31,
+    "l4": 33.3,
+    "l4n": 17,
+    "half": 60,
+    "scarce": 0,
+    "core": 1
+   },
+   {
+    "code": "SK_PRD_0704",
+    "name": "交互设计",
+    "cat": "产品设计",
+    "n": 50,
+    "cov": 1.7,
+    "avg": 3.02,
+    "l4": 26.0,
+    "l4n": 13,
+    "half": 48,
+    "scarce": 0,
+    "core": 0
+   },
+   {
+    "code": "SK_PRD_0702",
+    "name": "产品原型设计",
+    "cat": "产品设计",
+    "n": 49,
+    "cov": 1.6,
+    "avg": 3.1,
+    "l4": 38.8,
+    "l4n": 19,
+    "half": 48,
+    "scarce": 0,
+    "core": 0
+   },
+   {
+    "code": "SK_PRD_0705",
+    "name": "数据分析取数",
+    "cat": "产品设计",
+    "n": 43,
+    "cov": 1.4,
+    "avg": 3.53,
+    "l4": 55.8,
+    "l4n": 24,
+    "half": 60,
+    "scarce": 0,
+    "core": 1
+   },
+   {
+    "code": "SK_PRD_0703",
+    "name": "用户研究",
+    "cat": "产品设计",
+    "n": 37,
+    "cov": 1.2,
+    "avg": 3.62,
+    "l4": 48.6,
+    "l4n": 18,
+    "half": 60,
+    "scarce": 0,
+    "core": 1
+   },
+   {
+    "code": "SK_SEC_0601",
+    "name": "渗透测试",
+    "cat": "安全",
+    "n": 35,
+    "cov": 1.2,
+    "avg": 3.94,
+    "l4": 74.3,
+    "l4n": 26,
+    "half": 36,
+    "scarce": 1,
+    "core": 1
+   },
+   {
+    "code": "SK_SEC_0603",
+    "name": "等级保护测评",
+    "cat": "安全",
+    "n": 31,
+    "cov": 1.0,
+    "avg": 3.0,
+    "l4": 0.0,
+    "l4n": 0,
+    "half": 48,
+    "scarce": 0,
+    "core": 0
+   },
+   {
+    "code": "SK_SEC_0602",
+    "name": "数据安全合规",
+    "cat": "安全",
+    "n": 30,
+    "cov": 1.0,
+    "avg": 3.77,
+    "l4": 63.3,
+    "l4n": 19,
+    "half": 30,
+    "scarce": 1,
+    "core": 1
+   }
+  ],
+  "span": 16.5,
+  "techSpan": 5.2,
+  "medianHold": 3,
+  "levelDistAll": {
+   "L1": 219,
+   "L2": 1661,
+   "L3": 3329,
+   "L4": 2718,
+   "L5": 1193
+  },
+  "levelDistPct": {
+   "L1": 2.4,
+   "L2": 18.2,
+   "L3": 36.5,
+   "L4": 29.8,
+   "L5": 13.1
+  },
+  "funnel": [
+   {
+    "name": "有技能档案",
+    "desc": "PPL19 快照",
+    "n": 2625,
+    "pct": 100.0,
+    "pass": 100.0
+   },
+   {
+    "name": "工程底座",
+    "desc": "编程语言 · 后端 · 前端 · 测试 · 云",
+    "n": 938,
+    "pct": 35.7,
+    "pass": 35.7
+   },
+   {
+    "name": "数据底座",
+    "desc": "数仓 · Spark · Flink",
+    "n": 368,
+    "pct": 14.0,
+    "pass": 14.0
+   },
+   {
+    "name": "算法提炼",
+    "desc": "机器学习 · 推荐 · A/B",
+    "n": 367,
+    "pct": 14.0,
+    "pass": 14.0
+   },
+   {
+    "name": "应用落地",
+    "desc": "RAG · 向量检索",
+    "n": 258,
+    "pct": 9.8,
+    "pass": 9.8
+   },
+   {
+    "name": "模型适配",
+    "desc": "大模型微调（深水区）",
+    "n": 155,
+    "pct": 5.9,
+    "pass": 5.9
+   }
+  ],
+  "funnelDrop": 5.9,
+  "funnelNote": "各层为持有该层任一技能（L1-L5）的去重人数；层级间非严格包含，中位仅 3 项技能，漏斗同时受档案完整度影响。",
+  "frontendGap": true
+ },
+ "ai": {
+  "cohort": 488,
+  "cohortPct": 16.3,
+  "any": 576,
+  "anyPct": 19.2,
+  "lead": 40,
+  "apply": 448,
+  "touch": 88,
+  "blank": 2424,
+  "skills": [
+   {
+    "code": "SK_DAT_0304",
+    "name": "机器学习工程",
+    "n": 124,
+    "cov": 4.1,
+    "avg": 3.6,
+    "l4": 53.2,
+    "l5": 20,
+    "teach": 66,
+    "qualified": 112,
+    "master": 66,
+    "half": 36,
+    "scarce": 1,
+    "core": 1
+   },
+   {
+    "code": "SK_DAT_0305",
+    "name": "大模型微调",
+    "n": 155,
+    "cov": 5.2,
+    "avg": 3.56,
+    "l4": 54.2,
+    "l5": 24,
+    "teach": 84,
+    "qualified": 134,
+    "master": 84,
+    "half": 18,
+    "scarce": 1,
+    "core": 1
+   },
+   {
+    "code": "SK_DAT_0306",
+    "name": "RAG 检索增强",
+    "n": 120,
+    "cov": 4.0,
+    "avg": 3.62,
+    "l4": 50.8,
+    "l5": 27,
+    "teach": 61,
+    "qualified": 107,
+    "master": 61,
+    "half": 18,
+    "scarce": 1,
+    "core": 1
+   },
+   {
+    "code": "SK_DAT_0307",
+    "name": "向量检索",
+    "n": 151,
+    "cov": 5.0,
+    "avg": 3.28,
+    "l4": 37.1,
+    "l5": 18,
+    "teach": 56,
+    "qualified": 120,
+    "master": 56,
+    "half": 24,
+    "scarce": 1,
+    "core": 0
+   },
+   {
+    "code": "SK_DAT_0308",
+    "name": "推荐系统",
+    "n": 152,
+    "cov": 5.1,
+    "avg": 3.28,
+    "l4": 40.1,
+    "l5": 16,
+    "teach": 61,
+    "qualified": 121,
+    "master": 61,
+    "half": 36,
+    "scarce": 1,
+    "core": 0
+   },
+   {
+    "code": "SK_DAT_0309",
+    "name": "A/B 实验设计",
+    "n": 139,
+    "cov": 4.6,
+    "avg": 3.63,
+    "l4": 56.8,
+    "l5": 28,
+    "teach": 79,
+    "qualified": 120,
+    "master": 79,
+    "half": 60,
+    "scarce": 1,
+    "core": 1
+   }
+  ],
+  "bus": [
+   {
+    "name": "消费业务事业群",
+    "n": 751,
+    "share": 25.0,
+    "ai": 116,
+    "aiPct": 15.4,
+    "lead": 10
+   },
+   {
+    "name": "企业服务事业群",
+    "n": 689,
+    "share": 23.0,
+    "ai": 88,
+    "aiPct": 12.8,
+    "lead": 2
+   },
+   {
+    "name": "平台技术事业群",
+    "n": 587,
+    "share": 19.6,
+    "ai": 169,
+    "aiPct": 28.8,
+    "lead": 27
+   },
+   {
+    "name": "商业化事业群",
+    "n": 452,
+    "share": 15.1,
+    "ai": 40,
+    "aiPct": 8.8,
+    "lead": 0
+   },
+   {
+    "name": "国际化事业群",
+    "n": 140,
+    "share": 4.7,
+    "ai": 40,
+    "aiPct": 28.6,
+    "lead": 1
+   },
+   {
+    "name": "人力资源中心",
+    "n": 121,
+    "share": 4.0,
+    "ai": 0,
+    "aiPct": 0.0,
+    "lead": 0
+   },
+   {
+    "name": "财务中心",
+    "n": 79,
+    "share": 2.6,
+    "ai": 27,
+    "aiPct": 34.2,
+    "lead": 0
+   },
+   {
+    "name": "行政中心",
+    "n": 69,
+    "share": 2.3,
+    "ai": 0,
+    "aiPct": 0.0,
+    "lead": 0
+   },
+   {
+    "name": "法务合规中心",
+    "n": 45,
+    "share": 1.5,
+    "ai": 0,
+    "aiPct": 0.0,
+    "lead": 0
+   },
+   {
+    "name": "项目管理办公室",
+    "n": 37,
+    "share": 1.2,
+    "ai": 0,
+    "aiPct": 0.0,
+    "lead": 0
+   }
+  ],
+  "levels": {
+   "L1": 5,
+   "L2": 103,
+   "L3": 266,
+   "L4": 223,
+   "L5": 105
+  },
+  "train": [
+   {
+    "name": "大模型应用开发工作坊",
+    "n": 49,
+    "done": 37,
+    "donePct": 75.5,
+    "score": 75.1,
+    "cost": 89721,
+    "cert": 37
+   },
+   {
+    "name": "数据驱动的产品决策",
+    "n": 45,
+    "done": 35,
+    "donePct": 77.8,
+    "score": 64.2,
+    "cost": 26307,
+    "cert": 0
+   },
+   {
+    "name": "数据仓库分层建模",
+    "n": 41,
+    "done": 30,
+    "donePct": 73.2,
+    "score": 65.0,
+    "cost": 30958,
+    "cert": 0
+   },
+   {
+    "name": "RAG 系统设计与调优",
+    "n": 31,
+    "done": 27,
+    "donePct": 87.1,
+    "score": 77.7,
+    "cost": 7360,
+    "cert": 0
+   }
+  ]
+ },
+ "migration": {
+  "pairs": [
+   {
+    "from": "商务谈判",
+    "to": "SaaS 商业化",
+    "fromCode": "SK_SOFT_1004",
+    "toCode": "SK_BIZ_0901",
+    "n": 85,
+    "p": 20.0,
+    "lift": 1.18,
+    "same": false,
+    "tier": "相邻",
+    "months": 3,
+    "cost": 1.2,
+    "weight": 100,
+    "fromN": 424,
+    "toN": 446
+   },
+   {
+    "from": "Java",
+    "to": "Go",
+    "fromCode": "SK_ENG_0003",
+    "toCode": "SK_ENG_0002",
+    "n": 14,
+    "p": 11.4,
+    "lift": 2.1,
+    "same": true,
+    "tier": "相邻",
+    "months": 4,
+    "cost": 1.4,
+    "weight": 57,
+    "fromN": 123,
+    "toN": 142
+   },
+   {
+    "from": "机器学习工程",
+    "to": "大模型微调",
+    "fromCode": "SK_DAT_0304",
+    "toCode": "SK_DAT_0305",
+    "n": 11,
+    "p": 8.9,
+    "lift": 1.5,
+    "same": true,
+    "tier": "相邻",
+    "months": 4,
+    "cost": 1.4,
+    "weight": 44,
+    "fromN": 124,
+    "toN": 155
+   },
+   {
+    "from": "推荐系统",
+    "to": "RAG 检索增强",
+    "fromCode": "SK_DAT_0308",
+    "toCode": "SK_DAT_0306",
+    "n": 13,
+    "p": 8.6,
+    "lift": 1.87,
+    "same": true,
+    "tier": "相邻",
+    "months": 4,
+    "cost": 1.4,
+    "weight": 43,
+    "fromN": 152,
+    "toN": 120
+   },
+   {
+    "from": "向量检索",
+    "to": "RAG 检索增强",
+    "fromCode": "SK_DAT_0307",
+    "toCode": "SK_DAT_0306",
+    "n": 13,
+    "p": 8.6,
+    "lift": 1.88,
+    "same": true,
+    "tier": "相邻",
+    "months": 4,
+    "cost": 1.4,
+    "weight": 43,
+    "fromN": 151,
+    "toN": 120
+   },
+   {
+    "from": "微服务架构",
+    "to": "数据仓库分层建模",
+    "fromCode": "SK_BAC_0101",
+    "toCode": "SK_DAT_0301",
+    "n": 5,
+    "p": 3.9,
+    "lift": 0.68,
+    "same": false,
+    "tier": "中等",
+    "months": 9,
+    "cost": 2.1,
+    "weight": 20,
+    "fromN": 128,
+    "toN": 150
+   },
+   {
+    "from": "自动化测试",
+    "to": "A/B 实验设计",
+    "fromCode": "SK_QAS_0501",
+    "toCode": "SK_DAT_0309",
+    "n": 2,
+    "p": 2.4,
+    "lift": 0.46,
+    "same": false,
+    "tier": "远域",
+    "months": 13,
+    "cost": 2.8,
+    "weight": 12,
+    "fromN": 82,
+    "toN": 139
+   },
+   {
+    "from": "SaaS 商业化",
+    "to": "需求分析",
+    "fromCode": "SK_BIZ_0901",
+    "toCode": "SK_PRD_0701",
+    "n": 5,
+    "p": 1.1,
+    "lift": 0.58,
+    "same": false,
+    "tier": "远域",
+    "months": 16,
+    "cost": 3.2,
+    "weight": 6,
+    "fromN": 446,
+    "toN": 51
+   }
+  ],
+  "heat": [
+   {
+    "a": "推荐系统",
+    "b": "RAG 检索增强",
+    "p": 8.6
+   },
+   {
+    "a": "推荐系统",
+    "b": "向量检索",
+    "p": 11.8
+   },
+   {
+    "a": "推荐系统",
+    "b": "大模型微调",
+    "p": 11.2
+   },
+   {
+    "a": "推荐系统",
+    "b": "机器学习工程",
+    "p": 15.8
+   },
+   {
+    "a": "推荐系统",
+    "b": "微服务架构",
+    "p": 2.6
+   },
+   {
+    "a": "推荐系统",
+    "b": "数据仓库分层建模",
+    "p": 13.2
+   },
+   {
+    "a": "推荐系统",
+    "b": "需求分析",
+    "p": 1.3
+   },
+   {
+    "a": "RAG 检索增强",
+    "b": "推荐系统",
+    "p": 10.8
+   },
+   {
+    "a": "RAG 检索增强",
+    "b": "向量检索",
+    "p": 10.8
+   },
+   {
+    "a": "RAG 检索增强",
+    "b": "大模型微调",
+    "p": 13.3
+   },
+   {
+    "a": "RAG 检索增强",
+    "b": "机器学习工程",
+    "p": 8.3
+   },
+   {
+    "a": "RAG 检索增强",
+    "b": "微服务架构",
+    "p": 1.7
+   },
+   {
+    "a": "RAG 检索增强",
+    "b": "数据仓库分层建模",
+    "p": 8.3
+   },
+   {
+    "a": "RAG 检索增强",
+    "b": "需求分析",
+    "p": 1.7
+   },
+   {
+    "a": "向量检索",
+    "b": "推荐系统",
+    "p": 11.9
+   },
+   {
+    "a": "向量检索",
+    "b": "RAG 检索增强",
+    "p": 8.6
+   },
+   {
+    "a": "向量检索",
+    "b": "大模型微调",
+    "p": 7.3
+   },
+   {
+    "a": "向量检索",
+    "b": "机器学习工程",
+    "p": 10.6
+   },
+   {
+    "a": "向量检索",
+    "b": "微服务架构",
+    "p": 3.3
+   },
+   {
+    "a": "向量检索",
+    "b": "数据仓库分层建模",
+    "p": 11.3
+   },
+   {
+    "a": "向量检索",
+    "b": "需求分析",
+    "p": 6.6
+   },
+   {
+    "a": "大模型微调",
+    "b": "推荐系统",
+    "p": 11.0
+   },
+   {
+    "a": "大模型微调",
+    "b": "RAG 检索增强",
+    "p": 10.3
+   },
+   {
+    "a": "大模型微调",
+    "b": "向量检索",
+    "p": 7.1
+   },
+   {
+    "a": "大模型微调",
+    "b": "机器学习工程",
+    "p": 7.1
+   },
+   {
+    "a": "大模型微调",
+    "b": "微服务架构",
+    "p": 5.8
+   },
+   {
+    "a": "大模型微调",
+    "b": "数据仓库分层建模",
+    "p": 13.5
+   },
+   {
+    "a": "大模型微调",
+    "b": "需求分析",
+    "p": 5.2
+   },
+   {
+    "a": "机器学习工程",
+    "b": "推荐系统",
+    "p": 19.4
+   },
+   {
+    "a": "机器学习工程",
+    "b": "RAG 检索增强",
+    "p": 8.1
+   },
+   {
+    "a": "机器学习工程",
+    "b": "向量检索",
+    "p": 12.9
+   },
+   {
+    "a": "机器学习工程",
+    "b": "大模型微调",
+    "p": 8.9
+   },
+   {
+    "a": "机器学习工程",
+    "b": "微服务架构",
+    "p": 1.6
+   },
+   {
+    "a": "机器学习工程",
+    "b": "数据仓库分层建模",
+    "p": 15.3
+   },
+   {
+    "a": "机器学习工程",
+    "b": "需求分析",
+    "p": 0.8
+   },
+   {
+    "a": "微服务架构",
+    "b": "推荐系统",
+    "p": 3.1
+   },
+   {
+    "a": "微服务架构",
+    "b": "RAG 检索增强",
+    "p": 1.6
+   },
+   {
+    "a": "微服务架构",
+    "b": "向量检索",
+    "p": 3.9
+   },
+   {
+    "a": "微服务架构",
+    "b": "大模型微调",
+    "p": 7.0
+   },
+   {
+    "a": "微服务架构",
+    "b": "机器学习工程",
+    "p": 1.6
+   },
+   {
+    "a": "微服务架构",
+    "b": "数据仓库分层建模",
+    "p": 3.9
+   },
+   {
+    "a": "微服务架构",
+    "b": "需求分析",
+    "p": 0.0
+   },
+   {
+    "a": "数据仓库分层建模",
+    "b": "推荐系统",
+    "p": 13.3
+   },
+   {
+    "a": "数据仓库分层建模",
+    "b": "RAG 检索增强",
+    "p": 6.7
+   },
+   {
+    "a": "数据仓库分层建模",
+    "b": "向量检索",
+    "p": 11.3
+   },
+   {
+    "a": "数据仓库分层建模",
+    "b": "大模型微调",
+    "p": 14.0
+   },
+   {
+    "a": "数据仓库分层建模",
+    "b": "机器学习工程",
+    "p": 12.7
+   },
+   {
+    "a": "数据仓库分层建模",
+    "b": "微服务架构",
+    "p": 3.3
+   },
+   {
+    "a": "数据仓库分层建模",
+    "b": "需求分析",
+    "p": 2.0
+   },
+   {
+    "a": "需求分析",
+    "b": "推荐系统",
+    "p": 3.9
+   },
+   {
+    "a": "需求分析",
+    "b": "RAG 检索增强",
+    "p": 3.9
+   },
+   {
+    "a": "需求分析",
+    "b": "向量检索",
+    "p": 19.6
+   },
+   {
+    "a": "需求分析",
+    "b": "大模型微调",
+    "p": 15.7
+   },
+   {
+    "a": "需求分析",
+    "b": "机器学习工程",
+    "p": 2.0
+   },
+   {
+    "a": "需求分析",
+    "b": "微服务架构",
+    "p": 0.0
+   },
+   {
+    "a": "需求分析",
+    "b": "数据仓库分层建模",
+    "p": 5.9
+   }
+  ],
+  "levels": {
+   "L1": {
+    "n": 219,
+    "pct": 2.4
+   },
+   "L2": {
+    "n": 1661,
+    "pct": 18.2
+   },
+   "L3": {
+    "n": 3329,
+    "pct": 36.5
+   },
+   "L4": {
+    "n": 2718,
+    "pct": 29.8
+   },
+   "L5": {
+    "n": 1193,
+    "pct": 13.1
+   }
+  },
+  "pass": {
+   "机器学习工程": {
+    "qualified": 112,
+    "master": 66,
+    "n": 124
+   },
+   "大模型微调": {
+    "qualified": 134,
+    "master": 84,
+    "n": 155
+   },
+   "RAG 检索增强": {
+    "qualified": 107,
+    "master": 61,
+    "n": 120
+   },
+   "向量检索": {
+    "qualified": 120,
+    "master": 56,
+    "n": 151
+   },
+   "推荐系统": {
+    "qualified": 121,
+    "master": 61,
+    "n": 152
+   },
+   "A/B 实验设计": {
+    "qualified": 120,
+    "master": 79,
+    "n": 139
+   }
+  }
+ },
+ "job": {
+  "title": "高级算法工程师",
+  "grade": "P6",
+  "positions": 10,
+  "incumbents": 93,
+  "org": "增长数据组",
+  "family": "算法数据",
+  "confidence": "高",
+  "masterPct": 30.1,
+  "medTenure": 17,
+  "perfSA": 65.6,
+  "aiPct": 57.0,
+  "salaryMedian": 27678.7,
+  "salaryP25": 25171,
+  "salaryP75": 30607,
+  "fillMedian": 131.0,
+  "fillN": 10,
+  "reqs2026": 3,
+  "hc2026": 5,
+  "hired2026": 5,
+  "gapProject": 26,
+  "demand": 64,
+  "ready": 38,
+  "jd": {
+   "purpose": "在增长数据组承担高级算法工程师职责，支撑算法数据方向的业务目标达成",
+   "duties": [
+    {
+     "seq": 1,
+     "duty": "负责推荐/搜索模型的设计与迭代",
+     "weight_pct": 34.0
+    },
+    {
+     "seq": 2,
+     "duty": "搭建特征与实验体系，支撑 A/B 决策",
+     "weight_pct": 28.0
+    },
+    {
+     "seq": 3,
+     "duty": "跟进大模型能力在业务场景的落地",
+     "weight_pct": 22.0
+    },
+    {
+     "seq": 4,
+     "duty": "沉淀算法文档与评估基准",
+     "weight_pct": 16.0
+    }
+   ],
+   "edu": "硕士及以上",
+   "exp": 3,
+   "skills": [
+    "Python",
+    "PyTorch",
+    "推荐算法",
+    "LLM",
+    "特征工程",
+    "A/B实验"
+   ],
+   "standard": "季度 OKR 达成率≥80%；线上可用性≥99.95%",
+   "reporting": "汇报至增长数据组负责人；下属 7 人",
+   "version": "JD000000000119"
+  },
+  "qual": [
+   {
+    "requirement_type": "学历",
+    "requirement_content": "硕士及以上",
+    "is_must_have": 1,
+    "judge_method": "学历学信网核验",
+    "judge_threshold": "学信网可查",
+    "weight_pct": 30.0
+   },
+   {
+    "requirement_type": "工作年限",
+    "requirement_content": "3 年以上算法数据相关经验",
+    "is_must_have": 1,
+    "judge_method": "年限自动计算",
+    "judge_threshold": "年限≥3",
+    "weight_pct": 25.0
+   },
+   {
+    "requirement_type": "技能",
+    "requirement_content": "Python|PyTorch|推荐算法|LLM|特征工程|A/B实验",
+    "is_must_have": 0,
+    "judge_method": "面试官判断",
+    "judge_threshold": "技能测评得分≥80",
+    "weight_pct": 25.0
+   },
+   {
+    "requirement_type": "项目经验",
+    "requirement_content": "主导或深度参与过 2 个以上完整项目交付",
+    "is_must_have": 0,
+    "judge_method": "面试官判断",
+    "judge_threshold": "至少 2 个项目",
+    "weight_pct": 10.0
+   }
+  ]
+ },
+ "org": {
+  "perf": {
+   "S": 233,
+   "A": 1331,
+   "B": 765,
+   "C": 127
+  },
+  "talent": {
+   "核心骨干": 946,
+   "专业专家": 303,
+   "明星员工": 315,
+   "中坚力量": 465,
+   "未来之星": 97,
+   "一般员工": 203,
+   "待改进": 71,
+   "待观察": 50,
+   "高潜人才": 6
+  },
+  "retention": {
+   "中": 1008,
+   "低": 890,
+   "高": 558
+  },
+  "perfSA": 63.7,
+  "highRisk": 558,
+  "keyTalent": 1564
+ }
+}

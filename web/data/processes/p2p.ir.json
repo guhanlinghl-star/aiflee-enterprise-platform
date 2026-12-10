@@ -1,0 +1,215 @@
+{
+ "id": "P2P",
+ "name": "采购到付款",
+ "actors": [
+  "requester",
+  "manager",
+  "buyer",
+  "qc",
+  "ap",
+  "treasurer"
+ ],
+ "objects": [
+  {
+   "id": "SC-05",
+   "name": "采购申请",
+   "layer": "business",
+   "states": [
+    "draft",
+    "submitted",
+    "approved",
+    "ordered",
+    "rejected"
+   ],
+   "fields": [
+    "request_no",
+    "supplier_id",
+    "item",
+    "amount",
+    "budget_code",
+    "requester_id"
+   ],
+   "transitions": [
+    {
+     "from": "draft",
+     "to": "submitted",
+     "by": "requester"
+    },
+    {
+     "from": "submitted",
+     "to": "approved",
+     "by": "manager"
+    },
+    {
+     "from": "approved",
+     "to": "ordered",
+     "by": "buyer"
+    }
+   ]
+  },
+  {
+   "id": "SC-07",
+   "name": "采购订单",
+   "layer": "business",
+   "states": [
+    "open",
+    "received",
+    "closed",
+    "cancelled"
+   ],
+   "fields": [
+    "po_id",
+    "request_id",
+    "supplier_id",
+    "amount"
+   ]
+  },
+  {
+   "id": "AP-03",
+   "name": "应付发票",
+   "layer": "business",
+   "states": [
+    "unmatched",
+    "matched",
+    "exception",
+    "paid"
+   ],
+   "fields": [
+    "invoice_no",
+    "supplier_id",
+    "amount_gross",
+    "tax",
+    "amount_net"
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "submit",
+   "object": "SC-05",
+   "verb": "create",
+   "actor": "requester",
+   "title": "提交采购申请",
+   "consumes": [
+    "item",
+    "amount",
+    "supplier_id"
+   ],
+   "produces": [
+    "request_no"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "给出字段候选与缺项提示",
+   "aiMayNot": "代签、直接生效、跨权限取数"
+  },
+  {
+   "id": "approve",
+   "object": "SC-05",
+   "verb": "approve",
+   "actor": "manager",
+   "title": "审批采购申请",
+   "consumes": [
+    "amount",
+    "budget_code"
+   ],
+   "produces": [],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "aiMay": "汇总预算占用与历史价格",
+   "aiMayNot": "代签",
+   "surface": "mobile",
+   "singleStep": true
+  },
+  {
+   "id": "issue",
+   "object": "SC-07",
+   "verb": "issue",
+   "actor": "buyer",
+   "title": "对外签发订单",
+   "consumes": [
+    "supplier_id",
+    "amount"
+   ],
+   "produces": [
+    "po_id"
+   ],
+   "recording": "event_sourced",
+   "gate": "both",
+   "aiMay": "生成订单草稿并校对条款",
+   "aiMayNot": "未审批对外签发"
+  },
+  {
+   "id": "receive",
+   "object": "SC-07",
+   "verb": "receive",
+   "actor": "buyer",
+   "title": "收货",
+   "consumes": [
+    "po_id"
+   ],
+   "produces": [
+    "receipt_id",
+    "qty"
+   ],
+   "recording": "event_sourced",
+   "gate": "human",
+   "aiMay": "给出字段候选与缺项提示",
+   "aiMayNot": "代签、直接生效、跨权限取数"
+  },
+  {
+   "id": "match",
+   "object": "AP-03",
+   "verb": "match",
+   "actor": "ap",
+   "title": "三单匹配",
+   "consumes": [
+    "po_id",
+    "amount_gross"
+   ],
+   "produces": [
+    "match_status",
+    "diff"
+   ],
+   "recording": "state_snapshot",
+   "gate": "both",
+   "aiMay": "给出匹配候选与差异解释",
+   "aiMayNot": "确认核销"
+  },
+  {
+   "id": "pay",
+   "object": "AP-03",
+   "verb": "pay",
+   "actor": "treasurer",
+   "title": "付款",
+   "consumes": [
+    "amount_gross"
+   ],
+   "produces": [
+    "payment_id",
+    "voucher_id"
+   ],
+   "recording": "event_sourced",
+   "gate": "both",
+   "aiMay": "生成付款建议与银行摘要",
+   "aiMayNot": "放行付款"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "发票金额与收货金额差 ≤ 容差，否则不得生成应付",
+   "check": "abs(invoice - gr) <= tolerance"
+  },
+  {
+   "statement": "付款金额不得超过应付余额",
+   "check": "payment <= ap_balance"
+  },
+  {
+   "statement": "发起人不得审批自己的申请",
+   "check": "requester != approver",
+   "blocking": true
+  }
+ ]
+}

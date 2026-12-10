@@ -1,0 +1,79 @@
+{
+ "id": "AUTO_TX_08",
+ "name": "印花税/附加",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "TX-08",
+   "name": "印花税/附加",
+   "layer": "business",
+   "states": [
+    "calculated",
+    "declared"
+   ],
+   "fields": [
+    "period",
+    "type",
+    "base",
+    "amount"
+   ],
+   "transitions": [
+    {
+     "from": "calculated",
+     "to": "declared"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "TX-08",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建印花税/附加",
+   "consumes": [
+    "period",
+    "type",
+    "base"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "TX-08",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "印花税/附加状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "印花税/附加 状态必须在目录声明内：calculated/declared",
+   "check": "status IN ('calculated','declared')"
+  }
+ ]
+}

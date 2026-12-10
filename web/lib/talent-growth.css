@@ -1,0 +1,152 @@
+/* AIFLEE · 成长鱼骨（个人上 / 组织下 · 月度）
+   与 lib/shell.css 的浅色体系一致：SF 字阶、#0071e3 主色、灰阶分隔。 */
+
+.gf{
+  margin:6px 0 4px;
+  padding:22px 22px 20px;
+  border:1px solid #e6e6eb;
+  border-radius:20px;
+  background:linear-gradient(180deg,#fff,#fbfbfd);
+  box-shadow:0 18px 44px -34px rgba(15,23,42,.35);
+}
+.gf-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.gf-head h4{margin:0;font-size:17px;line-height:1.35;letter-spacing:-.01em;color:#1d1d1f;font-weight:600}
+.gf-intro{margin:6px 0 0;max-width:64ch;font-size:12px;line-height:1.75;color:#6e6e73}
+.gf-seg{display:inline-flex;padding:3px;border-radius:999px;background:#f0f0f3;gap:2px;flex:none}
+.gf-seg button{
+  appearance:none;border:0;background:transparent;color:#6e6e73;
+  font-size:12px;line-height:1;padding:8px 14px;border-radius:999px;cursor:pointer;
+  transition:background .25s ease,color .25s ease,box-shadow .25s ease;
+}
+.gf-seg button:hover{color:#1d1d1f}
+.gf-seg button.on{background:#1d1d1f;color:#fff;box-shadow:0 4px 12px -6px rgba(0,0,0,.5)}
+
+.gf-chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 4px}
+.gf-chip{padding:11px 13px;border-radius:13px;background:#f5f5f7;border:1px solid #ebebef}
+.gf-chip b{display:block;font-size:10.5px;font-weight:600;letter-spacing:.06em;color:#86868b;margin-bottom:5px}
+.gf-chip span{display:block;font-size:12px;line-height:1.6;color:#1d1d1f}
+
+.gf-legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 6px;font-size:11px;color:#6e6e73}
+.gf-legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.gf-legend i{width:14px;height:8px;border-radius:3px;display:inline-block}
+.gf-legend i.dia{width:8px;height:8px;border-radius:2px;transform:rotate(45deg)}
+.gf-legend i.flag{width:10px;height:10px;border-radius:2px;clip-path:polygon(0 0,100% 30%,0 60%,0 100%)}
+.gf-legend em{flex:1 1 auto;min-width:12px;height:1px;background:#e6e6eb}
+
+.gf-scroll{
+  margin:2px -6px 0;padding:0 6px 6px;
+  overflow-x:auto;overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+}
+.gf-canvas{position:relative;min-width:1020px}
+.gf-svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.gf-svg text{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue",sans-serif}
+.gf-lab{font-size:12px;font-weight:600;fill:#1d1d1f}
+.gf-sub{font-size:11px;fill:#86868b}
+.gf-mlabel{font-size:11px;fill:#73737a;letter-spacing:.02em}
+.gf-now{font-size:11px;fill:#0071e3;font-weight:600}
+.gf-bar{font-size:10.5px;fill:#fff;font-weight:500}
+.gf-ptext{font-size:10.5px;fill:#c26a00;font-weight:600}
+.gf-gtag{font-size:10px;fill:#0b8b9a;font-weight:600}
+
+.gf-spine{stroke:#d2d2d7;stroke-width:1.3;fill:none}
+.gf-arrow{fill:#c7c7cc}
+.gf-ribs path{stroke:#e0e0e6;stroke-width:1;fill:none}
+.gf-head~.gf-proj,.gf-proj rect{transition:opacity .2s ease}
+.gf-svg.hover .gf-proj{opacity:.55}
+.gf-proj:hover{opacity:1}
+
+.gf-col{fill:transparent}
+.gf-focus{fill:rgba(0,113,227,.055);opacity:0;transition:opacity .18s ease;pointer-events:none}
+.gf-focus.on{opacity:1}
+
+.gf-area{fill:rgba(0,113,227,.09);stroke:none}
+.gf-line{fill:none;stroke:#0071e3;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.gf-line-a{stroke:#7c3aed;stroke-width:1.3;stroke-dasharray:4 3;opacity:.85}
+.gf-val{font-size:11px;font-weight:600;fill:#1d1d1f}
+.gf-val2{font-size:9.5px;fill:#86868b}
+
+.gf-perfarea{fill:rgba(6,166,184,.10);stroke:none}
+.gf-perfline{fill:none;stroke:#06a6b8;stroke-width:1.8;stroke-linejoin:round}
+.gf-perfd circle{fill:#fff;stroke:#06a6b8;stroke-width:1.4}
+
+.gf-tip{
+  position:absolute;z-index:3;width:268px;pointer-events:none;
+  padding:12px 13px;border-radius:13px;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(14px) saturate(180%);
+  border:1px solid #e2e2e8;box-shadow:0 22px 48px -26px rgba(15,23,42,.5);
+}
+.gf-tip-h{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  font-size:12.5px;font-weight:600;color:#1d1d1f;margin-bottom:8px;
+  padding-bottom:8px;border-bottom:1px solid #ececf1;
+}
+.gf-tip-h span{font-size:10.5px;font-weight:500;color:#86868b}
+.gf-tip-r{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;font-size:11.5px;line-height:1.55;padding:2px 0}
+.gf-tip-r b{font-weight:500;color:#86868b}
+.gf-tip-r span{color:#1d1d1f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.gf-miles{margin-top:18px;padding-top:16px;border-top:1px solid #ececf1}
+.gf-miles h5{margin:0 0 10px;font-size:12px;font-weight:600;color:#1d1d1f;letter-spacing:.02em}
+.gf-miles ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px}
+.gf-miles li{display:flex;align-items:flex-start;gap:10px;font-size:12px;line-height:1.6;color:#1d1d1f}
+.gf-miles li i{width:7px;height:7px;border-radius:50%;background:#c7c7cc;margin-top:7px;flex:none}
+.gf-miles li.k-promo i{background:#ff9500}
+.gf-miles li.k-project i{background:#0071e3}
+.gf-miles li.k-skill i{background:#7c3aed}
+.gf-miles li.k-hire i{background:#34c759}
+.gf-miles li b{font-weight:550;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:34ch}
+.gf-miles li span{display:block;font-size:11px;color:#86868b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:34ch}
+.gf-miles li.empty{grid-column:1/-1;color:#86868b}
+
+.gf-note{margin:14px 0 0;font-size:10.5px;line-height:1.75;color:#a1a1a6}
+
+@media(max-width:1080px){
+  .gf-chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gf-miles ul{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .gf{padding:16px 14px;border-radius:16px}
+  .gf-head h4{font-size:15.5px}
+  .gf-intro{font-size:11.5px}
+  .gf-chips{grid-template-columns:1fr;gap:8px}
+  .gf-legend{gap:10px;font-size:10.5px}
+  .gf-canvas{min-width:940px}
+  .gf-tip{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .gf-focus,.gf-proj{transition:none}
+}
+
+.gf-year{font-size:10.5px;fill:#b4b4ba;letter-spacing:.02em}
+
+/* 窄屏：图表切到 760 宽、左标签带数值，可横向平移 */
+.gf-svg.compact .gf-lab{font-size:11px}
+.gf-svg.compact .gf-sub{font-size:10px}
+.gf-svg.compact .gf-mlabel{font-size:10px;fill:#73737a}
+.gf-svg.compact .gf-bar{font-size:10px}
+.gf-svg.compact .gf-ptext,.gf-svg.compact .gf-gtag{font-size:10px}
+.gf-canvas.compact{min-width:0}
+
+@media(max-width:760px){
+  .gf-canvas{min-width:820px}
+  .gf-tip{display:block;width:232px}
+  .gf-tip-r{grid-template-columns:56px minmax(0,1fr);font-size:11px}
+  .gf-tip-h{font-size:12px}
+}
+
+.gf-swipe{display:none;margin:10px 0 0;font-size:10.5px;color:#a1a1a6}
+@media(max-width:760px){
+  .gf-swipe{display:block}
+  .gf-chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .gf-chip{padding:9px 10px}
+  .gf-chip span{font-size:11.5px;line-height:1.55}
+}
+@media(max-width:560px){
+  .gf-intro{display:none}
+  .gf-head{gap:10px}
+}
+
+.gf-pre{fill:rgba(120,120,128,.07)}
+.gf-pre-t{font-size:10px;fill:#b4b4ba;letter-spacing:.04em}

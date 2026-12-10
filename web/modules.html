@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模块浏览器 · aiflee.top</title><link rel="stylesheet" href="/enterprise.css">
+<style>
+.m-hero{background:linear-gradient(135deg,#0c1830,#1b2f4d);color:#fff;border-radius:24px;padding:28px 32px}
+.m-hero h1{font-size:clamp(24px,3vw,38px);margin:8px 0;letter-spacing:-.03em}
+.m-hero p{color:#c7d2e3;margin:0;max-width:800px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+select,input{border:1px solid #dfe3e9;border-radius:9px;padding:8px;font:12px inherit;background:#fff}
+.btn{border:0;border-radius:9px;padding:8px 12px;font:600 12px/1 inherit;cursor:pointer;background:#0a84ff;color:#fff}
+.btn.ghost{background:#f1f5f9;color:#0b1424}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:11.5px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #f1f3f6;white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+th{color:#6b7280;background:#fafbfc;position:sticky;top:0}
+.log{font:11px/1.5 ui-monospace,monospace;background:#0b1424;color:#c7d2e3;border-radius:10px;padding:10px;max-height:120px;overflow:auto}
+</style></head><body>
+<header class="nav"><a class="brand" href="/enterprise"><span class="dot"></span>aiflee<em>.top</em></a>
+<nav class="nav-links"><a href="/enterprise">企业门户</a><a href="/operations">运营闭环</a><a href="/statements">财务报表</a><a href="/modules" class="on">模块浏览器</a></nav>
+<div class="nav-right"><span class="pill">142 模块</span></div></header>
+<main class="wrap">
+<section class="m-hero"><div class="eyebrow">模块浏览器 · 合成数据</div>
+<h1>142 个模块，一个模板。</h1>
+<p>目录驱动：选中模块就能看它的记录、状态机与字段；创建与状态推进都走同一套权限与审计。</p>
+<div class="bar">
+  <select id="m-pick"></select>
+  <button class="btn ghost" id="m-reload">刷新</button>
+  <input id="m-id" placeholder="记录 ID（推进状态用）" style="width:220px">
+  <button class="btn" id="m-next">推进到下一状态</button>
+</div></section>
+<section class="panel"><div id="m-meta" style="font-size:12px;color:#4b5563;margin-bottom:8px"></div>
+<div style="overflow:auto;max-height:60vh"><table><thead id="m-head"></thead><tbody id="m-body"></tbody></table></div></section>
+<section class="panel"><div class="log" id="m-log">选一个模块。</div></section>
+</main><script src="/modules.js"></script></body></html>

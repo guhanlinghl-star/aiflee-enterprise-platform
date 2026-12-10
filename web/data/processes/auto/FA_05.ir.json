@@ -1,0 +1,79 @@
+{
+ "id": "AUTO_FA_05",
+ "name": "资产减值",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "FA-05",
+   "name": "资产减值",
+   "layer": "business",
+   "states": [
+    "tested",
+    "posted"
+   ],
+   "fields": [
+    "asset_id",
+    "period",
+    "recoverable",
+    "impairment"
+   ],
+   "transitions": [
+    {
+     "from": "tested",
+     "to": "posted"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "FA-05",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建资产减值",
+   "consumes": [
+    "asset_id",
+    "period",
+    "recoverable"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "FA-05",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "资产减值状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "资产减值 状态必须在目录声明内：tested/posted",
+   "check": "status IN ('tested','posted')"
+  }
+ ]
+}

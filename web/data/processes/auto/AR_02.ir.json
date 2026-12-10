@@ -1,0 +1,102 @@
+{
+ "id": "AUTO_AR_02",
+ "name": "销售发票",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "AR-02",
+   "name": "销售发票",
+   "layer": "business",
+   "states": [
+    "draft",
+    "issued",
+    "red",
+    "paid"
+   ],
+   "fields": [
+    "invoice_no",
+    "buyer",
+    "invoice_date",
+    "amount",
+    "tax"
+   ],
+   "transitions": [
+    {
+     "from": "draft",
+     "to": "issued"
+    },
+    {
+     "from": "draft",
+     "to": "red"
+    },
+    {
+     "from": "draft",
+     "to": "paid"
+    },
+    {
+     "from": "issued",
+     "to": "red"
+    },
+    {
+     "from": "issued",
+     "to": "paid"
+    },
+    {
+     "from": "red",
+     "to": "paid"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "AR-02",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建销售发票",
+   "consumes": [
+    "invoice_no",
+    "buyer",
+    "invoice_date"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "AR-02",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "销售发票状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "销售发票 状态必须在目录声明内：draft/issued/red/paid",
+   "check": "status IN ('draft','issued','red','paid')"
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "id": "AUTO_AP_01",
+ "name": "供应商主数据",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "AP-01",
+   "name": "供应商主数据",
+   "layer": "business",
+   "states": [
+    "active",
+    "suspended",
+    "blacklist"
+   ],
+   "fields": [
+    "supplier_id",
+    "name",
+    "tax_no",
+    "payment_terms",
+    "bank"
+   ],
+   "transitions": [
+    {
+     "from": "active",
+     "to": "suspended"
+    },
+    {
+     "from": "active",
+     "to": "blacklist"
+    },
+    {
+     "from": "suspended",
+     "to": "blacklist"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "AP-01",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建供应商主数据",
+   "consumes": [
+    "supplier_id",
+    "name",
+    "tax_no"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "AP-01",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "供应商主数据状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "供应商主数据 状态必须在目录声明内：active/suspended/blacklist",
+   "check": "status IN ('active','suspended','blacklist')"
+  }
+ ]
+}

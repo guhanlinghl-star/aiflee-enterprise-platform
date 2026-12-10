@@ -1,0 +1,89 @@
+{
+ "id": "AUTO_SC_19",
+ "name": "库存预警",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "supply"
+ ],
+ "objects": [
+  {
+   "id": "SC-19",
+   "name": "库存预警",
+   "layer": "business",
+   "states": [
+    "open",
+    "acknowledged",
+    "closed"
+   ],
+   "fields": [
+    "item",
+    "warehouse",
+    "type",
+    "level",
+    "at"
+   ],
+   "transitions": [
+    {
+     "from": "open",
+     "to": "acknowledged"
+    },
+    {
+     "from": "open",
+     "to": "closed"
+    },
+    {
+     "from": "acknowledged",
+     "to": "closed"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "SC-19",
+   "verb": "create",
+   "actor": "supply",
+   "title": "新建库存预警",
+   "consumes": [
+    "item",
+    "warehouse",
+    "type"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "SC-19",
+   "verb": "transition",
+   "actor": "supply",
+   "title": "库存预警状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "库存预警 状态必须在目录声明内：open/acknowledged/closed",
+   "check": "status IN ('open','acknowledged','closed')"
+  }
+ ]
+}

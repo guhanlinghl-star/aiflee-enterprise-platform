@@ -1,0 +1,109 @@
+{
+ "id": "ADS",
+ "name": "广告内容审批与发布",
+ "actors": [
+  "marketer",
+  "reviewer",
+  "publisher"
+ ],
+ "objects": [
+  {
+   "id": "ADS-01",
+   "name": "广告内容",
+   "layer": "behavior",
+   "states": [
+    "draft",
+    "pending_approval",
+    "queued",
+    "published",
+    "failed"
+   ],
+   "fields": [
+    "body",
+    "channel",
+    "planned_at"
+   ]
+  },
+  {
+   "id": "ADS-02",
+   "name": "广告活动",
+   "layer": "business",
+   "states": [
+    "draft",
+    "approved",
+    "running",
+    "paused",
+    "closed"
+   ],
+   "fields": [
+    "budget",
+    "objective"
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "draft",
+   "object": "ADS-01",
+   "verb": "create",
+   "actor": "marketer",
+   "title": "拟稿",
+   "consumes": [
+    "body",
+    "channel"
+   ],
+   "produces": [
+    "content_id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "both",
+   "aiMay": "生成初稿与合规检查",
+   "aiMayNot": "直接提交发布"
+  },
+  {
+   "id": "approve",
+   "object": "ADS-01",
+   "verb": "approve",
+   "actor": "reviewer",
+   "title": "内容审批",
+   "consumes": [
+    "body"
+   ],
+   "produces": [
+    "approved_by"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "aiMay": "给出字段候选与缺项提示",
+   "aiMayNot": "代签、直接生效、跨权限取数"
+  },
+  {
+   "id": "publish",
+   "object": "ADS-01",
+   "verb": "publish",
+   "actor": "publisher",
+   "title": "发布",
+   "consumes": [
+    "content_id",
+    "planned_at"
+   ],
+   "produces": [
+    "external_id"
+   ],
+   "recording": "event_sourced",
+   "gate": "human",
+   "aiMay": "给出字段候选与缺项提示",
+   "aiMayNot": "代签、直接生效、跨权限取数"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "未审批内容不得发布",
+   "check": "status == 'queued'"
+  },
+  {
+   "statement": "制单人与审批人不得为同一人",
+   "check": "creator != approver"
+  }
+ ]
+}

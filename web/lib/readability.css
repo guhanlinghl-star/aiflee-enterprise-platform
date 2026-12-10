@@ -1,0 +1,64 @@
+/* 可读性下限：辅助信息不小于 11px。
+   只提升字号、不改布局结构；针对全站 <11px 的高频小字（图表注释、标签、元信息）。 */
+.eyebrow,
+.sum,
+.tk,
+.tsr-skill,
+.tsr-badge,
+.tsr-badge.grade,
+.tsr-badge.city,
+.tsr-card small,
+.tsr-count,
+.tsr-empty,
+.rl-chars,
+.rl-foot em,
+.rl-kpis span,
+.rp-more,
+.dw-preview small,
+.dw-asset small,
+.dw-pairs small,
+.dw-field-list,
+.dw-detail small,
+.dw-detail-head p,
+.dw-graph-caption,
+.dw-graph-list button,
+.dw-neighbours small,
+.dw-lineage-table small,
+.pf-kpis span,
+.pf-chips span,
+.pf-meta span,
+.pf-note,
+.rep .lk,
+.rep-live .rl-foot span {
+  font-size: 11px;
+}
+
+/* 极端小字（8–9px）单独抬到 11px */
+.tsr-card small,
+.dw-flow-node small,
+.dw-preview small,
+.pf-meta span {
+  font-size: 11px !important;
+}
+
+/* 打印时不需要这条提示 */
+@media print { .sh-chip { display: none !important; } }
+
+/* 更具体的选择器兜底（模块内小字被更具体的规则压回 10.5px） */
+.module .sum,
+.module .tk,
+.pcard span,
+.pcard em,
+.pf-head span,
+.tsr-reason,
+.tsr-score span {
+  font-size: 11px !important;
+}
+
+.tsr-chain .d,
+.tsr-hot button,
+.tsr-hot button b,
+.tsr-foot,
+.dw-code {
+  font-size: 11px !important;
+}

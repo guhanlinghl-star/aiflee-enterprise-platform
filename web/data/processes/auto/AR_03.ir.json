@@ -1,0 +1,102 @@
+{
+ "id": "AUTO_AR_03",
+ "name": "应收项",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "AR-03",
+   "name": "应收项",
+   "layer": "business",
+   "states": [
+    "open",
+    "partial",
+    "settled",
+    "written_off"
+   ],
+   "fields": [
+    "invoice_id",
+    "customer",
+    "amount",
+    "received",
+    "due_date"
+   ],
+   "transitions": [
+    {
+     "from": "open",
+     "to": "partial"
+    },
+    {
+     "from": "open",
+     "to": "settled"
+    },
+    {
+     "from": "open",
+     "to": "written_off"
+    },
+    {
+     "from": "partial",
+     "to": "settled"
+    },
+    {
+     "from": "partial",
+     "to": "written_off"
+    },
+    {
+     "from": "settled",
+     "to": "written_off"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "AR-03",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建应收项",
+   "consumes": [
+    "invoice_id",
+    "customer",
+    "amount"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "AR-03",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "应收项状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "应收项 状态必须在目录声明内：open/partial/settled/written_off",
+   "check": "status IN ('open','partial','settled','written_off')"
+  }
+ ]
+}

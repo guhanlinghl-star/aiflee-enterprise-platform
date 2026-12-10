@@ -1,0 +1,88 @@
+{
+ "id": "AUTO_HR_15",
+ "name": "培训",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "hr"
+ ],
+ "objects": [
+  {
+   "id": "HR-15",
+   "name": "培训",
+   "layer": "business",
+   "states": [
+    "planned",
+    "ongoing",
+    "completed"
+   ],
+   "fields": [
+    "course_id",
+    "name",
+    "hours",
+    "participants"
+   ],
+   "transitions": [
+    {
+     "from": "planned",
+     "to": "ongoing"
+    },
+    {
+     "from": "planned",
+     "to": "completed"
+    },
+    {
+     "from": "ongoing",
+     "to": "completed"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "HR-15",
+   "verb": "create",
+   "actor": "hr",
+   "title": "新建培训",
+   "consumes": [
+    "course_id",
+    "name",
+    "hours"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "HR-15",
+   "verb": "transition",
+   "actor": "hr",
+   "title": "培训状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "培训 状态必须在目录声明内：planned/ongoing/completed",
+   "check": "status IN ('planned','ongoing','completed')"
+  }
+ ]
+}

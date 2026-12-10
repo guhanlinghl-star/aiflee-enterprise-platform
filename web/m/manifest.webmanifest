@@ -1,0 +1,11 @@
+{
+  "name": "aiflee 移动工作台",
+  "short_name": "aiflee",
+  "start_url": "/m",
+  "display": "standalone",
+  "background_color": "#f5f6f8",
+  "theme_color": "#0b1a2e",
+  "icons": [
+    { "src": "/m/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+ "id": "AUTO_GL_05",
+ "name": "辅助核算维度",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "GL-05",
+   "name": "辅助核算维度",
+   "layer": "business",
+   "states": [
+    "draft",
+    "active",
+    "archived"
+   ],
+   "fields": [
+    "dim_code",
+    "name",
+    "values_json"
+   ],
+   "transitions": [
+    {
+     "from": "draft",
+     "to": "active"
+    },
+    {
+     "from": "draft",
+     "to": "archived"
+    },
+    {
+     "from": "active",
+     "to": "archived"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "GL-05",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建辅助核算维度",
+   "consumes": [
+    "dim_code",
+    "name",
+    "values_json"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "GL-05",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "辅助核算维度状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "辅助核算维度 状态必须在目录声明内：draft/active/archived",
+   "check": "status IN ('draft','active','archived')"
+  }
+ ]
+}

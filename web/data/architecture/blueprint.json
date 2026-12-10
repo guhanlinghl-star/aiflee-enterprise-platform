@@ -1,0 +1,2639 @@
+{
+ "version": "1.0.0",
+ "generatedAt": "2026-12-07T13:09:13.928Z",
+ "layers": [
+  {
+   "level": "L6",
+   "name": "交互",
+   "holds": "收集意图/预览影响/展示证据/发起确认",
+   "may": [
+    "L5 API"
+   ],
+   "mustNot": [
+    "直连模型",
+    "领域写 API",
+    "直连数据库"
+   ]
+  },
+  {
+   "level": "L5",
+   "name": "执行编排",
+   "holds": "意图→IR→校验→执行；工作流/Agent/重试/补偿",
+   "may": [
+    "L4 公开契约",
+    "L3 治理接口"
+   ],
+   "mustNot": [
+    "直写领域库",
+    "把模型输出当授权"
+   ]
+  },
+  {
+   "level": "L4",
+   "name": "领域能力",
+   "holds": "业务命令/不变量/领域状态/事件",
+   "may": [
+    "L3",
+    "L2 端口"
+   ],
+   "mustNot": [
+    "跨域私库",
+    "循环同步调用",
+    "依赖 L5/L6"
+   ]
+  },
+  {
+   "level": "L3",
+   "name": "治理与控制",
+   "holds": "鉴权/分类脱敏/额度/二次确认/审计/门禁",
+   "may": [
+    "L2 元数据",
+    "L1 基础设施"
+   ],
+   "mustNot": [
+    "回调领域私有逻辑",
+    "替代领域命令写状态"
+   ]
+  },
+  {
+   "level": "L2",
+   "name": "数据与事件",
+   "holds": "对象定义/Schema 版本/事件链/血缘/存储端口",
+   "may": [
+    "L1"
+   ],
+   "mustNot": [
+    "内嵌领域审批",
+    "反向依赖上层"
+   ]
+  },
+  {
+   "level": "L1",
+   "name": "基础设施",
+   "holds": "运行时/存储/密钥/遥测/构建部署",
+   "may": [
+    "受管基础设施"
+   ],
+   "mustNot": [
+    "业务规则",
+    "领域对象"
+   ]
+  }
+ ],
+ "writePath": "L6 → L5 → L4 → L2；L4 写入前调 L3 校验；业务状态与 outbox 同事务；事件按幂等键去重",
+ "loop": {
+  "states": [
+   "PLAN",
+   "BUILD",
+   "VERIFY",
+   "RELEASE",
+   "CLOSE",
+   "BLOCKED"
+  ],
+  "transitions": [
+   {
+    "from": "PLAN",
+    "to": "BUILD",
+    "when": "负责人接受范围与风险等级"
+   },
+   {
+    "from": "PLAN",
+    "to": "BLOCKED",
+    "when": "缺 owner/契约/回滚方案"
+   },
+   {
+    "from": "BUILD",
+    "to": "VERIFY",
+    "when": "候选提交可构建"
+   },
+   {
+    "from": "VERIFY",
+    "to": "RELEASE",
+    "when": "回归通过且门禁可判定项通过"
+   },
+   {
+    "from": "VERIFY",
+    "to": "BUILD",
+    "when": "失败证据绑定；重试预算内"
+   },
+   {
+    "from": "RELEASE",
+    "to": "CLOSE",
+    "when": "放量前门禁 7/7 且观察窗达标"
+   },
+   {
+    "from": "CLOSE",
+    "to": "PLAN",
+    "when": "还有下一批"
+   },
+   {
+    "from": "CLOSE",
+    "to": "DONE",
+    "when": "本批验收关闭且证据归档"
+   }
+  ],
+  "neverAuto": [
+   "自批/自授权/绕门禁",
+   "付款/最终过账/调薪/解雇/删生产数据/不可逆迁移/对外发敏感信息",
+   "对未知结果盲重试（先按幂等键查实际状态）"
+  ]
+ },
+ "pillars": [
+  {
+   "id": "P1",
+   "name": "意图驱动执行",
+   "mechanism": "人给目标，Agent 拆解并回执",
+   "proof": "每个动作有 task 与 owner"
+  },
+  {
+   "id": "P2",
+   "name": "Agent 编排",
+   "mechanism": "编排 Agent 派工、汇总",
+   "proof": "派工有预算与权限边界"
+  },
+  {
+   "id": "P3",
+   "name": "证据与闸门",
+   "mechanism": "AI 只建议，生效需人签",
+   "proof": "无确认 403；内容变 409"
+  },
+  {
+   "id": "P4",
+   "name": "数据治理",
+   "mechanism": "分类→脱敏→额度→留痕",
+   "proof": "敏感不落原文；k≥5 抑制"
+  },
+  {
+   "id": "P5",
+   "name": "自治与熔断",
+   "mechanism": "L0-L4 自治 + 熔断/额度",
+   "proof": "一键停写 423"
+  }
+ ],
+ "templates": {
+  "parts": [
+   "capability",
+   "agent",
+   "events",
+   "contract",
+   "guard",
+   "invariant",
+   "ux",
+   "dataScope"
+  ],
+  "instance": {
+   "id": "GL-02",
+   "capability": "过账",
+   "agent": "L1 建议分录",
+   "events": "event_sourced",
+   "contract": "612 字段字典",
+   "guard": "IR 守卫",
+   "invariant": "借贷平衡",
+   "ux": "web+mobile",
+   "dataScope": "legal_entity+book"
+  }
+ },
+ "modules": [
+  {
+   "id": "GL-01",
+   "name": "会计科目",
+   "domain": "finance",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 6
+  },
+  {
+   "id": "GL-02",
+   "name": "凭证",
+   "domain": "finance",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议分录",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "有",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 6
+  },
+  {
+   "id": "GL-03",
+   "name": "分录",
+   "domain": "finance",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "GL-04",
+   "name": "凭证模板",
+   "domain": "finance",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 3
+  },
+  {
+   "id": "GL-05",
+   "name": "辅助核算维度",
+   "domain": "finance",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 3
+  },
+  {
+   "id": "GL-06",
+   "name": "辅助核算值",
+   "domain": "finance",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 3
+  },
+  {
+   "id": "GL-07",
+   "name": "总账",
+   "domain": "finance",
+   "states": 1,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 6
+  },
+  {
+   "id": "GL-08",
+   "name": "明细账",
+   "domain": "finance",
+   "states": 1,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 5
+  },
+  {
+   "id": "GL-09",
+   "name": "试算平衡",
+   "domain": "finance",
+   "states": 1,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "GL-10",
+   "name": "科目余额表",
+   "domain": "finance",
+   "states": 1,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 6
+  },
+  {
+   "id": "GL-11",
+   "name": "资产负债表",
+   "domain": "finance",
+   "states": 1,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 3
+  },
+  {
+   "id": "GL-12",
+   "name": "利润表",
+   "domain": "finance",
+   "states": 1,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 3
+  },
+  {
+   "id": "GL-13",
+   "name": "现金流量表",
+   "domain": "finance",
+   "states": 1,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 3
+  },
+  {
+   "id": "GL-14",
+   "name": "报表模板",
+   "domain": "finance",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 3
+  },
+  {
+   "id": "GL-15",
+   "name": "期间",
+   "domain": "finance",
+   "states": 4,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "GL-16",
+   "name": "关账日志",
+   "domain": "finance",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 5
+  },
+  {
+   "id": "GL-17",
+   "name": "年结",
+   "domain": "finance",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 3
+  },
+  {
+   "id": "GL-18",
+   "name": "汇率",
+   "domain": "finance",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "GL-19",
+   "name": "币种",
+   "domain": "finance",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 3
+  },
+  {
+   "id": "GL-20",
+   "name": "外币折算",
+   "domain": "finance",
+   "states": 1,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "AR-01",
+   "name": "客户主数据",
+   "domain": "finance",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 5
+  },
+  {
+   "id": "AR-02",
+   "name": "销售发票",
+   "domain": "finance",
+   "states": 4,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 5
+  },
+  {
+   "id": "AR-03",
+   "name": "应收项",
+   "domain": "finance",
+   "states": 4,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 5
+  },
+  {
+   "id": "AR-04",
+   "name": "收款单",
+   "domain": "finance",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 5
+  },
+  {
+   "id": "AR-05",
+   "name": "核销",
+   "domain": "finance",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 3
+  },
+  {
+   "id": "AR-06",
+   "name": "账龄",
+   "domain": "finance",
+   "states": 1,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 3
+  },
+  {
+   "id": "AR-07",
+   "name": "坏账准备",
+   "domain": "finance",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "AR-08",
+   "name": "坏账核销",
+   "domain": "finance",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "AR-09",
+   "name": "预收款",
+   "domain": "finance",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 3
+  },
+  {
+   "id": "AR-10",
+   "name": "递延收入",
+   "domain": "finance",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "AR-11",
+   "name": "对账单",
+   "domain": "finance",
+   "states": 4,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "AR-12",
+   "name": "催收计划",
+   "domain": "finance",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "AP-01",
+   "name": "供应商主数据",
+   "domain": "finance",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 5
+  },
+  {
+   "id": "AP-02",
+   "name": "采购发票",
+   "domain": "finance",
+   "states": 4,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 5
+  },
+  {
+   "id": "AP-03",
+   "name": "应付项",
+   "domain": "finance",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "有",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 5
+  },
+  {
+   "id": "AP-04",
+   "name": "付款申请",
+   "domain": "finance",
+   "states": 5,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "AP-05",
+   "name": "付款单",
+   "domain": "finance",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "AP-06",
+   "name": "三单匹配",
+   "domain": "finance",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "AP-07",
+   "name": "预付账款",
+   "domain": "finance",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 3
+  },
+  {
+   "id": "AP-08",
+   "name": "暂估入库",
+   "domain": "finance",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 3
+  },
+  {
+   "id": "AP-09",
+   "name": "应付账龄",
+   "domain": "finance",
+   "states": 1,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 3
+  },
+  {
+   "id": "FA-01",
+   "name": "资产卡片",
+   "domain": "finance",
+   "states": 4,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 5
+  },
+  {
+   "id": "FA-02",
+   "name": "资产类别",
+   "domain": "finance",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 3
+  },
+  {
+   "id": "FA-03",
+   "name": "折旧",
+   "domain": "finance",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "FA-04",
+   "name": "领用/归还",
+   "domain": "finance",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "FA-05",
+   "name": "资产减值",
+   "domain": "finance",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "FA-06",
+   "name": "资产处置",
+   "domain": "finance",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "FA-07",
+   "name": "资产盘点",
+   "domain": "finance",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "FA-08",
+   "name": "在建工程",
+   "domain": "finance",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "CO-01",
+   "name": "费用报销",
+   "domain": "finance",
+   "states": 5,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "CO-02",
+   "name": "预算",
+   "domain": "finance",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "CO-03",
+   "name": "预算占用/释放",
+   "domain": "finance",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 3
+  },
+  {
+   "id": "CO-04",
+   "name": "成本中心",
+   "domain": "finance",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "CO-05",
+   "name": "成本分摊",
+   "domain": "finance",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "CO-06",
+   "name": "分摊规则",
+   "domain": "finance",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "CO-07",
+   "name": "标准成本",
+   "domain": "finance",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 5
+  },
+  {
+   "id": "CO-08",
+   "name": "成本差异",
+   "domain": "finance",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 5
+  },
+  {
+   "id": "CO-09",
+   "name": "产品成本",
+   "domain": "finance",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 6
+  },
+  {
+   "id": "CO-10",
+   "name": "内部结算",
+   "domain": "finance",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 5
+  },
+  {
+   "id": "TR-01",
+   "name": "银行账户",
+   "domain": "finance",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 5
+  },
+  {
+   "id": "TR-02",
+   "name": "银行流水",
+   "domain": "finance",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 6
+  },
+  {
+   "id": "TR-03",
+   "name": "银行对账",
+   "domain": "finance",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 5
+  },
+  {
+   "id": "TR-04",
+   "name": "资金计划",
+   "domain": "finance",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "TR-05",
+   "name": "票据",
+   "domain": "finance",
+   "states": 4,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "TR-06",
+   "name": "借款",
+   "domain": "finance",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 5
+  },
+  {
+   "id": "TX-01",
+   "name": "税种",
+   "domain": "finance",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "TX-02",
+   "name": "销项税",
+   "domain": "finance",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "TX-03",
+   "name": "进项税",
+   "domain": "finance",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "TX-04",
+   "name": "增值税申报",
+   "domain": "finance",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "TX-05",
+   "name": "个税代扣",
+   "domain": "finance",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "TX-06",
+   "name": "社保公积金",
+   "domain": "finance",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 5
+  },
+  {
+   "id": "TX-07",
+   "name": "企业所得税",
+   "domain": "finance",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "TX-08",
+   "name": "印花税/附加",
+   "domain": "finance",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "PR-01",
+   "name": "薪酬批次",
+   "domain": "finance",
+   "states": 4,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "PR-02",
+   "name": "薪酬明细",
+   "domain": "finance",
+   "states": 4,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 6
+  },
+  {
+   "id": "PR-03",
+   "name": "奖金",
+   "domain": "finance",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "PR-04",
+   "name": "个税汇算",
+   "domain": "finance",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "legal_entity+book"
+   },
+   "fields": 4
+  },
+  {
+   "id": "IC-01",
+   "name": "审批流",
+   "domain": "platform",
+   "states": 4,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "IC-02",
+   "name": "审批任务",
+   "domain": "platform",
+   "states": 4,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web",
+    "dataScope": "org"
+   },
+   "fields": 5
+  },
+  {
+   "id": "IC-03",
+   "name": "职责分离矩阵",
+   "domain": "platform",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web",
+    "dataScope": "org"
+   },
+   "fields": 3
+  },
+  {
+   "id": "IC-04",
+   "name": "审计日志",
+   "domain": "platform",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web",
+    "dataScope": "org"
+   },
+   "fields": 9
+  },
+  {
+   "id": "IC-05",
+   "name": "锚点",
+   "domain": "platform",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "IC-06",
+   "name": "权限策略",
+   "domain": "platform",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web",
+    "dataScope": "org"
+   },
+   "fields": 5
+  },
+  {
+   "id": "IC-07",
+   "name": "数据分级",
+   "domain": "platform",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "IC-08",
+   "name": "凭证附件",
+   "domain": "platform",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "SC-01",
+   "name": "物料主数据",
+   "domain": "supply",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 5
+  },
+  {
+   "id": "SC-02",
+   "name": "物料类别",
+   "domain": "supply",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 3
+  },
+  {
+   "id": "SC-03",
+   "name": "供应商准入",
+   "domain": "supply",
+   "states": 4,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "SC-04",
+   "name": "供应商绩效",
+   "domain": "supply",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 5
+  },
+  {
+   "id": "SC-05",
+   "name": "采购申请",
+   "domain": "supply",
+   "states": 6,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "有",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "SC-06",
+   "name": "询价比价",
+   "domain": "supply",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "SC-07",
+   "name": "采购订单",
+   "domain": "supply",
+   "states": 4,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 5
+  },
+  {
+   "id": "SC-08",
+   "name": "收货单",
+   "domain": "supply",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 5
+  },
+  {
+   "id": "SC-09",
+   "name": "质检单",
+   "domain": "supply",
+   "states": 4,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 5
+  },
+  {
+   "id": "SC-10",
+   "name": "退货折让",
+   "domain": "supply",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 5
+  },
+  {
+   "id": "SC-11",
+   "name": "库存余额",
+   "domain": "supply",
+   "states": 1,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "SC-12",
+   "name": "库存流水",
+   "domain": "supply",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 6
+  },
+  {
+   "id": "SC-13",
+   "name": "仓库",
+   "domain": "supply",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "SC-14",
+   "name": "库位",
+   "domain": "supply",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "SC-15",
+   "name": "批次/序列号",
+   "domain": "supply",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 5
+  },
+  {
+   "id": "SC-16",
+   "name": "调拨",
+   "domain": "supply",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "SC-17",
+   "name": "盘点",
+   "domain": "supply",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "SC-18",
+   "name": "安全库存",
+   "domain": "supply",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "SC-19",
+   "name": "库存预警",
+   "domain": "supply",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 5
+  },
+  {
+   "id": "SC-20",
+   "name": "需求预测",
+   "domain": "supply",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 5
+  },
+  {
+   "id": "SC-21",
+   "name": "MRP运算",
+   "domain": "supply",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "SC-22",
+   "name": "生产工单",
+   "domain": "supply",
+   "states": 5,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 6
+  },
+  {
+   "id": "SC-23",
+   "name": "领料",
+   "domain": "supply",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 5
+  },
+  {
+   "id": "SC-24",
+   "name": "委外加工",
+   "domain": "supply",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 5
+  },
+  {
+   "id": "SC-25",
+   "name": "销售订单",
+   "domain": "supply",
+   "states": 6,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "SC-26",
+   "name": "发货单",
+   "domain": "supply",
+   "states": 4,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 5
+  },
+  {
+   "id": "SC-27",
+   "name": "销售退货",
+   "domain": "supply",
+   "states": 4,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "SC-28",
+   "name": "信用额度",
+   "domain": "supply",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "SC-29",
+   "name": "价格策略",
+   "domain": "supply",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 5
+  },
+  {
+   "id": "SC-30",
+   "name": "供应商协同",
+   "domain": "supply",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 3
+  },
+  {
+   "id": "HR-01",
+   "name": "组织",
+   "domain": "hr",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "HR-02",
+   "name": "岗位",
+   "domain": "hr",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "HR-03",
+   "name": "员工",
+   "domain": "hr",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 6
+  },
+  {
+   "id": "HR-04",
+   "name": "招聘需求",
+   "domain": "hr",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "HR-05",
+   "name": "候选人",
+   "domain": "hr",
+   "states": 6,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "HR-06",
+   "name": "Offer",
+   "domain": "hr",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "HR-07",
+   "name": "入职",
+   "domain": "hr",
+   "states": 4,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 3
+  },
+  {
+   "id": "HR-08",
+   "name": "离职",
+   "domain": "hr",
+   "states": 4,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "HR-09",
+   "name": "考勤",
+   "domain": "hr",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 6
+  },
+  {
+   "id": "HR-10",
+   "name": "假勤额度",
+   "domain": "hr",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 5
+  },
+  {
+   "id": "HR-11",
+   "name": "请假",
+   "domain": "hr",
+   "states": 4,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "HR-12",
+   "name": "绩效目标",
+   "domain": "hr",
+   "states": 5,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "HR-13",
+   "name": "绩效评审",
+   "domain": "hr",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "HR-14",
+   "name": "OKR",
+   "domain": "hr",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "HR-15",
+   "name": "培训",
+   "domain": "hr",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web+mobile",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "KB-01",
+   "name": "文档",
+   "domain": "knowledge",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web",
+    "dataScope": "org"
+   },
+   "fields": 6
+  },
+  {
+   "id": "KB-02",
+   "name": "分块",
+   "domain": "knowledge",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web",
+    "dataScope": "org"
+   },
+   "fields": 5
+  },
+  {
+   "id": "KB-03",
+   "name": "向量",
+   "domain": "knowledge",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web",
+    "dataScope": "org"
+   },
+   "fields": 3
+  },
+  {
+   "id": "KB-04",
+   "name": "检索评测",
+   "domain": "knowledge",
+   "states": 3,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "KB-05",
+   "name": "数据契约",
+   "domain": "platform",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "KB-06",
+   "name": "数据地图",
+   "domain": "platform",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web",
+    "dataScope": "org"
+   },
+   "fields": 5
+  },
+  {
+   "id": "KB-07",
+   "name": "血缘",
+   "domain": "platform",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "KB-08",
+   "name": "ETL 任务",
+   "domain": "platform",
+   "states": 4,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web",
+    "dataScope": "org"
+   },
+   "fields": 5
+  },
+  {
+   "id": "KB-09",
+   "name": "连接器",
+   "domain": "platform",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "KB-10",
+   "name": "动作",
+   "domain": "platform",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web",
+    "dataScope": "org"
+   },
+   "fields": 5
+  },
+  {
+   "id": "KB-11",
+   "name": "事件",
+   "domain": "platform",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web",
+    "dataScope": "org"
+   },
+   "fields": 4
+  },
+  {
+   "id": "KB-12",
+   "name": "主数据",
+   "domain": "platform",
+   "states": 2,
+   "parts": {
+    "capability": true,
+    "agent": "L1 建议",
+    "events": "event_sourced",
+    "contract": true,
+    "guard": "登记",
+    "invariant": "口径待定义",
+    "ux": "web",
+    "dataScope": "org"
+   },
+   "fields": 4
+  }
+ ],
+ "summary": {
+  "modules": 142,
+  "full": 3,
+  "missing": 139,
+  "byDomain": {
+   "finance": {
+    "modules": 77,
+    "full": 2
+   },
+   "platform": {
+    "modules": 16,
+    "full": 0
+   },
+   "supply": {
+    "modules": 30,
+    "full": 1
+   },
+   "hr": {
+    "modules": 15,
+    "full": 0
+   },
+   "knowledge": {
+    "modules": 4,
+    "full": 0
+   }
+  }
+ }
+}

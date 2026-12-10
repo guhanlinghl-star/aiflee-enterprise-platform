@@ -1,0 +1,79 @@
+{
+ "id": "AUTO_KB_11",
+ "name": "事件",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "platform"
+ ],
+ "objects": [
+  {
+   "id": "KB-11",
+   "name": "事件",
+   "layer": "business",
+   "states": [
+    "recorded",
+    "archived"
+   ],
+   "fields": [
+    "event_id",
+    "type",
+    "payload",
+    "at"
+   ],
+   "transitions": [
+    {
+     "from": "recorded",
+     "to": "archived"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "KB-11",
+   "verb": "create",
+   "actor": "platform",
+   "title": "新建事件",
+   "consumes": [
+    "event_id",
+    "type",
+    "payload"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "KB-11",
+   "verb": "transition",
+   "actor": "platform",
+   "title": "事件状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "事件 状态必须在目录声明内：recorded/archived",
+   "check": "status IN ('recorded','archived')"
+  }
+ ]
+}

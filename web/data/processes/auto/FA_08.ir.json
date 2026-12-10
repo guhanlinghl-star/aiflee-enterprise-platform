@@ -1,0 +1,79 @@
+{
+ "id": "AUTO_FA_08",
+ "name": "在建工程",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "finance"
+ ],
+ "objects": [
+  {
+   "id": "FA-08",
+   "name": "在建工程",
+   "layer": "business",
+   "states": [
+    "in_progress",
+    "transferred"
+   ],
+   "fields": [
+    "cip_id",
+    "name",
+    "budget",
+    "accumulated"
+   ],
+   "transitions": [
+    {
+     "from": "in_progress",
+     "to": "transferred"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "FA-08",
+   "verb": "create",
+   "actor": "finance",
+   "title": "新建在建工程",
+   "consumes": [
+    "cip_id",
+    "name",
+    "budget"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "FA-08",
+   "verb": "transition",
+   "actor": "finance",
+   "title": "在建工程状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "在建工程 状态必须在目录声明内：in_progress/transferred",
+   "check": "status IN ('in_progress','transferred')"
+  }
+ ]
+}

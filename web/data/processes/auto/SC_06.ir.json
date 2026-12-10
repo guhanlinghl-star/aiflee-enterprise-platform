@@ -1,0 +1,88 @@
+{
+ "id": "AUTO_SC_06",
+ "name": "询价比价",
+ "generated": true,
+ "kind": "process",
+ "actors": [
+  "supply"
+ ],
+ "objects": [
+  {
+   "id": "SC-06",
+   "name": "询价比价",
+   "layer": "business",
+   "states": [
+    "open",
+    "closed",
+    "cancelled"
+   ],
+   "fields": [
+    "rfq_id",
+    "items_json",
+    "quotes_json",
+    "winner"
+   ],
+   "transitions": [
+    {
+     "from": "open",
+     "to": "closed"
+    },
+    {
+     "from": "open",
+     "to": "cancelled"
+    },
+    {
+     "from": "closed",
+     "to": "cancelled"
+    }
+   ]
+  }
+ ],
+ "activities": [
+  {
+   "id": "create",
+   "object": "SC-06",
+   "verb": "create",
+   "actor": "supply",
+   "title": "新建询价比价",
+   "consumes": [
+    "rfq_id",
+    "items_json",
+    "quotes_json"
+   ],
+   "produces": [
+    "id"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "web",
+   "aiMay": "补字段候选与缺项提示",
+   "aiMayNot": "代签/直接生效"
+  },
+  {
+   "id": "transition",
+   "object": "SC-06",
+   "verb": "transition",
+   "actor": "supply",
+   "title": "询价比价状态推进",
+   "consumes": [
+    "status"
+   ],
+   "produces": [
+    "status"
+   ],
+   "recording": "state_snapshot",
+   "gate": "human",
+   "surface": "mobile",
+   "singleStep": true,
+   "aiMay": "解释可推进原因",
+   "aiMayNot": "代替人推进"
+  }
+ ],
+ "invariants": [
+  {
+   "statement": "询价比价 状态必须在目录声明内：open/closed/cancelled",
+   "check": "status IN ('open','closed','cancelled')"
+  }
+ ]
+}
